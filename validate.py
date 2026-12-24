@@ -27,7 +27,7 @@ for case in cases:
     skills[case['skill']] += 1
 assert all(n==2 for n in skills.values())
 assert all({c['kind'] for c in cases if c['skill']==s}=={'ordinary','boundary'} for s in skills)
-for name in ['README.md','README.ru.md','LICENSE','CONTRIBUTING.md','CHANGELOG.md','evals/PROTOCOL.md','evals/results.template.json']:
+for name in ['README.md','README.ru.md','LICENSE','CONTRIBUTING.md','CHANGELOG.md','evals/PROTOCOL.md','evals/results.template.json','INSTALL.md','evals/STATUS.md','.github/ISSUE_TEMPLATE/evaluation.md']:
     assert (ROOT/name).is_file(), name
 empty = json.loads((ROOT/'evals/results.template.json').read_text(encoding='utf-8'))
 assert empty['results'] == [] and summarize(empty, cases)['pairs']==0

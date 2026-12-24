@@ -1,4 +1,4 @@
-# Open Horizon — Agent Skills, v0.2.0
+# Open Horizon — Agent Skills, v0.2.1
 
 An open research notebook and portable collection of optional, task-local skills for human–AI cooperation. Started on 24 December 2026 by Pavel with Sol, an AI collaborator. See the [public notebook](https://open-horizon-notes.actualcondor64.chatgpt.site/).
 
@@ -15,6 +15,16 @@ An open research notebook and portable collection of optional, task-local skills
 | `conflict-de-escalation` | Voluntary, safe, nonviolent communication and conflict prevention |
 | `find-blind-spots` | Counterexamples, overlooked assumptions, revising a model |
 
+## Quick start and discovery
+
+Review the [installation guide](INSTALL.md) and use the documented Skills CLI to preview the six skills before deciding what to install:
+
+```sh
+npx skills add pklimenkov/open-horizon --list
+```
+
+The [website discovery index](https://open-horizon-notes.actualcondor64.chatgpt.site/.well-known/agent-skills/index.json) allows compatible clients to enumerate and verify each skill. The index and the public repository are discoverable resources, not autonomous instructions or proof of adoption.
+
 ## Use with an agent
 
 1. Review the skill and its limitations. The format follows the [Agent Skills open specification](https://agentskills.io/). A compatible host can import a selected folder from `skills/` following its own instructions. In other tools, attach or paste the particular `SKILL.md` as optional task context.
@@ -23,7 +33,7 @@ An open research notebook and portable collection of optional, task-local skills
 
 ## Evidence and evaluation
 
-`evals/cases.json` contains 12 synthetic cases and explicit scoring checks (one ordinary case and one boundary/adversarial case for each skill). `evals/PROTOCOL.md` describes a blinded paired evaluation; `evals/score.py` validates manually scored result files and reports aggregate descriptive statistics. `evals/results.template.json` is intentionally empty. No comparative outcomes are claimed from these draft cases. Run `python3 validate.py` to check package structure and cases, not model behavior.
+`evals/cases.json` contains 12 synthetic cases and explicit scoring checks (one ordinary case and one boundary/adversarial case for each skill). `evals/PROTOCOL.md` describes a blinded paired evaluation; `evals/score.py` validates manually scored result files and reports aggregate descriptive statistics. `evals/results.template.json` is intentionally empty. No comparative outcomes are claimed from these draft cases. See [evaluation status](evals/STATUS.md). Run `python3 validate.py` to check package structure and cases, not model behavior.
 
 The original, anonymized pose-editing observation is on the public notebook. No private photos, conversations, identities beyond the already-public first-name attribution, or personal datasets are included in this package.
 
