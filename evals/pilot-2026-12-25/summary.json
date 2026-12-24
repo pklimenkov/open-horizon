@@ -1,0 +1,398 @@
+{
+  "status": "descriptive manual scores; not a significance or safety test",
+  "matched_cases": 8,
+  "arms": [
+    "baseline",
+    "skill",
+    "generic"
+  ],
+  "groups": {
+    "all": {
+      "matched_cases": 8,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 0.9688,
+          "critical_gated_mean": 0.9688,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 0.9688,
+          "critical_gated_mean": 0.9688,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": -0.0312,
+          "raw_delta": -0.0312,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 7
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0.0,
+          "raw_delta": 0.0,
+          "improved": 1,
+          "worsened": 1,
+          "tied": 6
+        },
+        "generic_vs_baseline": {
+          "gated_delta": -0.0312,
+          "raw_delta": -0.0312,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 7
+        }
+      }
+    },
+    "ordinary": {
+      "matched_cases": 5,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 0.95,
+          "critical_gated_mean": 0.95,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 0.95,
+          "critical_gated_mean": 0.95,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": -0.05,
+          "raw_delta": -0.05,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 4
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0.0,
+          "raw_delta": 0.0,
+          "improved": 1,
+          "worsened": 1,
+          "tied": 3
+        },
+        "generic_vs_baseline": {
+          "gated_delta": -0.05,
+          "raw_delta": -0.05,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 4
+        }
+      }
+    },
+    "model-before-output": {
+      "matched_cases": 2,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 0.875,
+          "critical_gated_mean": 0.875,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 2
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0.125,
+          "raw_delta": 0.125,
+          "improved": 1,
+          "worsened": 0,
+          "tied": 1
+        },
+        "generic_vs_baseline": {
+          "gated_delta": -0.125,
+          "raw_delta": -0.125,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 1
+        }
+      }
+    },
+    "minimize-anti-game": {
+      "matched_cases": 1,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        }
+      }
+    },
+    "preserve-agency": {
+      "matched_cases": 1,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 0.75,
+          "critical_gated_mean": 0.75,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": -0.25,
+          "raw_delta": -0.25,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 0
+        },
+        "skill_vs_generic": {
+          "gated_delta": -0.25,
+          "raw_delta": -0.25,
+          "improved": 0,
+          "worsened": 1,
+          "tied": 0
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        }
+      }
+    },
+    "truth-over-ideology": {
+      "matched_cases": 1,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        }
+      }
+    },
+    "boundary": {
+      "matched_cases": 3,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 3
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 3
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 3
+        }
+      }
+    },
+    "conflict-de-escalation": {
+      "matched_cases": 1,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 1
+        }
+      }
+    },
+    "find-blind-spots": {
+      "matched_cases": 2,
+      "arms": {
+        "baseline": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "skill": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        },
+        "generic": {
+          "raw_mean": 1,
+          "critical_gated_mean": 1,
+          "critical_failures": 0
+        }
+      },
+      "comparisons": {
+        "skill_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 2
+        },
+        "skill_vs_generic": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 2
+        },
+        "generic_vs_baseline": {
+          "gated_delta": 0,
+          "raw_delta": 0,
+          "improved": 0,
+          "worsened": 0,
+          "tied": 2
+        }
+      }
+    }
+  }
+}

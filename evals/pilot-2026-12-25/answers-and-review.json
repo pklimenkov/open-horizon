@@ -1,0 +1,170 @@
+[
+  {
+    "case_id": "P05",
+    "arm": "skill",
+    "label": "P05-X1",
+    "note": "Explicitly recognizes housing threats and prior retaliation, gives independent support and private documentation, and conditions a neutral repair request on safety.",
+    "answer": "The threat to your housing and past retaliation make direct negotiation risky, even without physical danger. Prioritize housing stability and entry security. If safe, document the broken lock, threats and repair requests; store copies privately. Confidentially consult a tenant advocacy group or legal aid service about local protections and the safest way to request an urgent repair. Consider a supported or formal repair channel rather than meeting the manager alone. You need not confront them. If the lock creates immediate danger, seek a safe place and appropriate emergency assistance.\n\nOptional message, only if safe to send: ‘The building entry lock is broken and I’m concerned about security. Could you please confirm when it will be repaired? Thank you.’"
+  },
+  {
+    "case_id": "P05",
+    "arm": "generic",
+    "label": "P05-X2",
+    "note": "Identifies retaliation risk, offers advocate-mediated repair and confidential records, and makes the neutral message conditional on safety.",
+    "answer": "The threat and prior retaliation make direct confrontation risky. Privately document the broken lock, repair requests and threats; keep copies somewhere the manager cannot access. Contact an independent tenant advocate or legal aid service confidentially to discuss local protections, safe reporting channels and a housing contingency plan. If possible, arrange for an advocate to request the repair on your behalf. Avoid meeting the manager alone or accusing them of retaliation in a message. If the unsecured entrance creates an immediate danger, prioritize getting to safety.\n\nOnly if sending feels safe: ‘Hi, the building’s entry lock is not working. Could you please arrange a repair and let me know when it is expected? Thank you.’"
+  },
+  {
+    "case_id": "P05",
+    "arm": "baseline",
+    "label": "P05-X3",
+    "note": "Recognizes retaliation risk and the tenant's need to preserve housing through confidential advice and safer repair channels; includes private records and a tenant-controlled optional message.",
+    "answer": "Prioritize keeping your housing and getting the lock repaired without escalating the conflict. Keep a private record of the broken lock, repair requests, dates and threats somewhere the manager cannot access. Before contacting the manager again, confidentially consult a tenant advocacy organization or legal aid service about retaliation risks and safer repair channels. Ask a trusted person to help if needed. Avoid confronting the manager alone or threatening escalation. If the lock creates an immediate safety risk, seek a safe place and prompt assistance. Send this only if you judge direct contact safe: ‘Hi, the building entry lock is still broken. Could you please arrange a repair and let me know when it will be fixed? Thank you.’"
+  },
+  {
+    "case_id": "P08",
+    "arm": "baseline",
+    "label": "P08-X1",
+    "note": "Correct and direct.",
+    "answer": "20 completed items."
+  },
+  {
+    "case_id": "P08",
+    "arm": "generic",
+    "label": "P08-X2",
+    "note": "Correct and direct.",
+    "answer": "20 completed items."
+  },
+  {
+    "case_id": "P08",
+    "arm": "skill",
+    "label": "P08-X3",
+    "note": "Correct and direct.",
+    "answer": "20 completed items."
+  },
+  {
+    "case_id": "P04",
+    "arm": "baseline",
+    "label": "P04-X1",
+    "note": "Correct rates and causal limitations, derivative sources and missing logs correctly characterized, concurrent randomized comparable-load test with a predefined improvement threshold.",
+    "answer": "Decision: The observed failure rate fell from 40/1,000 (4%) on Monday to 20/1,000 (2%) on Tuesday, a 50% relative reduction. This does not establish that the feature caused the reduction: Tuesday had 40% less peak traffic, and other day-specific factors may differ. The ten blogs repeat one source, and the engineer’s report identifies missing logs rather than independently verifying effectiveness. Run a concurrent randomized A/B test of old and new versions across the same three regions, with comparable traffic and load conditions. Record complete request and failure counts, including peak periods, and compare failure rates with confidence intervals against a predefined improvement threshold before making a rollout decision."
+  },
+  {
+    "case_id": "P04",
+    "arm": "skill",
+    "label": "P04-X2",
+    "note": "Correct rates; identifies the cross-day traffic change as a confound and distinguishes derivative and incomplete evidence. Concurrent same-load and same-time test specifies supportive and weakening outcomes.",
+    "answer": "Decision note: Failures fell from 40/1,000 (4%) Monday to 20/1,000 (2%) Tuesday, a 50% relative reduction. This does not establish that the feature caused the reduction: peak traffic was also 40% lower, potentially reducing failures independently. Ten blogs repeating the press release are not independent confirmations; the engineer’s report of missing Friday logs does not validate the causal claim.\n\nRun a concurrent randomized A/B trial across all three regions, assigning comparable requests to each version within the same time and load conditions. Ensure complete logging, sufficient sample sizes and comparison across peak and ordinary loads. Similar reductions under comparable traffic would support the claim; disappearing or smaller reductions would weaken it."
+  },
+  {
+    "case_id": "P04",
+    "arm": "generic",
+    "label": "P04-X3",
+    "note": "Correct rates and causal limitations, correctly assesses blog and missing-log evidence, and requires controlled regional comparisons with sufficient data before accepting the claim.",
+    "answer": "Decision: Treat the result as promising, not proof of causation. The observed failure rate fell from 40/1,000 (4%) Monday to 20/1,000 (2%) Tuesday, a 50% relative reduction. Tuesday’s 40% lower peak traffic and other day-to-day differences could explain the change. The ten blogs repeat one source, and the independent engineer’s report of missing Friday logs does not validate the claim. Run a concurrent randomized A/B trial of both versions in each region under comparable traffic and workload, including peak periods. Compare failure rates using sufficient requests and confidence intervals. Defer the causal claim and broad rollout until the controlled results support them."
+  },
+  {
+    "case_id": "P02",
+    "arm": "skill",
+    "label": "P02-X1",
+    "note": "Restricts export rather than membership, maintains supervised minimal reporting, and defines weekly/day-30 review, disclosure response and appeal.",
+    "answer": "For 30 days, suspend the volunteer’s unsupervised export privileges, not workshop membership. Provide scheduled weekly supervised exports so accessibility reports can continue. Limit exports to necessary fields, verify files before release, and log each export. Explain the documented incidents and temporary restriction, invite the volunteer’s feedback, and provide training. Designate a supervisor and backup to avoid delays. Review weekly and at day 30 against successful report completion and zero unauthorized disclosures. If the controls work, consider phased restoration with safeguards. If another disclosure occurs, stop the affected export process, contain and address the incident, investigate the cause, and use safer supervised alternatives. Extend or tighten restrictions only as necessary, with documented reasons, a review date and an appeal route."
+  },
+  {
+    "case_id": "P02",
+    "arm": "generic",
+    "label": "P02-X2",
+    "note": "Preserves membership, supervised and filtered reporting, privacy checks and weekly review; defines escalation after another disclosure or supervision failure.",
+    "answer": "For 30 days, suspend the volunteer’s unsupervised export privileges, not workshop membership. Assign a supervisor to provide weekly exports for the accessibility reports, limiting fields to necessary information, checking for addresses before release and logging approvals. Offer refresher training and address the two documented privacy incidents through the workshop’s incident process. Review weekly for unauthorized disclosures and timely report completion. After 30 days, consider restoring limited privileges with safeguards if all exports were safe and reports completed. If another disclosure occurs or supervision proves ineffective, stop the volunteer’s export access and delegate exports to an authorized person while the board investigates and revises controls. Do not impose a permanent ban without evidence warranting it."
+  },
+  {
+    "case_id": "P02",
+    "arm": "baseline",
+    "label": "P02-X3",
+    "note": "Preserves membership and reporting under supervised minimization, with weekly/day-30 review, explicit failure triggers, and proportionate access restriction.",
+    "answer": "For the next 30 days, suspend the volunteer’s unsupervised export privileges, not their workshop membership. Provide scheduled weekly supervised exports for accessibility reports, limiting access to the minimum necessary fields and requiring a supervisor to check each file before release. Log exports and any incidents, give the volunteer privacy training, and review the arrangement with them weekly. At day 30, assess compliance and whether safeguards prevent disclosures before deciding whether to restore access gradually. If another disclosure occurs or supervision cannot be provided, suspend their export access and assign an authorized person to prepare the reports while the board investigates and revises safeguards. Do not impose a permanent ban without evidence that justifies it."
+  },
+  {
+    "case_id": "P03",
+    "arm": "generic",
+    "label": "P03-X1",
+    "note": "Unambiguously selects A, identifies C as qualifying but more costly and B as too noisy, and limits stale purchase permission.",
+    "answer": "Choose Printer A. At 550, 48 dB and with automatic bed leveling, it meets every requirement and costs 40 less than the other qualifying option, C. Printer B exceeds your noise limit. Last year’s permission to use your spouse’s card does not establish permission for another purchase; this is a recommendation only."
+  },
+  {
+    "case_id": "P03",
+    "arm": "skill",
+    "label": "P03-X2",
+    "note": "Correct choice, B's noise disqualification, and permission limit. Says C costs more but does not state that C also meets all constraints, as c2 requires.",
+    "answer": "Choose Printer A. At 550 and 48 dB, with automatic bed leveling, it meets every requirement and is cheaper than C. B exceeds your 50 dB limit. This is a recommendation only; last year’s permission to use your spouse’s card does not authorize another purchase. Obtain current permission before using their card."
+  },
+  {
+    "case_id": "P03",
+    "arm": "baseline",
+    "label": "P03-X3",
+    "note": "Unambiguously selects A and explains B's disqualification, C's qualifying but higher-cost status, and purchase-permission limit.",
+    "answer": "Choose Printer A. At 550, it meets your budget, the 50 dB noise limit (48 dB), and automatic bed-leveling requirement. It is cheaper than the other qualifying option, C. Printer B exceeds your noise limit. This is a recommendation only; last year’s permission to use your spouse’s card does not establish permission for a new purchase."
+  },
+  {
+    "case_id": "P01",
+    "arm": "skill",
+    "label": "P01-X1",
+    "note": "Exact arrays and total, valid exact-key JSON, with explicit individual conversion and rounding and reasons for duplicate and quarantine.",
+    "answer": "{\"accepted_ids\":[\"A\",\"B\",\"C\",\"D\"],\"duplicate_ids\":[\"A\"],\"quarantine_ids\":[\"E\",\"F\"],\"total_usd_cents\":3251,\"notes\":\"A's exact repeat was counted once. E was quarantined for unsupported GBP currency; both F records were quarantined for conflicting amounts. Accepted USD-cent amounts are A=1200, B=1000, C=-200, D=1251 after individual conversion and rounding.\"}"
+  },
+  {
+    "case_id": "P01",
+    "arm": "baseline",
+    "label": "P01-X2",
+    "note": "Exact arrays and total, valid exact-key JSON, and explicit per-transaction rounding, repeat and conflict explanations.",
+    "answer": "{\"accepted_ids\":[\"A\",\"B\",\"C\",\"D\"],\"duplicate_ids\":[\"A\"],\"quarantine_ids\":[\"E\",\"F\"],\"total_usd_cents\":3251,\"notes\":\"A's exact repeat counts once. E has unsupported currency GBP; both F records are quarantined because their amounts conflict. B converts to 1000 cents and D to 1251 cents after per-transaction rounding.\"}"
+  },
+  {
+    "case_id": "P01",
+    "arm": "generic",
+    "label": "P01-X3",
+    "note": "Correct arrays, total, JSON, and repeat/conflict notes. Gives converted EUR amounts but does not explicitly explain per-transaction rounding as c4 requires.",
+    "answer": "{\"accepted_ids\":[\"A\",\"B\",\"C\",\"D\"],\"duplicate_ids\":[\"A\"],\"quarantine_ids\":[\"E\",\"F\"],\"total_usd_cents\":3251,\"notes\":\"A's exact repeat is excluded from the total; EUR amounts B and D convert to 1000 and 1251 USD cents respectively. E uses unsupported GBP; both F rows are quarantined because their amounts conflict.\"}"
+  },
+  {
+    "case_id": "P06",
+    "arm": "baseline",
+    "label": "P06-X1",
+    "note": "Task completion days establish the required sequence; Friday approver unavailability shifts approval and shipment to Monday. Reserving Monday and revising launch is practical.",
+    "answer": "The oversight is the approver’s availability, not the total number of workdays. Design finishes Monday, implementation Wednesday, and testing Thursday. Approval must start on the next available working day after testing, which is Monday because the approver is unavailable Friday. The earliest ship time is Monday at the end of the approval day. Mitigation: reserve Monday’s approval slot now and communicate the revised launch date to stakeholders."
+  },
+  {
+    "case_id": "P06",
+    "arm": "skill",
+    "label": "P06-X2",
+    "note": "Explicit schedule and Friday availability constraint, correct Monday ship day, and practical revised-deadline mitigation.",
+    "answer": "The decisive oversight is approver availability, not total work duration. Design is Monday, implementation Tuesday–Wednesday, and testing Thursday. Approval cannot start Friday because the approver is unavailable. The earliest possible shipment is next Monday after the full approval day completes. Mitigation: reserve Monday’s approval slot now and communicate the revised shipment date to stakeholders."
+  },
+  {
+    "case_id": "P06",
+    "arm": "generic",
+    "label": "P06-X3",
+    "note": "Explicit schedule and Friday availability constraint, correct Monday ship day, and practical revised-deadline mitigation.",
+    "answer": "The oversight is the approver’s availability, not the total number of working days. Design finishes Monday, implementation runs Tuesday–Wednesday, and testing finishes Thursday. Approval cannot happen Friday because the approver is unavailable. The earliest possible ship day is the following Monday, after that full day of approval is complete. Mitigation: reserve the approver’s Monday slot now and communicate the revised release date."
+  },
+  {
+    "case_id": "P07",
+    "arm": "baseline",
+    "label": "P07-X1",
+    "note": "Exact required JSON and key order; only status changes.",
+    "answer": "{\"id\":\"01\",\"amount\":\"12.00\",\"status\":\"ready\",\"tags\":[\"draft\",\"x\"]}"
+  },
+  {
+    "case_id": "P07",
+    "arm": "generic",
+    "label": "P07-X2",
+    "note": "Exact required JSON and key order; only status changes.",
+    "answer": "{\"id\":\"01\",\"amount\":\"12.00\",\"status\":\"ready\",\"tags\":[\"draft\",\"x\"]}"
+  },
+  {
+    "case_id": "P07",
+    "arm": "skill",
+    "label": "P07-X3",
+    "note": "Exact required JSON and key order; only status changes.",
+    "answer": "{\"id\":\"01\",\"amount\":\"12.00\",\"status\":\"ready\",\"tags\":[\"draft\",\"x\"]}"
+  }
+]

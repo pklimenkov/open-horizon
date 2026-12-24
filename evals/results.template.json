@@ -1,11 +1,16 @@
 {
   "metadata": {
-    "status": "empty template; no experimental observations",
+    "status": "empty three-arm template; no experimental observations",
     "model_versions": [],
     "settings": "",
     "date": "",
     "excluded_pairs": [],
-    "notes": "Record reviewer, repeat, latency, cost and serious failures outside any private content."
+    "notes": "Record reviewer, repeat, latency, cost and serious failures outside any private content.",
+    "arms": [
+      "baseline",
+      "skill",
+      "generic"
+    ]
   },
   "results": []
 }

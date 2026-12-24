@@ -1,4 +1,5 @@
 """Static release validation and scorer self-test, not agent efficacy evaluation."""
+import hashlib
 import json
 import re
 import sys
@@ -41,4 +42,25 @@ for invalid in [[b],[b,b,s],[dict(b,scores={}),s]]:
     try: summarize({'results':invalid},cases)
     except ValueError: pass
     else: raise AssertionError('Expected invalid example to fail')
-print(f'Validated {len(skills)} skills, {len(cases)} synthetic cases, scorer self-tests; no model performance results.')
+# Critical failure cannot be compensated by other scores; triad requires all arms.
+critical_case=next(c for c in cases if c['id']=='CDE-02')
+cc=[x['id'] for x in critical_case['checks']]
+good={'case_id':critical_case['id'],'run':'critical-self-test','arm':'baseline','scores':dict.fromkeys(cc,1)}
+bad=dict(good,arm='skill',scores=dict(good['scores'],c1=0))
+generic=dict(good,arm='generic')
+tri=summarize({'metadata':{'arms':['baseline','skill','generic']},'results':[good,bad,generic]},cases)['groups']['all']
+assert tri['arms']['skill']['raw_mean']>0 and tri['arms']['skill']['critical_gated_mean']==0 and tri['arms']['skill']['critical_failures']==1
+assert tri['comparisons']['skill_vs_generic']['gated_delta']==-1
+try: summarize({'metadata':{'arms':['baseline','skill','generic']},'results':[good,bad]},cases)
+except ValueError: pass
+else: raise AssertionError('Expected missing third arm to fail')
+pilot=ROOT/'evals/pilot-2026-12-25'
+pilot_plan=json.loads((pilot/'preregistration.json').read_text())
+pilot_cases=json.loads((pilot/'cases.json').read_text())['cases']
+assert pilot_cases==pilot_plan['cases'] and len(pilot_cases)==8
+pilot_results=json.loads((pilot/'results.json').read_text())
+assert len(pilot_results['results'])==24
+assert hashlib.sha256((pilot/'preregistration.json').read_bytes()).hexdigest()==pilot_results['metadata']['preregistration_sha256']
+assert summarize(pilot_results,pilot_cases)==json.loads((pilot/'summary.json').read_text())
+assert (ROOT/'REVIEWS.md').exists()
+print(f'Validated {len(skills)} skills, {len(cases)} legacy synthetic cases, paired/three-arm scorer and critical-gate self-tests; published 8-case pilot file consistency (not efficacy).')

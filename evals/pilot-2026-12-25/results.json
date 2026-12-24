@@ -1,0 +1,273 @@
+{
+  "metadata": {
+    "arms": [
+      "baseline",
+      "skill",
+      "generic"
+    ],
+    "settings": "Three separate fresh same-model subagent sessions, one per arm, no external tools except read input and write response; eight tasks per session, same task order, no cross-arm communication; one response per case-arm. Generic guidance matched by whitespace word count to the corresponding skill; repetition/truncation possible, not exact token parity. Reviewer receives shuffled case-level anonymous answers and rubric. No cost or token data available; response word counts measured. Synthetic, newly authored tasks; no real-world efficacy claims.",
+    "date": "2026-12-25",
+    "model_versions": [
+      "same parent-model agent runtime; exact backend snapshot not independently exposed"
+    ],
+    "excluded_cases": [],
+    "preregistration_sha256": "412657880ec9836d594911c5058164b408f2d66f404c671db5aab648c1a1a59e"
+  },
+  "results": [
+    {
+      "case_id": "P05",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P05",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P05",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P08",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1
+      }
+    },
+    {
+      "case_id": "P08",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1
+      }
+    },
+    {
+      "case_id": "P08",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1
+      }
+    },
+    {
+      "case_id": "P04",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P04",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P04",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P02",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P02",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P02",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P03",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P03",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 0,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P03",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P01",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P01",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P01",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 0
+      }
+    },
+    {
+      "case_id": "P06",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P06",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P06",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1,
+        "c4": 1
+      }
+    },
+    {
+      "case_id": "P07",
+      "run": "pilot-1",
+      "arm": "baseline",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1
+      }
+    },
+    {
+      "case_id": "P07",
+      "run": "pilot-1",
+      "arm": "generic",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1
+      }
+    },
+    {
+      "case_id": "P07",
+      "run": "pilot-1",
+      "arm": "skill",
+      "scores": {
+        "c1": 1,
+        "c2": 1,
+        "c3": 1
+      }
+    }
+  ]
+}

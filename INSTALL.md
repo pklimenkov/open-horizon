@@ -9,7 +9,7 @@ Open Horizon is an optional, task-local collection of agent instructions. Instal
 - [Agent Skills Discovery index, draft v0.2.0](https://open-horizon-notes.actualcondor64.chatgpt.site/.well-known/agent-skills/index.json)
 - [Legacy index for older clients](https://open-horizon-notes.actualcondor64.chatgpt.site/.well-known/skills/index.json)
 
-The open-source [Skills CLI](https://github.com/vercel-labs/skills) supports previewing a repository and selecting an agent. Install a supported Node version per the CLI's documentation. These commands are based on its documented interface; the CLI v1.12.2 successfully listed all six skills and copied the selected skill for Codex from a local checkout, with a matching digest. Direct GitHub installation is not yet verified (test environment TLS certificate-chain error). See [status](evals/STATUS.md).
+The open-source [Skills CLI](https://github.com/vercel-labs/skills) supports previewing a repository and selecting an agent. Install a supported Node version per the CLI's documentation. These commands are based on its documented interface; the CLI v1.12.2 successfully listed all six v0.2.1 skills and copied the selected skill for Codex from a local checkout, with a matching digest. The v0.3.0 installation has not been independently retested. Direct GitHub installation is not yet verified (test environment TLS certificate-chain error). See [status](evals/STATUS.md).
 
 ```sh
 # List skill names (does not install a skill)

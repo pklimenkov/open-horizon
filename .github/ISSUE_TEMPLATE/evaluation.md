@@ -12,9 +12,9 @@ assignees: ''
 
 ### Synthetic case ID, or authorized de-identified task description
 
-### Baseline versus skill (or installation steps and expected behavior)
+### Baseline vs skill vs generic guidance (or installation steps and expected behavior)
 
-### Results and criterion scores, including failures and exclusions
+### Results and criterion scores, including critical failures and exclusions
 
 ### Uncertainty, limitations, and suggested changes
 

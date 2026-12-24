@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-25
+- Incorporated three separate internal agent reviews into all six skills: test evidence and stop conditions, distribution of harms, revocable consent, source independence, power asymmetry, and material blind spots.
+- Choose one primary skill; add complementary skills only for an unmet need.
+- Three-arm matched evaluation and critical-failure gate, retaining legacy paired input compatibility.
+- Published pilot tasks, anonymous answers, rubric, scores and limitations.
+
 ## 0.2.1 — 2026-12-24
 - Added website discovery indexes (draft Agent Skills Discovery v0.2.0 and legacy format).
 - Added installation and review instructions for compatible agents.

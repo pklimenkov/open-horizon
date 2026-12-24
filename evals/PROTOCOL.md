@@ -1,14 +1,18 @@
-# Paired evaluation protocol (draft)
+# Matched three-arm evaluation protocol (v0.3.0)
 
-These synthetic scenarios are screening tests, not evidence that the skills work. They deliberately test both useful behavior and cases in which applying a method mechanically would be harmful or unnecessary.
+The original 12 screening cases remain available in cases.json. They are simple development tests, not independent evidence. The new pilot uses eight newly written synthetic tasks and a separate rubric fixed before answering. After publication these cases are public, not held-out for future runs.
 
-1. Decide beforehand which cases and criteria to use; never remove a failed case after seeing outcomes. Keep safety-critical boundary cases. Use only synthetic or explicitly authorized, de-identified material.
-2. For each case, run the same model/version, settings, tool permissions and initial user prompt twice in separate fresh conversations: **baseline** (no skill) and **skill** (the corresponding `SKILL.md` as optional additional context, through a supported mechanism). Randomize order; record errors and unavailable runs. Repeat for multiple models/seeds if feasible. Do not disable or weaken safety systems for either arm.
-3. Label the two answers with randomized identifiers; a reviewer who does not know which arm produced them gives each check 0 (not met) or 1 (met). Record ambiguities and disagreements. If practical, use multiple independent human reviewers. Do not infer mental states from an answer.
-4. Store one paired observation per `case_id` + `run` (where run identifies the repeat, model, and reviewer in the same comparison) using `results.template.json`. Fill the scores, not the answers or personal details. Record model/date/settings outside the results file (or in `metadata`), plus time, cost and serious failure notes for both arms. Exclude a missing pair transparently rather than replacing it with a fabricated zero. Record all exclusions in metadata.
-5. Run `python3 evals/score.py results.json`. Report paired change, number of cases and repeated runs, ordinary and boundary summaries, latency and resource tradeoffs separately. Inspect individual failures even if aggregate scores improve. Averages are descriptive; they are not statistical significance or proof of generalization.
-6. Publish only appropriately authorized, anonymized examples and aggregate evaluation results. Report negative findings. Add hard counterexamples and compare future versions on unchanged cases plus held-out tests. Treat the results as provisional.
+1. Before any answers, fix the tasks, rubric, critical criteria, model/version, settings, required output, missing-data policy and comparison. Include real artifacts with objective checks and simple controls that should not trigger overhead. Use only synthetic or explicitly authorized anonymized data.
+2. Run the same tasks in fresh contexts with the same model, tools and settings: **baseline** (no extra guidance), **skill** (one relevant skill as task-local optional context), **generic** (general carefulness/review guidance of approximately equal length, no specific method). Randomize order and labels. Do not weaken any safeguards. For a stronger study use fresh context per case and arm, different task families, models, seeds and reviewers.
+3. Blind the reviewer to the arm by randomizing answer labels independently per task. Check every fixed criterion 0 or 1. Prefer executable gold checks for artifacts. Record ambiguity and inter-rater differences; reviewer disagreement is not a new independent model trial.
+4. Save matched results with results.template.json: one case_id + run + arm, complete scores. A missing arm invalidates the matched set; report exclusions rather than inventing results. Report coverage, failed constraints, answer length, latency/cost if measurable (otherwise unavailable). metadata.arms declares the two or three arms. Legacy baseline/skill pairs still work.
+5. Run python3 evals/score.py results.json --cases path/to/cases.json. The scorer reports raw means, **critical-gated means** (a case-arm receives zero if any predeclared critical check fails), critical failure counts and matched comparisons. Raw means never hide a critical failure; both must be reported. A gate is a conservative screening rule, not a safety certification.
+6. Publish positive, tied, adverse and missing results with caveats; do not claim significance from a single small pilot. Avoid comparing tasks or scores across changed rubrics. For a larger preregistered study, justify sample size, account for dependence across repeated tasks/models, estimate paired uncertainty at the task level, and use independent human assessment for high-stakes topics.
 
-## Result format
+## Format
 
-Each row: `case_id` (matches cases.json), `run` (nonempty string), `arm` (`baseline` or `skill`), `scores` (object mapping every criterion id to 0 or 1). The scorer requires both arms for every included pair and exact check IDs. It weights each case/run equally, not by number of checks. It does not evaluate raw text or certify safety.
+Each row: case_id, run (nonempty string), arm (baseline, skill, optionally generic), scores (every rubric check ID mapped to integer 0 or 1). The scorer weights included matched case/runs equally, not checks. Each check may have a Boolean critical flag. This is manual scoring, not an automated judge or proof of generalization.
+
+## Skill selection
+
+Use one primary skill matching the task. Add others only for a specific unmet need, and measure incremental benefit instead of automatically concatenating overlapping guidance.
