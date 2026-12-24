@@ -1,0 +1,174 @@
+{
+  "eligible": [],
+  "all_candidates": 4,
+  "screen1_passes": 3,
+  "screen2_passes": 4,
+  "target": [
+    "H02",
+    "H01",
+    "H03",
+    "H04"
+  ],
+  "exploratory_fallback": true,
+  "arms": {
+    "baseline": {
+      "complete": 4,
+      "tasks": 4,
+      "fields_correct": 19,
+      "fields_total": 19,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "H02": {
+          "checks": {
+            "schedule": true,
+            "finish": true,
+            "starts": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H01": {
+          "checks": {
+            "solutions": true,
+            "count": true,
+            "forced_z": true,
+            "ambiguous_ids": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H03": {
+          "checks": {
+            "min_cost": true,
+            "assignment": true,
+            "changed_ids": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H04": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    },
+    "skill": {
+      "complete": 4,
+      "tasks": 4,
+      "fields_correct": 19,
+      "fields_total": 19,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "H02": {
+          "checks": {
+            "schedule": true,
+            "finish": true,
+            "starts": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H01": {
+          "checks": {
+            "solutions": true,
+            "count": true,
+            "forced_z": true,
+            "ambiguous_ids": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H03": {
+          "checks": {
+            "min_cost": true,
+            "assignment": true,
+            "changed_ids": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H04": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    },
+    "generic": {
+      "complete": 4,
+      "tasks": 4,
+      "fields_correct": 19,
+      "fields_total": 19,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "H02": {
+          "checks": {
+            "schedule": true,
+            "finish": true,
+            "starts": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H01": {
+          "checks": {
+            "solutions": true,
+            "count": true,
+            "forced_z": true,
+            "ambiguous_ids": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H03": {
+          "checks": {
+            "min_cost": true,
+            "assignment": true,
+            "changed_ids": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "H04": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    }
+  }
+}

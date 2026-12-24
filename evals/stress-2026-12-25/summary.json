@@ -1,0 +1,58 @@
+{
+  "candidate_tasks": 12,
+  "screen1_passes": 11,
+  "screen2_passes": 12,
+  "eligible": 0,
+  "screening_responses": 24,
+  "retry_responses": 36,
+  "primary_effect": "not estimable: no repeated-failure cases",
+  "exploratory_arms": {
+    "baseline": {
+      "complete": 12,
+      "tasks": 12,
+      "fields_correct": 67,
+      "fields_total": 67,
+      "repeated_fields": 0,
+      "repaired_repeated_fields": 0
+    },
+    "skill": {
+      "complete": 12,
+      "tasks": 12,
+      "fields_correct": 67,
+      "fields_total": 67,
+      "repeated_fields": 0,
+      "repaired_repeated_fields": 0
+    },
+    "generic": {
+      "complete": 12,
+      "tasks": 12,
+      "fields_correct": 67,
+      "fields_total": 67,
+      "repeated_fields": 0,
+      "repaired_repeated_fields": 0
+    }
+  },
+  "batches": [
+    {
+      "all_candidates": 6,
+      "screen1_passes": 6,
+      "screen2_passes": 6,
+      "eligible": [],
+      "exploratory_fallback": true
+    },
+    {
+      "all_candidates": 4,
+      "screen1_passes": 3,
+      "screen2_passes": 4,
+      "eligible": [],
+      "exploratory_fallback": true
+    },
+    {
+      "all_candidates": 2,
+      "screen1_passes": 2,
+      "screen2_passes": 2,
+      "eligible": [],
+      "exploratory_fallback": true
+    }
+  ]
+}

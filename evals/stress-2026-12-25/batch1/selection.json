@@ -1,0 +1,25 @@
+{
+  "eligible": [],
+  "repeating": {
+    "S03": [],
+    "S06": [],
+    "S04": [],
+    "S05": [],
+    "S01": [],
+    "S02": []
+  },
+  "arm_mapping": {
+    "baseline": "T36",
+    "skill": "T12",
+    "generic": "T54"
+  },
+  "target": [
+    "S03",
+    "S06",
+    "S04",
+    "S05",
+    "S01",
+    "S02"
+  ],
+  "exploratory_fallback": true
+}

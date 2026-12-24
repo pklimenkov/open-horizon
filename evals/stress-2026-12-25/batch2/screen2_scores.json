@@ -1,0 +1,45 @@
+{
+  "H02": {
+    "checks": {
+      "schedule": true,
+      "finish": true,
+      "starts": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "H01": {
+    "checks": {
+      "solutions": true,
+      "count": true,
+      "forced_z": true,
+      "ambiguous_ids": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "H03": {
+    "checks": {
+      "min_cost": true,
+      "assignment": true,
+      "changed_ids": true,
+      "optimal_count": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "H04": {
+    "checks": {
+      "min_cost": true,
+      "remove": true,
+      "topological_order": true,
+      "optimal_count": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  }
+}

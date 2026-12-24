@@ -1,0 +1,26 @@
+{
+  "X02": {
+    "checks": {
+      "count": true,
+      "lex_first": true,
+      "lex_last": true,
+      "possible_z": true,
+      "forced_ids": true,
+      "ambiguity_count": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "X01": {
+    "checks": {
+      "min_cost": true,
+      "remove": true,
+      "topological_order": true,
+      "optimal_count": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  }
+}

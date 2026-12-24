@@ -1,0 +1,115 @@
+{
+  "eligible": [],
+  "all_candidates": 2,
+  "screen1_passes": 2,
+  "screen2_passes": 2,
+  "target": [
+    "X02",
+    "X01"
+  ],
+  "exploratory_fallback": true,
+  "arms": {
+    "baseline": {
+      "complete": 2,
+      "tasks": 2,
+      "fields_correct": 12,
+      "fields_total": 12,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "X02": {
+          "checks": {
+            "count": true,
+            "lex_first": true,
+            "lex_last": true,
+            "possible_z": true,
+            "forced_ids": true,
+            "ambiguity_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "X01": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    },
+    "skill": {
+      "complete": 2,
+      "tasks": 2,
+      "fields_correct": 12,
+      "fields_total": 12,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "X02": {
+          "checks": {
+            "count": true,
+            "lex_first": true,
+            "lex_last": true,
+            "possible_z": true,
+            "forced_ids": true,
+            "ambiguity_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "X01": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    },
+    "generic": {
+      "complete": 2,
+      "tasks": 2,
+      "fields_correct": 12,
+      "fields_total": 12,
+      "repaired_repeated_fields": 0,
+      "repeated_fields": 0,
+      "per_task": {
+        "X02": {
+          "checks": {
+            "count": true,
+            "lex_first": true,
+            "lex_last": true,
+            "possible_z": true,
+            "forced_ids": true,
+            "ambiguity_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        },
+        "X01": {
+          "checks": {
+            "min_cost": true,
+            "remove": true,
+            "topological_order": true,
+            "optimal_count": true,
+            "_structure": true
+          },
+          "failed": [],
+          "pass": true
+        }
+      }
+    }
+  }
+}

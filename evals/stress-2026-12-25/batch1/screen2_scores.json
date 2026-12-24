@@ -1,0 +1,74 @@
+{
+  "S03": {
+    "checks": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "front": true,
+      "side": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "S06": {
+    "checks": {
+      "schedule": true,
+      "red_sequence": true,
+      "blue_sequence": true,
+      "finish": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "S04": {
+    "checks": {
+      "available": true,
+      "orders": true,
+      "accepted": true,
+      "rejected": true,
+      "duplicates": true,
+      "available_after_accepted": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "S05": {
+    "checks": {
+      "processing_order": true,
+      "placements": true,
+      "unplaced": true,
+      "occupied_count": true,
+      "free_cells_by_row": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "S01": {
+    "checks": {
+      "nodes": true,
+      "root": true,
+      "focus": true,
+      "lookup": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  },
+  "S02": {
+    "checks": {
+      "on_hand_N": true,
+      "on_hand_S": true,
+      "net_cogs_by_sale": true,
+      "transferred_costs": true,
+      "rejected": true,
+      "total_net_cogs": true,
+      "_structure": true
+    },
+    "failed": [],
+    "pass": true
+  }
+}

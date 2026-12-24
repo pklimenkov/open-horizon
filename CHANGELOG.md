@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-25
+- Evaluation-only release; unchanged six v0.3.0 skill texts.
+- Published repeat-failure stress pilot: 12 candidates, 24 screening responses, 36 exploratory responses, zero eligible repeated failures; primary effect not estimable.
+- Preserved prior reports and results unchanged.
+
 ## 0.3.0 — 2026-12-25
 - Incorporated three separate internal agent reviews into all six skills: test evidence and stop conditions, distribution of harms, revocable consent, source independence, power asymmetry, and material blind spots.
 - Choose one primary skill; add complementary skills only for an unmet need.

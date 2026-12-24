@@ -1,0 +1,21 @@
+{
+  "eligible": [],
+  "repeating": {
+    "H02": [],
+    "H01": [],
+    "H03": [],
+    "H04": []
+  },
+  "arm_mapping": {
+    "baseline": "T36",
+    "skill": "T12",
+    "generic": "T54"
+  },
+  "target": [
+    "H02",
+    "H01",
+    "H03",
+    "H04"
+  ],
+  "exploratory_fallback": true
+}

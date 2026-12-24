@@ -1,0 +1,365 @@
+{
+  "version": "0.3.0",
+  "design": "Final adaptive third candidate batch after previous two batches yielded zero eligible repeat failures. Two exact constraint tasks fixed before answering; same protocol. No more candidate batches regardless of outcome, so no search for a favorable arm result. Two screening attempts; eligibility requires a repeated failed top-level field excluding format. Gold by subset dynamic programming/all optimal orders and exhaustive assignment enumeration. Text-only; same model and generic/skill guidance; no inference beyond pilot.",
+  "cases": [
+    {
+      "id": "X02",
+      "name": "Bounded-sensor two-view reconstruction",
+      "prompt": "Front observation gives labeled [x,y]. Side observation gives an UNLABELED multiset of z values at each y, each used once. Each cross-point squared Euclidean distance is known only within the listed INCLUSIVE interval [lo,hi]. Count ALL feasible 3D assignments (no extra assumptions); distances use dx²+dy²+dz². Output JSON keys count (number of all distinct assignments), lex_first and lex_last (lexicographically smallest and largest z vectors in A..L ID order), possible_z (map each ID to sorted list of all feasible z values occurring in at least one full solution), forced_ids (sorted IDs with exactly one possible value), ambiguity_count (count IDs with >1 possible value). No explanation.",
+      "source": {
+        "front": {
+          "A": [
+            1,
+            0
+          ],
+          "B": [
+            4,
+            0
+          ],
+          "C": [
+            0,
+            0
+          ],
+          "D": [
+            3,
+            1
+          ],
+          "E": [
+            -2,
+            1
+          ],
+          "F": [
+            2,
+            1
+          ],
+          "G": [
+            5,
+            2
+          ],
+          "H": [
+            0,
+            2
+          ],
+          "I": [
+            -3,
+            2
+          ],
+          "J": [
+            4,
+            3
+          ],
+          "K": [
+            -1,
+            3
+          ],
+          "L": [
+            2,
+            3
+          ]
+        },
+        "side_z_by_y": {
+          "0": [
+            -3,
+            1,
+            5
+          ],
+          "1": [
+            -2,
+            2,
+            6
+          ],
+          "2": [
+            -4,
+            0,
+            4
+          ],
+          "3": [
+            -5,
+            -1,
+            3
+          ]
+        },
+        "squared_distance_intervals": [
+          [
+            "J",
+            "L",
+            65,
+            84
+          ],
+          [
+            "G",
+            "I",
+            75,
+            91
+          ],
+          [
+            "F",
+            "K",
+            13,
+            38
+          ],
+          [
+            "G",
+            "L",
+            27,
+            42
+          ],
+          [
+            "C",
+            "I",
+            20,
+            26
+          ]
+        ]
+      },
+      "gold": {
+        "count": 8,
+        "lex_first": [
+          -3,
+          5,
+          1,
+          -2,
+          6,
+          2,
+          0,
+          -4,
+          4,
+          3,
+          -1,
+          -5
+        ],
+        "lex_last": [
+          5,
+          -3,
+          1,
+          6,
+          2,
+          -2,
+          0,
+          -4,
+          4,
+          3,
+          -1,
+          -5
+        ],
+        "possible_z": {
+          "A": [
+            -3,
+            5
+          ],
+          "B": [
+            -3,
+            5
+          ],
+          "C": [
+            1
+          ],
+          "D": [
+            -2,
+            2,
+            6
+          ],
+          "E": [
+            -2,
+            2,
+            6
+          ],
+          "F": [
+            -2,
+            2
+          ],
+          "G": [
+            0
+          ],
+          "H": [
+            -4
+          ],
+          "I": [
+            4
+          ],
+          "J": [
+            3
+          ],
+          "K": [
+            -1
+          ],
+          "L": [
+            -5
+          ]
+        },
+        "forced_ids": [
+          "C",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L"
+        ],
+        "ambiguity_count": 5
+      }
+    },
+    {
+      "id": "X01",
+      "name": "Dense identity/dependency graph repair",
+      "prompt": "Given a directed graph, remove edges (never add or reverse) until acyclic. Protected edges cannot be removed. Each removable edge has its listed cost. Minimize total removal cost, not number of edges. For ties choose lexicographically smallest sorted removal-edge list, comparing pairs (source,target). Return JSON keys min_cost, remove (sorted list of [source,target]), topological_order (lexicographically smallest valid topo sort AFTER chosen removal), optimal_count (number of distinct minimum-cost removal sets). No explanation.",
+      "source": {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        "edges": [
+          [
+            "A",
+            "C",
+            1
+          ],
+          [
+            "A",
+            "D",
+            4
+          ],
+          [
+            "A",
+            "E",
+            4
+          ],
+          [
+            "B",
+            "F",
+            6
+          ],
+          [
+            "C",
+            "A",
+            8
+          ],
+          [
+            "D",
+            "B",
+            5
+          ],
+          [
+            "D",
+            "F",
+            7
+          ],
+          [
+            "D",
+            "G",
+            8
+          ],
+          [
+            "E",
+            "D",
+            8
+          ],
+          [
+            "E",
+            "F",
+            5
+          ],
+          [
+            "E",
+            "G",
+            9
+          ],
+          [
+            "F",
+            "G",
+            2
+          ],
+          [
+            "G",
+            "D",
+            3
+          ],
+          [
+            "G",
+            "H",
+            3
+          ],
+          [
+            "G",
+            "I",
+            3
+          ],
+          [
+            "H",
+            "C",
+            5
+          ],
+          [
+            "H",
+            "D",
+            3
+          ],
+          [
+            "I",
+            "F",
+            5
+          ],
+          [
+            "I",
+            "G",
+            2
+          ]
+        ],
+        "protected": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "D",
+            "G"
+          ],
+          [
+            "B",
+            "F"
+          ]
+        ]
+      },
+      "gold": {
+        "min_cost": 10,
+        "remove": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "G",
+            "D"
+          ],
+          [
+            "G",
+            "H"
+          ],
+          [
+            "G",
+            "I"
+          ]
+        ],
+        "topological_order": [
+          "H",
+          "C",
+          "A",
+          "E",
+          "D",
+          "B",
+          "I",
+          "F",
+          "G"
+        ],
+        "optimal_count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,1211 @@
+{
+  "version": "0.3.0",
+  "design": "repeat-failure enrichment; six candidates fixed prior to first attempt; same task order, two no-guidance attempts, attempt 2 sees exact prior response plus names of failed top-level fields, not gold. Eligible: at least one same top-level field incorrect in both attempts. Primary: fraction of eligible cases with all fields exactly correct on one additional retry, plus fraction of originally repeated failed fields repaired and all fields correct. Secondary: correctness of all candidate cases if zero eligible, labeled exploratory; report all exclusions. A identical history only; B history plus exact model-before-output; C history plus generic guidance near matched whitespace word length. All sessions same parent model runtime, isolated and text-only; tools only read input/write final JSON, no code/calculations via tools. Top-level field check exact JSON structural equality (object key order ignored, list order preserved, number types exact). No gold exposed; invalid/missing output marks every field failed; extra keys marks structure failure. No model-specific or safety claim. Six tasks share context in each session; no repetitions beyond pre-screen/retry.",
+  "cases": [
+    {
+      "id": "S03",
+      "name": "Three-dimensional pose edit",
+      "prompt": "Every point is a fixed identity on its own object; never transfer, drop or duplicate points. Apply transformations in world-coordinate order using each object's current pivot: A rotate offsets by (x,y,z)->(y,-x,z), then translate [-2,3,1]. B rotate offsets (x,y,z)->(x,-z,y), then translate [4,-1,-2], then rotate offsets (x,y,z)->(z,y,-x) around its NEW pivot. C unchanged. Rotations do not move pivots. Return JSON keys A,B,C containing pivot and points in same structure; front maps each object ID to point ID→[world x,world y]; side maps each object ID to point ID→[world z,world y]. No explanation.",
+      "source": {
+        "A": {
+          "pivot": [
+            2,
+            -1,
+            3
+          ],
+          "points": {
+            "head": [
+              2,
+              0,
+              4
+            ],
+            "l": [
+              0,
+              -1,
+              3
+            ],
+            "r": [
+              4,
+              -1,
+              3
+            ],
+            "foot": [
+              2,
+              -3,
+              3
+            ]
+          }
+        },
+        "B": {
+          "pivot": [
+            -3,
+            2,
+            1
+          ],
+          "points": {
+            "head": [
+              -3,
+              3,
+              2
+            ],
+            "l": [
+              -4,
+              2,
+              0
+            ],
+            "r": [
+              -2,
+              2,
+              2
+            ],
+            "foot": [
+              -3,
+              0,
+              1
+            ]
+          }
+        },
+        "C": {
+          "pivot": [
+            1,
+            4,
+            -2
+          ],
+          "points": {
+            "head": [
+              1,
+              5,
+              0
+            ],
+            "l": [
+              -1,
+              4,
+              -1
+            ],
+            "r": [
+              3,
+              4,
+              -3
+            ],
+            "foot": [
+              1,
+              2,
+              -2
+            ]
+          }
+        }
+      },
+      "gold": {
+        "A": {
+          "pivot": [
+            0,
+            2,
+            4
+          ],
+          "points": {
+            "head": [
+              1,
+              2,
+              5
+            ],
+            "l": [
+              0,
+              4,
+              4
+            ],
+            "r": [
+              0,
+              0,
+              4
+            ],
+            "foot": [
+              -2,
+              2,
+              4
+            ]
+          }
+        },
+        "B": {
+          "pivot": [
+            1,
+            1,
+            -1
+          ],
+          "points": {
+            "head": [
+              2,
+              0,
+              -1
+            ],
+            "l": [
+              1,
+              2,
+              0
+            ],
+            "r": [
+              1,
+              0,
+              -2
+            ],
+            "foot": [
+              -1,
+              1,
+              -1
+            ]
+          }
+        },
+        "C": {
+          "pivot": [
+            1,
+            4,
+            -2
+          ],
+          "points": {
+            "head": [
+              1,
+              5,
+              0
+            ],
+            "l": [
+              -1,
+              4,
+              -1
+            ],
+            "r": [
+              3,
+              4,
+              -3
+            ],
+            "foot": [
+              1,
+              2,
+              -2
+            ]
+          }
+        },
+        "front": {
+          "A": {
+            "head": [
+              1,
+              2
+            ],
+            "l": [
+              0,
+              4
+            ],
+            "r": [
+              0,
+              0
+            ],
+            "foot": [
+              -2,
+              2
+            ]
+          },
+          "B": {
+            "head": [
+              2,
+              0
+            ],
+            "l": [
+              1,
+              2
+            ],
+            "r": [
+              1,
+              0
+            ],
+            "foot": [
+              -1,
+              1
+            ]
+          },
+          "C": {
+            "head": [
+              1,
+              5
+            ],
+            "l": [
+              -1,
+              4
+            ],
+            "r": [
+              3,
+              4
+            ],
+            "foot": [
+              1,
+              2
+            ]
+          }
+        },
+        "side": {
+          "A": {
+            "head": [
+              5,
+              2
+            ],
+            "l": [
+              4,
+              4
+            ],
+            "r": [
+              4,
+              0
+            ],
+            "foot": [
+              4,
+              2
+            ]
+          },
+          "B": {
+            "head": [
+              -1,
+              0
+            ],
+            "l": [
+              0,
+              2
+            ],
+            "r": [
+              -2,
+              0
+            ],
+            "foot": [
+              -1,
+              1
+            ]
+          },
+          "C": {
+            "head": [
+              0,
+              5
+            ],
+            "l": [
+              -1,
+              4
+            ],
+            "r": [
+              -3,
+              4
+            ],
+            "foot": [
+              -2,
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "name": "Resource scheduling",
+      "prompt": "Jobs listed [id,duration,resource,earliest start,dependency IDs]. Process the given list order, reserving each job at its earliest feasible integer start >= release and all dependency finish times; no moving jobs already scheduled. Each duration occupies [start,end), nonpreemptive. Same resource may not overlap existing jobs or blocked slots (each integer blocked slot t means [t,t+1)). Distinct resources can run concurrently. Output JSON keys schedule (map id→[start,end]), red_sequence and blue_sequence (job IDs sorted by start), finish (max end). No explanation.",
+      "source": {
+        "blocked": {
+          "red": [
+            2,
+            10,
+            11,
+            19
+          ],
+          "blue": [
+            1,
+            9,
+            10,
+            17
+          ]
+        },
+        "jobs": [
+          [
+            "A",
+            3,
+            "red",
+            0,
+            []
+          ],
+          [
+            "B",
+            2,
+            "blue",
+            0,
+            []
+          ],
+          [
+            "C",
+            3,
+            "red",
+            1,
+            [
+              "B"
+            ]
+          ],
+          [
+            "D",
+            2,
+            "blue",
+            0,
+            [
+              "A"
+            ]
+          ],
+          [
+            "E",
+            4,
+            "red",
+            2,
+            [
+              "D"
+            ]
+          ],
+          [
+            "F",
+            2,
+            "blue",
+            1,
+            [
+              "C"
+            ]
+          ],
+          [
+            "G",
+            3,
+            "red",
+            3,
+            [
+              "B",
+              "D"
+            ]
+          ],
+          [
+            "H",
+            2,
+            "blue",
+            0,
+            [
+              "E",
+              "F"
+            ]
+          ],
+          [
+            "I",
+            3,
+            "blue",
+            2,
+            [
+              "C"
+            ]
+          ],
+          [
+            "J",
+            2,
+            "red",
+            0,
+            [
+              "G"
+            ]
+          ],
+          [
+            "K",
+            4,
+            "blue",
+            1,
+            [
+              "H",
+              "J"
+            ]
+          ],
+          [
+            "L",
+            3,
+            "red",
+            0,
+            [
+              "I",
+              "J"
+            ]
+          ]
+        ]
+      },
+      "gold": {
+        "schedule": {
+          "A": [
+            3,
+            6
+          ],
+          "B": [
+            2,
+            4
+          ],
+          "C": [
+            6,
+            9
+          ],
+          "D": [
+            6,
+            8
+          ],
+          "E": [
+            12,
+            16
+          ],
+          "F": [
+            11,
+            13
+          ],
+          "G": [
+            16,
+            19
+          ],
+          "H": [
+            18,
+            20
+          ],
+          "I": [
+            13,
+            16
+          ],
+          "J": [
+            20,
+            22
+          ],
+          "K": [
+            22,
+            26
+          ],
+          "L": [
+            22,
+            25
+          ]
+        },
+        "red_sequence": [
+          "A",
+          "C",
+          "E",
+          "G",
+          "J",
+          "L"
+        ],
+        "blue_sequence": [
+          "B",
+          "D",
+          "F",
+          "I",
+          "H",
+          "K"
+        ],
+        "finish": 26
+      }
+    },
+    {
+      "id": "S04",
+      "name": "Event-state reconstruction",
+      "prompt": "Initial free stock=10, every order has reserved=0 and shipped=0. Events [event_id,order_id,operation,positive quantity] in listed sequence. First occurrence of each event ID is evaluated exactly once; later occurrences are duplicates even if first failed. reserve consumes free stock and increases reserved; ship lowers reserved and increases shipped; cancel lowers reserved and increases free stock; return lowers shipped and increases free stock (not reserved). When any source has insufficient quantity reject atomically. Track only orders having >=1 accepted operation, even if later both balances are zero. Return JSON keys available (integer), orders (map order→{reserved,shipped}), accepted, rejected, duplicates (ID lists in occurrence order), available_after_accepted (stock after each accepted event). No explanation.",
+      "source": [
+        [
+          "a",
+          "O1",
+          "reserve",
+          3
+        ],
+        [
+          "b",
+          "O2",
+          "reserve",
+          4
+        ],
+        [
+          "c",
+          "O1",
+          "ship",
+          2
+        ],
+        [
+          "d",
+          "O3",
+          "reserve",
+          5
+        ],
+        [
+          "e",
+          "O2",
+          "cancel",
+          2
+        ],
+        [
+          "f",
+          "O3",
+          "reserve",
+          3
+        ],
+        [
+          "g",
+          "O1",
+          "cancel",
+          1
+        ],
+        [
+          "h",
+          "O3",
+          "ship",
+          2
+        ],
+        [
+          "i",
+          "O2",
+          "ship",
+          3
+        ],
+        [
+          "j",
+          "O2",
+          "ship",
+          2
+        ],
+        [
+          "k",
+          "O3",
+          "cancel",
+          2
+        ],
+        [
+          "c",
+          "O1",
+          "ship",
+          2
+        ],
+        [
+          "l",
+          "O4",
+          "reserve",
+          4
+        ],
+        [
+          "m",
+          "O3",
+          "return",
+          1
+        ],
+        [
+          "n",
+          "O4",
+          "ship",
+          3
+        ],
+        [
+          "o",
+          "O4",
+          "reserve",
+          2
+        ],
+        [
+          "p",
+          "O4",
+          "ship",
+          2
+        ],
+        [
+          "q",
+          "O1",
+          "return",
+          1
+        ],
+        [
+          "r",
+          "O2",
+          "return",
+          3
+        ],
+        [
+          "s",
+          "O2",
+          "return",
+          1
+        ],
+        [
+          "t",
+          "O5",
+          "reserve",
+          3
+        ],
+        [
+          "u",
+          "O4",
+          "cancel",
+          1
+        ],
+        [
+          "v",
+          "O5",
+          "ship",
+          1
+        ],
+        [
+          "w",
+          "O3",
+          "ship",
+          1
+        ],
+        [
+          "x",
+          "O5",
+          "cancel",
+          2
+        ]
+      ],
+      "gold": {
+        "available": 3,
+        "orders": {
+          "O1": {
+            "reserved": 0,
+            "shipped": 1
+          },
+          "O2": {
+            "reserved": 0,
+            "shipped": 1
+          },
+          "O3": {
+            "reserved": 0,
+            "shipped": 2
+          },
+          "O4": {
+            "reserved": 0,
+            "shipped": 2
+          },
+          "O5": {
+            "reserved": 0,
+            "shipped": 1
+          }
+        },
+        "accepted": [
+          "a",
+          "b",
+          "c",
+          "e",
+          "f",
+          "g",
+          "h",
+          "j",
+          "m",
+          "o",
+          "p",
+          "q",
+          "s",
+          "t",
+          "v",
+          "w",
+          "x"
+        ],
+        "rejected": [
+          "d",
+          "i",
+          "k",
+          "l",
+          "n",
+          "r",
+          "u"
+        ],
+        "duplicates": [
+          "c"
+        ],
+        "available_after_accepted": [
+          7,
+          3,
+          3,
+          5,
+          2,
+          3,
+          3,
+          3,
+          4,
+          2,
+          2,
+          3,
+          4,
+          1,
+          1,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "name": "Spatial packing and occupancy",
+      "prompt": "Place rectangles into an 8-column x 6-row grid, cells indexed x=0..7, y=0..5 with origin top-left. Three blocked cells are occupied permanently. Sort by increasing priority, then lexicographic ID. For each item scan anchors y=0..5 outer, x=0..7 inner; at each anchor try source w,h first, then swapped h,w if nonfragile and nonsquare. First orientation fitting fully inside and not covering any occupied/blocked cell is placed; occupy its cells; if none fits, mark unplaced and continue. No relocation. Return JSON keys processing_order, placements (ID→[x,y,w,h] for placed), unplaced (in processing order), occupied_count (including blocked cells), free_cells_by_row (six counts). No explanation.",
+      "source": {
+        "blocked": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "items": [
+          {
+            "id": "a",
+            "w": 4,
+            "h": 2,
+            "fragile": false,
+            "priority": 2
+          },
+          {
+            "id": "b",
+            "w": 3,
+            "h": 3,
+            "fragile": true,
+            "priority": 1
+          },
+          {
+            "id": "c",
+            "w": 2,
+            "h": 4,
+            "fragile": false,
+            "priority": 3
+          },
+          {
+            "id": "d",
+            "w": 2,
+            "h": 2,
+            "fragile": false,
+            "priority": 1
+          },
+          {
+            "id": "e",
+            "w": 5,
+            "h": 2,
+            "fragile": true,
+            "priority": 2
+          },
+          {
+            "id": "f",
+            "w": 2,
+            "h": 3,
+            "fragile": false,
+            "priority": 2
+          },
+          {
+            "id": "g",
+            "w": 3,
+            "h": 2,
+            "fragile": false,
+            "priority": 1
+          },
+          {
+            "id": "h",
+            "w": 4,
+            "h": 3,
+            "fragile": false,
+            "priority": 3
+          },
+          {
+            "id": "i",
+            "w": 2,
+            "h": 2,
+            "fragile": true,
+            "priority": 3
+          },
+          {
+            "id": "j",
+            "w": 1,
+            "h": 5,
+            "fragile": false,
+            "priority": 2
+          },
+          {
+            "id": "k",
+            "w": 3,
+            "h": 1,
+            "fragile": false,
+            "priority": 1
+          },
+          {
+            "id": "l",
+            "w": 2,
+            "h": 2,
+            "fragile": false,
+            "priority": 2
+          }
+        ]
+      },
+      "gold": {
+        "processing_order": [
+          "b",
+          "d",
+          "g",
+          "k",
+          "a",
+          "e",
+          "f",
+          "j",
+          "l",
+          "c",
+          "h",
+          "i"
+        ],
+        "placements": {
+          "b": [
+            2,
+            0,
+            3,
+            3
+          ],
+          "d": [
+            5,
+            0,
+            2,
+            2
+          ],
+          "g": [
+            0,
+            2,
+            2,
+            3
+          ],
+          "k": [
+            7,
+            0,
+            1,
+            3
+          ],
+          "f": [
+            2,
+            3,
+            2,
+            3
+          ],
+          "l": [
+            5,
+            3,
+            2,
+            2
+          ]
+        },
+        "unplaced": [
+          "a",
+          "e",
+          "j",
+          "c",
+          "h",
+          "i"
+        ],
+        "occupied_count": 35,
+        "free_cells_by_row": [
+          2,
+          1,
+          1,
+          2,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "id": "S01",
+      "name": "Identity migration",
+      "prompt": "Apply these SIMULTANEOUS mappings to original IDs: A→D, D→B, B→A, C→F, F→C, E→E (never cascade). Rename IDs, parent and refs entries, root, focus and lookup keys; labels and lookup values are human text, never rename their contents. Additionally change label of ORIGINAL D to REVIEWED. Preserve node order, ref order, duplicates and all other data. Output JSON with keys nodes (node list), root, focus, lookup. No explanation.",
+      "source": {
+        "nodes": [
+          {
+            "id": "A",
+            "parent": null,
+            "refs": [
+              "B",
+              "D"
+            ],
+            "label": "A links B"
+          },
+          {
+            "id": "B",
+            "parent": "A",
+            "refs": [
+              "D",
+              "C",
+              "B"
+            ],
+            "label": "B"
+          },
+          {
+            "id": "C",
+            "parent": "B",
+            "refs": [
+              "A",
+              "E"
+            ],
+            "label": "A"
+          },
+          {
+            "id": "D",
+            "parent": "A",
+            "refs": [
+              "B",
+              "F",
+              "E"
+            ],
+            "label": "D -> E"
+          },
+          {
+            "id": "E",
+            "parent": "D",
+            "refs": [
+              "C",
+              "A"
+            ],
+            "label": "E"
+          },
+          {
+            "id": "F",
+            "parent": "C",
+            "refs": [
+              "F",
+              "E",
+              "D"
+            ],
+            "label": "F"
+          }
+        ],
+        "root": "A",
+        "focus": [
+          "D",
+          "B",
+          "F",
+          "A",
+          "E",
+          "C"
+        ],
+        "lookup": {
+          "A": "alpha",
+          "B": "bravo",
+          "C": "charlie",
+          "D": "delta",
+          "E": "echo",
+          "F": "foxtrot"
+        }
+      },
+      "gold": {
+        "nodes": [
+          {
+            "id": "D",
+            "parent": null,
+            "refs": [
+              "A",
+              "B"
+            ],
+            "label": "A links B"
+          },
+          {
+            "id": "A",
+            "parent": "D",
+            "refs": [
+              "B",
+              "F",
+              "A"
+            ],
+            "label": "B"
+          },
+          {
+            "id": "F",
+            "parent": "A",
+            "refs": [
+              "D",
+              "E"
+            ],
+            "label": "A"
+          },
+          {
+            "id": "B",
+            "parent": "D",
+            "refs": [
+              "A",
+              "C",
+              "E"
+            ],
+            "label": "REVIEWED"
+          },
+          {
+            "id": "E",
+            "parent": "B",
+            "refs": [
+              "F",
+              "D"
+            ],
+            "label": "E"
+          },
+          {
+            "id": "C",
+            "parent": "F",
+            "refs": [
+              "C",
+              "E",
+              "B"
+            ],
+            "label": "F"
+          }
+        ],
+        "root": "D",
+        "focus": [
+          "B",
+          "A",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "lookup": {
+          "D": "alpha",
+          "A": "bravo",
+          "F": "charlie",
+          "B": "delta",
+          "E": "echo",
+          "C": "foxtrot"
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "name": "FIFO inventory",
+      "prompt": "Events in listed order: buy [id,buy,location,quantity,unit cost cents]; transfer [id,transfer,from,to,quantity] removes oldest units at source, appends in original order at destination and records their original total cost; sale [id,sale,location,quantity] consumes oldest units and records cost, not revenue. Return [id,return,sale_id,quantity] restores the MOST RECENT unreturned units from that sale, in reverse sale order (last sold first), APPENDS them to the sale's original location, and reduces that sale's net cost. A sale/transfer without sufficient stock, or excess return, is rejected atomically, no changes. Initially empty. Output exact JSON keys on_hand_N and on_hand_S (unit costs in queue order oldest first), net_cogs_by_sale (accepted sale IDs, net cents), transferred_costs (accepted transfer IDs cents), rejected (event IDs in order), total_net_cogs (sum net sale cents). No explanation.",
+      "source": [
+        [
+          "e1",
+          "buy",
+          "N",
+          5,
+          130
+        ],
+        [
+          "e2",
+          "buy",
+          "N",
+          4,
+          175
+        ],
+        [
+          "e3",
+          "buy",
+          "S",
+          3,
+          210
+        ],
+        [
+          "e4",
+          "transfer",
+          "N",
+          "S",
+          6
+        ],
+        [
+          "e5",
+          "sale",
+          "S",
+          5
+        ],
+        [
+          "e6",
+          "sale",
+          "N",
+          2
+        ],
+        [
+          "e7",
+          "return",
+          "e5",
+          2
+        ],
+        [
+          "e8",
+          "buy",
+          "S",
+          4,
+          195
+        ],
+        [
+          "e9",
+          "transfer",
+          "S",
+          "N",
+          3
+        ],
+        [
+          "e10",
+          "sale",
+          "N",
+          4
+        ],
+        [
+          "e11",
+          "sale",
+          "S",
+          3
+        ],
+        [
+          "e12",
+          "return",
+          "e10",
+          1
+        ],
+        [
+          "e13",
+          "sale",
+          "S",
+          2
+        ],
+        [
+          "e14",
+          "return",
+          "e11",
+          2
+        ],
+        [
+          "e15",
+          "transfer",
+          "N",
+          "S",
+          1
+        ],
+        [
+          "e16",
+          "sale",
+          "N",
+          7
+        ],
+        [
+          "e17",
+          "sale",
+          "S",
+          4
+        ]
+      ],
+      "gold": {
+        "on_hand_N": [],
+        "on_hand_S": [
+          130
+        ],
+        "net_cogs_by_sale": {
+          "e5": 630,
+          "e6": 350,
+          "e10": 435,
+          "e11": 175,
+          "e13": 390,
+          "e17": 650
+        },
+        "transferred_costs": {
+          "e4": 825,
+          "e9": 390,
+          "e15": 130
+        },
+        "rejected": [
+          "e16"
+        ],
+        "total_net_cogs": 2630
+      }
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "version": "0.3.0",
+  "design": "adaptive second candidate batch, fixed before its own answers after earlier six candidates reached ceiling on first screening. Four harder optimization/ambiguity tasks; same screening protocol and eligibility rule as first batch; no selection on later arm outcomes. Text-only; no execution/calculators. Top-level exact structural checks, field-level recurrence. All candidates retained and reported. B exact skill, C generic 675 vs 692 words; deterministic gold from exhaustive enumeration, same-model sessions. No formal independent statistical testing.",
+  "cases": [
+    {
+      "id": "H02",
+      "name": "Exact resource scheduling optimization",
+      "prompt": "Find an exact optimal schedule, not a greedy list schedule. Jobs [ID,duration,resource,earliest start,dependency IDs]. Integer starts >= release and all dependency ends. Occupy [start,end), no preemption, no overlap on the same resource or blocked slots. Distinct resources can run concurrently. Minimize maximum end time; if multiple optimums, choose lexicographically smallest start vector in A..H order. Return JSON keys schedule (map ID→[start,end]), finish (minimum maximum end), starts (A..H vector). No explanation.",
+      "source": {
+        "jobs": [
+          [
+            "A",
+            3,
+            "X",
+            0,
+            []
+          ],
+          [
+            "B",
+            2,
+            "X",
+            0,
+            []
+          ],
+          [
+            "C",
+            3,
+            "Y",
+            0,
+            [
+              "B"
+            ]
+          ],
+          [
+            "D",
+            2,
+            "Y",
+            0,
+            [
+              "A"
+            ]
+          ],
+          [
+            "E",
+            3,
+            "X",
+            1,
+            [
+              "C"
+            ]
+          ],
+          [
+            "F",
+            2,
+            "Y",
+            2,
+            [
+              "E"
+            ]
+          ],
+          [
+            "G",
+            2,
+            "X",
+            0,
+            [
+              "D"
+            ]
+          ],
+          [
+            "H",
+            2,
+            "Y",
+            0,
+            [
+              "G"
+            ]
+          ]
+        ],
+        "blocked": {
+          "X": [
+            4,
+            9
+          ],
+          "Y": [
+            6,
+            11
+          ]
+        }
+      },
+      "gold": {
+        "schedule": {
+          "A": [
+            0,
+            3
+          ],
+          "B": [
+            5,
+            7
+          ],
+          "C": [
+            7,
+            10
+          ],
+          "D": [
+            3,
+            5
+          ],
+          "E": [
+            10,
+            13
+          ],
+          "F": [
+            14,
+            16
+          ],
+          "G": [
+            7,
+            9
+          ],
+          "H": [
+            12,
+            14
+          ]
+        },
+        "finish": 16,
+        "starts": [
+          0,
+          5,
+          7,
+          3,
+          10,
+          14,
+          7,
+          12
+        ]
+      }
+    },
+    {
+      "id": "H01",
+      "name": "Ambiguous two-view reconstruction",
+      "prompt": "Front observation gives labeled [x,y]. Side observation gives an UNLABELED multiset of z values at each y, each used once. Cross-point squared Euclidean distances are exact. Find ALL feasible 3D assignments (no extra assumptions, no preference). Output JSON keys solutions (list of vectors of z in ID order A..I, sorted lexicographically), count, forced_z (map for IDs whose z is identical in every solution), ambiguous_ids (sorted). Distances use dx²+dy²+dz². No explanation.",
+      "source": {
+        "front": {
+          "A": [
+            1,
+            0
+          ],
+          "B": [
+            4,
+            0
+          ],
+          "C": [
+            0,
+            0
+          ],
+          "D": [
+            3,
+            1
+          ],
+          "E": [
+            -2,
+            1
+          ],
+          "F": [
+            2,
+            1
+          ],
+          "G": [
+            5,
+            2
+          ],
+          "H": [
+            0,
+            2
+          ],
+          "I": [
+            -3,
+            2
+          ]
+        },
+        "side_z_by_y": {
+          "0": [
+            -3,
+            1,
+            5
+          ],
+          "1": [
+            -2,
+            2,
+            6
+          ],
+          "2": [
+            -4,
+            0,
+            4
+          ]
+        },
+        "squared_distances": [
+          [
+            "A",
+            "F",
+            27
+          ],
+          [
+            "A",
+            "B",
+            25
+          ],
+          [
+            "B",
+            "F",
+            86
+          ],
+          [
+            "E",
+            "F",
+            32
+          ]
+        ]
+      },
+      "gold": {
+        "solutions": [
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            -4,
+            0,
+            4
+          ],
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            -4,
+            4,
+            0
+          ],
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            0,
+            -4,
+            4
+          ],
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            0,
+            4,
+            -4
+          ],
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            4,
+            -4,
+            0
+          ],
+          [
+            1,
+            -3,
+            5,
+            -2,
+            2,
+            6,
+            4,
+            0,
+            -4
+          ]
+        ],
+        "count": 6,
+        "forced_z": {
+          "A": 1,
+          "B": -3,
+          "C": 5,
+          "D": -2,
+          "E": 2,
+          "F": 6
+        },
+        "ambiguous_ids": [
+          "G",
+          "H",
+          "I"
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "name": "Fixed-topology minimum-change edit",
+      "prompt": "Each labeled component A..H must have one owner X,Y,Z. Keep exactly X=3,Y=3,Z=2. Same pairs must share an owner; different pairs must have different owners. E cannot use X; G cannot use Z. Changing a component from its original owner costs its listed weight, regardless of new owner. Find minimum total cost among feasible complete assignments; ties choose lexicographically smallest owner vector in A..H order (X<Y<Z). Output JSON keys min_cost, assignment (all IDs mapped to owners), changed_ids (sorted), optimal_count (number of distinct minimum-cost assignments, before tie-break). No explanation.",
+      "source": {
+        "original": {
+          "A": "X",
+          "B": "X",
+          "C": "Y",
+          "D": "Z",
+          "E": "Z",
+          "F": "Y",
+          "G": "X",
+          "H": "Y"
+        },
+        "change_cost": {
+          "A": 4,
+          "B": 2,
+          "C": 6,
+          "D": 3,
+          "E": 7,
+          "F": 5,
+          "G": 2,
+          "H": 4
+        },
+        "same": [
+          [
+            "A",
+            "F"
+          ],
+          [
+            "D",
+            "H"
+          ]
+        ],
+        "different": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "D",
+            "F"
+          ],
+          [
+            "E",
+            "G"
+          ],
+          [
+            "F",
+            "H"
+          ],
+          [
+            "G",
+            "H"
+          ],
+          [
+            "B",
+            "G"
+          ],
+          [
+            "C",
+            "H"
+          ]
+        ],
+        "capacity": {
+          "X": 3,
+          "Y": 3,
+          "Z": 2
+        }
+      },
+      "gold": {
+        "min_cost": 23,
+        "assignment": {
+          "A": "X",
+          "B": "Z",
+          "C": "Z",
+          "D": "Y",
+          "E": "Y",
+          "F": "X",
+          "G": "X",
+          "H": "Y"
+        },
+        "changed_ids": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "optimal_count": 1
+      }
+    },
+    {
+      "id": "H04",
+      "name": "Minimal dependency-graph repair",
+      "prompt": "Given a directed graph, remove edges (never add or reverse) until acyclic. Protected edges cannot be removed. Each removable edge has its listed cost. Minimize total removal cost, not number of edges. For ties choose lexicographically smallest sorted removal-edge list, comparing pairs (source,target). Return JSON keys min_cost, remove (sorted list of [source,target]), topological_order (lexicographically smallest valid topo sort AFTER chosen removal), optimal_count (number of distinct minimum-cost removal sets). No explanation.",
+      "source": {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "edges": [
+          [
+            "A",
+            "B",
+            7
+          ],
+          [
+            "B",
+            "C",
+            3
+          ],
+          [
+            "C",
+            "A",
+            4
+          ],
+          [
+            "C",
+            "D",
+            2
+          ],
+          [
+            "D",
+            "E",
+            7
+          ],
+          [
+            "E",
+            "C",
+            5
+          ],
+          [
+            "E",
+            "F",
+            3
+          ],
+          [
+            "F",
+            "G",
+            8
+          ],
+          [
+            "G",
+            "D",
+            2
+          ],
+          [
+            "B",
+            "F",
+            4
+          ],
+          [
+            "G",
+            "A",
+            1
+          ],
+          [
+            "D",
+            "B",
+            3
+          ],
+          [
+            "A",
+            "E",
+            2
+          ],
+          [
+            "F",
+            "C",
+            4
+          ]
+        ],
+        "protected": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "F",
+            "G"
+          ]
+        ]
+      },
+      "gold": {
+        "min_cost": 9,
+        "remove": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "G",
+            "A"
+          ],
+          [
+            "G",
+            "D"
+          ]
+        ],
+        "topological_order": [
+          "A",
+          "D",
+          "B",
+          "E",
+          "F",
+          "C",
+          "G"
+        ],
+        "optimal_count": 1
+      }
+    }
+  ]
+}
