@@ -1,0 +1,47 @@
+{
+  "dimensions": [
+    2041,
+    771
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "target_kg": 101,
+      "estimated_angle_deg": 52.0486069953449,
+      "estimated_kg": 101.02430349767245,
+      "tick_peaks": 151,
+      "major_tick_peaks": 16,
+      "max_tick_angular_deviation_deg": 0.35000000006272103,
+      "hub_px": [
+        340.465625,
+        341.6375
+      ]
+    },
+    {
+      "panel": 2,
+      "target_kg": 73,
+      "estimated_angle_deg": -4.072008368903616,
+      "estimated_kg": 72.96399581554819,
+      "tick_peaks": 151,
+      "major_tick_peaks": 16,
+      "max_tick_angular_deviation_deg": 0.3499999999724537,
+      "hub_px": [
+        1019.9642857142857,
+        341.4220779220779
+      ]
+    },
+    {
+      "panel": 3,
+      "target_kg": 116,
+      "estimated_angle_deg": 81.61813986556717,
+      "estimated_kg": 115.80906993278359,
+      "tick_peaks": 151,
+      "major_tick_peaks": 16,
+      "max_tick_angular_deviation_deg": 0.4000000000686441,
+      "hub_px": [
+        1701.436746987952,
+        342.328313253012
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "A": [
+    {
+      "center": [
+        362,
+        341
+      ],
+      "tip": [
+        538,
+        218
+      ],
+      "pca_angle": 55.52124898992334,
+      "tick_count": 161,
+      "first_tick_angle": -146.36492679876247,
+      "last_tick_angle": 147.9360194890592,
+      "max_tick_grid_error_deg": null,
+      "nearest_tick_index": 110,
+      "local_reading": null,
+      "local_scale_valid": false,
+      "full_scale_valid": false,
+      "one_needle": true,
+      "note": "A needle stops short; extended ray is near first tick after 100."
+    },
+    {
+      "center": [
+        1086,
+        341
+      ],
+      "tip": [
+        1051,
+        134
+      ],
+      "pca_angle": -9.192054561860102,
+      "tick_count": 161,
+      "first_tick_angle": -146.36492679876247,
+      "last_tick_angle": 147.9360194890592,
+      "max_tick_grid_error_deg": null,
+      "nearest_tick_index": 75,
+      "local_reading": null,
+      "local_scale_valid": false,
+      "full_scale_valid": false,
+      "one_needle": true,
+      "note": "A needle stops short; extended ray is near 70\u201371, not 73."
+    },
+    {
+      "center": [
+        1810,
+        341
+      ],
+      "tip": [
+        2036,
+        293
+      ],
+      "pca_angle": 78.33847129603355,
+      "tick_count": 161,
+      "first_tick_angle": -146.36492679876247,
+      "last_tick_angle": 147.88697893026546,
+      "max_tick_grid_error_deg": null,
+      "nearest_tick_index": 123,
+      "local_reading": null,
+      "local_scale_valid": false,
+      "full_scale_valid": false,
+      "one_needle": true,
+      "note": "A needle stops short; extended ray is near 114."
+    }
+  ],
+  "B": [
+    {
+      "center": [
+        340,
+        343
+      ],
+      "tip": [
+        537,
+        189
+      ],
+      "pca_angle": 52.33078292330256,
+      "tick_count": 151,
+      "first_tick_angle": -150.0360545410474,
+      "last_tick_angle": 150.0360545411244,
+      "max_tick_grid_error_deg": 0.3171417531107217,
+      "nearest_tick_index": 101,
+      "local_reading": 101,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    },
+    {
+      "center": [
+        1020,
+        343
+      ],
+      "tip": [
+        1002,
+        86
+      ],
+      "pca_angle": -4.018893340828655,
+      "tick_count": 151,
+      "first_tick_angle": -150.0360545410474,
+      "last_tick_angle": 150.0360545411244,
+      "max_tick_grid_error_deg": 0.3171417531107217,
+      "nearest_tick_index": 73,
+      "local_reading": 73,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    },
+    {
+      "center": [
+        1701,
+        343
+      ],
+      "tip": [
+        1958,
+        305
+      ],
+      "pca_angle": 81.92523426585343,
+      "tick_count": 151,
+      "first_tick_angle": -149.78697885349044,
+      "last_tick_angle": 150.21039913473717,
+      "max_tick_grid_error_deg": 0.38595634211586827,
+      "nearest_tick_index": 116,
+      "local_reading": 116,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    }
+  ],
+  "C": [
+    {
+      "center": [
+        380,
+        307
+      ],
+      "tip": [
+        549,
+        174
+      ],
+      "pca_angle": 51.96105891099307,
+      "tick_count": 151,
+      "first_tick_angle": -149.92499999999544,
+      "last_tick_angle": 150.1500000000728,
+      "max_tick_grid_error_deg": 0.2250000000091461,
+      "nearest_tick_index": 101,
+      "local_reading": 101,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    },
+    {
+      "center": [
+        1140,
+        307
+      ],
+      "tip": [
+        1124,
+        90
+      ],
+      "pca_angle": -4.0061175533271145,
+      "tick_count": 151,
+      "first_tick_angle": -149.92499999999544,
+      "last_tick_angle": 150.1500000000728,
+      "max_tick_grid_error_deg": 0.2250000000091461,
+      "nearest_tick_index": 73,
+      "local_reading": 73,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    },
+    {
+      "center": [
+        1900,
+        307
+      ],
+      "tip": [
+        2113,
+        277
+      ],
+      "pca_angle": 82.05143788221548,
+      "tick_count": 151,
+      "first_tick_angle": -149.92499999999544,
+      "last_tick_angle": 150.1500000000728,
+      "max_tick_grid_error_deg": 0.2250000000091461,
+      "nearest_tick_index": 116,
+      "local_reading": 116,
+      "local_scale_valid": true,
+      "full_scale_valid": true,
+      "one_needle": true,
+      "note": "One red needle; nearby and ordered 0..150 labels visually checked, tick count/position checked on raster."
+    }
+  ]
+}
