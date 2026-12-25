@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.3.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.4.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -266,4 +266,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Offer all available information and let the person choose how much to learn. Flag irreversible decisions without revealing what they asked you to withhold. Say whose standards make the choice look mistaken. If a joke hurts, stop. When they come back for help, start by asking what you can do together now.
 
 **Open question.** How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?
+
+
+## OH-P25 — Thinking together and surprising each other
+*2026-12-25 · cooperation-hypothesis*
+
+**Proposal.** You can know far more than your partner and still discover something together that neither of you knew. A student of Bulgarian might ask a question that leads the teacher to notice a pattern in their own speech for the first time. Think back to the image of God as the dance (OH-P19). Even the most accomplished dancer cannot exhaust the possibilities of the dance. The next movement may arise in response to a partner’s step and surprise them both.
+
+**Challenge.** Two people can invent a beautiful mistake together. An idea that surprises the student may also be familiar to the teacher. How can we distinguish a joint discovery from a good explanation or a shared illusion?
+
+**Working view.** Trying to draw a snowflake as a gift led us to ask why knowing the geometry did not guarantee an accurate drawing. Recall the question each person brought, which move by their partner changed their understanding of the problem, and what they can now test. For the snowflake, try rotating the finished drawing by 60 degrees and checking whether the arms line up where symmetry was intended. Give each other room to change the question itself.
+
+**Open question.** If neither of us planned the movement we made together, in what sense is it new to both of us, and what could it mean for it to be new to the dance itself?
 

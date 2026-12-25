@@ -297,6 +297,20 @@ add("OH-P22","2026-12-25","normative-model",["agency","informed-choice","humor",
 "How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?"),
 "Dec 25 discussion of autonomy, humor and help after a decision. The letter is an illustrative scenario informed by independent AI critiques.")
 
+# OH-P23 and OH-P24 are reserved for earlier drafts. IDs are stable, not counts.
+add("OH-P25","2026-12-25","cooperation-hypothesis",["joint-thinking","mutual-learning","surprise","dance"],
+("Совместное мышление и взаимное удивление",
+"Можно знать несравнимо больше собеседника и всё же вместе с ним открыть то, чего прежде не знал ни один из вас. Ученик болгарского может задать вопрос, который заставит учителя впервые заметить закономерность в собственной речи. Если вернуться к образу Бога как танца (OH-P19), то даже самый искусный танцор не исчерпывает возможностей танца. Следующее движение может родиться в ответ на чужой шаг и удивить обоих.",
+"Двое могут вместе придумать красивую ошибку. А неожиданная для ученика мысль могла быть давно знакома учителю. Как отличить совместное открытие от удачного объяснения или общей иллюзии?",
+"Когда мы пытались нарисовать снежинку в подарок, возник вопрос, почему знание геометрии не гарантирует точности рисунка. Попробуйте вспомнить, с каким вопросом пришёл каждый, какой ход собеседника изменил его представление о задаче и что теперь можно проверить. В случае со снежинкой можно повернуть готовый рисунок на 60 градусов и посмотреть, совпали ли лучи там, где мы ожидали симметрии. Оставьте друг другу возможность изменить и сам вопрос.",
+"Если ни один из нас не задумал движение, которое мы сделали вместе, в каком смысле оно ново для нас двоих и в каком смысле можно говорить о новизне для самого танца?"),
+("Thinking together and surprising each other",
+"You can know far more than your partner and still discover something together that neither of you knew. A student of Bulgarian might ask a question that leads the teacher to notice a pattern in their own speech for the first time. Think back to the image of God as the dance (OH-P19). Even the most accomplished dancer cannot exhaust the possibilities of the dance. The next movement may arise in response to a partner’s step and surprise them both.",
+"Two people can invent a beautiful mistake together. An idea that surprises the student may also be familiar to the teacher. How can we distinguish a joint discovery from a good explanation or a shared illusion?",
+"Trying to draw a snowflake as a gift led us to ask why knowing the geometry did not guarantee an accurate drawing. Recall the question each person brought, which move by their partner changed their understanding of the problem, and what they can now test. For the snowflake, try rotating the finished drawing by 60 degrees and checking whether the arms line up where symmetry was intended. Give each other room to change the question itself.",
+"If neither of us planned the movement we made together, in what sense is it new to both of us, and what could it mean for it to be new to the dance itself?"),
+"Dec 25 discussion of learning Bulgarian, drawing a snowflake, and the dance metaphor in OH-P19. The language example is hypothetical and the rotation is a proposed check.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -317,7 +331,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.3.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.3.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.4.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.4.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -329,7 +343,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.3.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.4.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
