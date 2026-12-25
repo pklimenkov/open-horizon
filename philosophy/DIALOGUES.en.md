@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.4.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.5.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -266,6 +266,30 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Offer all available information and let the person choose how much to learn. Flag irreversible decisions without revealing what they asked you to withhold. Say whose standards make the choice look mistaken. If a joke hurts, stop. When they come back for help, start by asking what you can do together now.
 
 **Open question.** How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?
+
+
+## OH-P23 — The right to change and the value of feedback
+*2026-12-25 · learning-heuristic*
+
+**Proposal.** In first grade you were not yet a seventh grader. By seventh grade you were no longer in first grade. Today you can reconsider yesterday’s decision thanks to what you learned from its consequences. In our understanding, metanoia, or repentance, begins with sincerely acknowledging your own mistake. Making a mistake alone tells us nothing about growth.
+
+**Challenge.** One player made a sound move and lost. Another took an unjustified risk and won. What will they learn if they judge solely by the result of one game?
+
+**Working view.** Reconstruct what you knew before deciding, what emerged later and how your goals changed. Identify the specific mistake, if any. Test your revised view at the next opportunity. Changing your mind leaves open the question of how to repair any harm caused. When persuading someone else, be prepared to change your own mind too.
+
+**Open question.** How can we distinguish honest revision from a story we invent after the fact to justify any outcome?
+
+
+## OH-P24 — Keeping the game going
+*2026-12-25 · normative-model*
+
+**Proposal.** We have no need for a final victory of any one thing. We want to keep playing. After winning a round, we can switch sides, explore a missed move together or invent a new game. Another player’s ability to surpass you one day can help you grow.
+
+**Challenge.** One player wants a rematch. The other wants to go home. If continuing the game becomes the highest goal, who protects the right to stop?
+
+**Working view.** Before winning, ask which possibilities victory will open and close for each participant. Leave others free to disagree, make mistakes, change the rules by mutual consent and walk away. A particular game can end for good. The next one may need the time, space and energy that frees up.
+
+**Open question.** How can I tell when keeping my next move available is getting in the way of someone else starting a game of their own?
 
 
 ## OH-P25 — Thinking together and surprising each other

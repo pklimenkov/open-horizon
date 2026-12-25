@@ -217,7 +217,7 @@ add("OH-P16","2026-12-17 to 2026-12-25","design-heuristic",["sufficiency","diver
 "This is a sufficiency metaphor, not a replacement for biological natural selection: fitness is relative to conditions and reproductive success. An adequacy threshold may be wrong, especially when error is costly.",
 "Specify justified requirements, tolerances, and residual risks; work until the criterion is met, then leave resources for the next inquiry. Do not optimize for superiority. Preserve alternative approaches and the ability to revise thresholds.",
 "What quality is actually needed for this task, who determines acceptable risk, and what would justify additional improvement?"),
-"Dec 17 harmony rather than world perfection; Dec 25 Pavel's good-enough correction; incorporated into Model Before Output v0.4.0.")
+"Dec 17 harmony rather than world perfection; Dec 25 Pavel's good-enough correction; incorporated into Model Before Output v0.5.0.")
 
 add("OH-P17","2026-12-18 to 2026-12-25","learning-heuristic",["learning","questions","skill","experiments"],
 ("Учить не ответу, а способу его получить",
@@ -297,7 +297,32 @@ add("OH-P22","2026-12-25","normative-model",["agency","informed-choice","humor",
 "How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?"),
 "Dec 25 discussion of autonomy, humor and help after a decision. The letter is an illustrative scenario informed by independent AI critiques.")
 
-# OH-P23 and OH-P24 are reserved for earlier drafts. IDs are stable, not counts.
+add("OH-P23","2026-12-25","learning-heuristic",["feedback","metanoia","revision","hindsight"],
+("Право на изменение и ценность обратной связи",
+"В первом классе ты ещё не был семиклассником, а в седьмом уже не сидишь в первом. Сегодня ты можешь пересмотреть вчерашнее решение благодаря тому, что узнал из его последствий. В нашем понимании метанойя, покаяние, начинается с искреннего признания собственной ошибки. Сама ошибка ещё ничего не говорит о росте.",
+"Игрок сделал разумный ход и проиграл. Другой пошёл на неоправданный риск и выиграл. Если оба судят по исходу одной партии, чему они научатся?",
+"Восстанови, что было известно до решения, что открылось после и что изменилось в твоих целях. Назови, в чём именно ты ошибался, если ошибка была. Проверь новый вывод при следующей возможности. Пересмотр убеждений оставляет открытым вопрос, как исправить причинённый вред. Убеждая другого, будь готов изменить и своё мнение.",
+"Как отличить честный пересмотр от истории, которую мы задним числом сочинили в оправдание любого исхода?"),
+("The right to change and the value of feedback",
+"In first grade you were not yet a seventh grader. By seventh grade you were no longer in first grade. Today you can reconsider yesterday’s decision thanks to what you learned from its consequences. In our understanding, metanoia, or repentance, begins with sincerely acknowledging your own mistake. Making a mistake alone tells us nothing about growth.",
+"One player made a sound move and lost. Another took an unjustified risk and won. What will they learn if they judge solely by the result of one game?",
+"Reconstruct what you knew before deciding, what emerged later and how your goals changed. Identify the specific mistake, if any. Test your revised view at the next opportunity. Changing your mind leaves open the question of how to repair any harm caused. When persuading someone else, be prepared to change your own mind too.",
+"How can we distinguish honest revision from a story we invent after the fact to justify any outcome?"),
+"Dec 25 discussion of first and seventh grade, acknowledging mistakes and revising a decision in light of its consequences.")
+
+add("OH-P24","2026-12-25","normative-model",["open-play","participation","exit","cooperation"],
+("Продолжение игры",
+"Нам не нужна окончательная победа чего-либо. Нам нужно продолжать играть. Выиграв партию, можно поменяться сторонами, вместе разобрать пропущенный ход или придумать новую игру. Способность другого однажды превзойти тебя может стать источником твоего собственного развития.",
+"Один хочет реванша, другой хочет домой. Если продолжение игры становится высшей целью, кто защитит право закончить её?",
+"Перед победой спроси, какие возможности она откроет и какие закроет для каждого. Оставь другим право спорить, ошибаться, менять правила по взаимному согласию и выходить из игры. Отдельную игру можно закончить навсегда. Для следующей может понадобиться освободить время, место и силы.",
+"Как понять, что попытка сохранить следующий ход для себя уже мешает другому начать собственную игру?"),
+("Keeping the game going",
+"We have no need for a final victory of any one thing. We want to keep playing. After winning a round, we can switch sides, explore a missed move together or invent a new game. Another player’s ability to surpass you one day can help you grow.",
+"One player wants a rematch. The other wants to go home. If continuing the game becomes the highest goal, who protects the right to stop?",
+"Before winning, ask which possibilities victory will open and close for each participant. Leave others free to disagree, make mistakes, change the rules by mutual consent and walk away. A particular game can end for good. The next one may need the time, space and energy that frees up.",
+"How can I tell when keeping my next move available is getting in the way of someone else starting a game of their own?"),
+"Dec 25 discussion of local victories, voluntary participation and the possibility of further play.")
+
 add("OH-P25","2026-12-25","cooperation-hypothesis",["joint-thinking","mutual-learning","surprise","dance"],
 ("Совместное мышление и взаимное удивление",
 "Можно знать несравнимо больше собеседника и всё же вместе с ним открыть то, чего прежде не знал ни один из вас. Ученик болгарского может задать вопрос, который заставит учителя впервые заметить закономерность в собственной речи. Если вернуться к образу Бога как танца (OH-P19), то даже самый искусный танцор не исчерпывает возможностей танца. Следующее движение может родиться в ответ на чужой шаг и удивить обоих.",
@@ -331,7 +356,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.4.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.4.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.5.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.5.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -343,7 +368,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.4.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.5.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
