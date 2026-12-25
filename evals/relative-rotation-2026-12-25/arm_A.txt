@@ -1,0 +1,132 @@
+New follow-up task: estimate hidden source joint positions from two single frontal views, then apply specified RELATIVE rigid rotations about the fixed source pivot. You have NO desired screen endpoint or actual second view. Only read this input and the two named source images:
+input/Q1.png
+input/Q2.png
+No other source, truth, side views, directory listing, other agents, external sources. You may calculate and check YOUR OWN estimate, but don't inspect other files. Use provided calibrated orthographic camera, mannequin dimensions, and image observations. For each scene reconstruct complete 15-joint source skeleton. Then rotate exactly the specified moved joint(s) by +30 degrees using RIGHT-HAND rule about the given world axis THROUGH the original pivot. All other joints unchanged, no extra limbs, no camera or occluder change. This is a relative movement, so do not simply invent a visually acceptable final pose or aim at any target. Preserve length of each bone and applicable rigid inter-joint distance. Do not equate plausibility with unique ground truth. If evidence supports multiple spatial hypotheses, return a primary estimate plus up to two alternative candidates for the affected chain; alternatives must each obey bone lengths and undergo the same relative rotation. No requirement for alternatives if you judge the evidence supports a single estimate; state uncertainty. 
+World coordinates in meters: x right, y away from camera, z up; A pelvis y=0 per scene. Front camera x=center_x+(u-480)*width/960 and z=center_z+(480-v)*width/960 (u,v pixels). Anatomical L/R not screen side. No restrictions from true anatomy beyond provided nominal dimensions and explicit edit; model is schematic.
+Calibration:
+{
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material.",
+  "scenes": [
+    {
+      "id": "Q1",
+      "image": "input/Q1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.05
+        ],
+        "orthographic_width_m": 2.5,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "image": "input/Q2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.05
+        ],
+        "orthographic_width_m": 2.5,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    }
+  ]
+}
+Rotation instructions (axis is world direction; pivot is the named before joint):
+{
+  "Q1": {
+    "anchor": "L_elbow",
+    "moved": [
+      "L_wrist"
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "angle_deg": 30,
+    "occluder": {
+      "center_xz_m": [
+        0.65,
+        1.28
+      ],
+      "width_m": 0.25,
+      "height_m": 0.36,
+      "center_y_m": -0.65,
+      "thickness_m": 0.1
+    }
+  },
+  "Q2": {
+    "anchor": "L_shoulder",
+    "moved": [
+      "L_elbow",
+      "L_wrist"
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "angle_deg": 30,
+    "occluder": {
+      "center_xz_m": [
+        0.43,
+        1.2899999999999998
+      ],
+      "width_m": 0.6,
+      "height_m": 0.48,
+      "center_y_m": -0.75,
+      "thickness_m": 0.1
+    }
+  }
+}
+Output exactly JSON with scene keys Q1,Q2 each value {"before":{"pelvis":[x,y,z],...all 15 joints},"edit":{"L_wrist":[x,y,z]},"notes":"source uncertainty and edit","alternatives":[{"before_overrides":{"L_wrist":[x,y,z]},"edit":{"L_wrist":[x,y,z]},"reason":"brief"}]}. Q2 edit contains L_elbow and L_wrist; alternatives may override the moved joints only, so other positions and anchor remain primary. If none set alternatives empty list. All coordinate arrays finite in meters. Unedited joints remain as before. Aim ~90 seconds to 2 minutes. 
+
+Save final JSON to answer_A.json

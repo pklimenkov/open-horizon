@@ -1,0 +1,273 @@
+{
+  "Q1": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.9846875
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.7296875
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.5246875
+      ],
+      "L_hip": [
+        0.135,
+        0.0,
+        0.9846875
+      ],
+      "L_shoulder": [
+        0.195,
+        0.0,
+        1.4496875
+      ],
+      "R_hip": [
+        -0.135,
+        0.0,
+        0.9846875
+      ],
+      "R_shoulder": [
+        -0.195,
+        0.0,
+        1.4496875
+      ],
+      "L_elbow": [
+        0.4583333,
+        0.0732616,
+        1.3260417
+      ],
+      "R_elbow": [
+        -0.4505208,
+        -0.0860256,
+        1.58125
+      ],
+      "R_wrist": [
+        -0.6744792,
+        -0.1884865,
+        1.4979167
+      ],
+      "L_knee": [
+        0.2239583,
+        -0.0886558,
+        0.5734375
+      ],
+      "L_ankle": [
+        0.2942708,
+        -0.0421995,
+        0.1619792
+      ],
+      "R_knee": [
+        -0.234375,
+        -0.0767987,
+        0.5734375
+      ],
+      "R_ankle": [
+        -0.3125,
+        -0.0451993,
+        0.1619792
+      ],
+      "L_wrist": [
+        0.6763333,
+        0.1795104,
+        1.2323017
+      ]
+    },
+    "edit": {
+      "L_wrist": [
+        0.6763333,
+        0.2121458,
+        1.2979849
+      ]
+    },
+    "notes": "Face and symmetric shoulder/hip projections support an upright frontal trunk. Visible left upper arm and short exposed forearm establish the elbow and downward-right projected direction. The wrist lies behind the panel; its unknown projection length and depth sign admit alternatives. Primary uses a moderately foreshortened forearm extending away, then rotates only the wrist +30 degrees about world x through the source elbow.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6763333,
+            -0.0329872,
+            1.2323017
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6763333,
+            0.0281174,
+            1.191736
+          ]
+        },
+        "reason": "Same observed forearm line with its unobservable depth sign reversed."
+      },
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6373333,
+            0.2454087,
+            1.2490717
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6373333,
+            0.2608304,
+            1.3454572
+          ]
+        },
+        "reason": "Stronger forearm foreshortening while keeping the observed line and wrist within the panel."
+      }
+    ]
+  },
+  "Q2": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.9638542
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.7088542
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.5038542
+      ],
+      "L_hip": [
+        0.135,
+        0.0,
+        0.9638542
+      ],
+      "L_shoulder": [
+        0.195,
+        0.0,
+        1.4288542
+      ],
+      "R_hip": [
+        -0.135,
+        0.0,
+        0.9638542
+      ],
+      "R_shoulder": [
+        -0.195,
+        0.0,
+        1.4288542
+      ],
+      "R_elbow": [
+        -0.4575232,
+        0.0,
+        1.2836592
+      ],
+      "R_wrist": [
+        -0.6119792,
+        -0.0729127,
+        1.4796875
+      ],
+      "L_knee": [
+        0.2463924,
+        0.0,
+        0.5485329
+      ],
+      "L_ankle": [
+        0.3385417,
+        0.0440939,
+        0.1411458
+      ],
+      "R_knee": [
+        -0.2161458,
+        -0.0519805,
+        0.5447917
+      ],
+      "R_ankle": [
+        -0.293547,
+        -0.0519805,
+        0.1319853
+      ],
+      "L_elbow": [
+        0.423,
+        0.1463305,
+        1.3
+      ],
+      "L_wrist": [
+        0.61,
+        0.307287,
+        1.218
+      ]
+    },
+    "edit": {
+      "L_elbow": [
+        0.3192886,
+        0.2407259,
+        1.3
+      ],
+      "L_wrist": [
+        0.4007571,
+        0.4736183,
+        1.218
+      ]
+    },
+    "notes": "The visible torso and right arm establish the upright front-facing body, but the left arm is fully masked by the panel, so only its fixed shoulder and feasible anatomical lengths are recoverable. Primary is a moderate outward and downward hidden chain; reflected and folded alternatives fit the same view. Each is rigidly rotated +30 degrees about world z through the unchanged left shoulder.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.423,
+            -0.1463305,
+            1.3
+          ],
+          "L_wrist": [
+            0.61,
+            -0.307287,
+            1.218
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.465619,
+            -0.0127259,
+            1.3
+          ],
+          "L_wrist": [
+            0.708044,
+            -0.0586183,
+            1.218
+          ]
+        },
+        "reason": "Opposite depth sign for the entire fully hidden chain, identical projection."
+      },
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.405,
+            0.0379542,
+            1.218
+          ],
+          "L_wrist": [
+            0.555,
+            -0.1143481,
+            1.366
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.3578882,
+            0.1378693,
+            1.218
+          ],
+          "L_wrist": [
+            0.5639432,
+            0.0809716,
+            1.366
+          ]
+        },
+        "reason": "A differently folded elbow and raised distal forearm, also contained behind the opaque panel."
+      }
+    ]
+  }
+}

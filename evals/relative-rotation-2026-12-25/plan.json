@@ -1,0 +1,31 @@
+{
+  "question": "Do source-position errors propagate into relative edits when no target is given? Can alternate hypotheses account for unidentifiability?",
+  "conditions": "same continuing agents A control B existing skill C targeted geometric guidance with optional numerical helper, new scenes single frontal only",
+  "cases": {
+    "Q1": "R1 partial occlusion, rotate forearm around elbow world x +30 degrees",
+    "Q2": "two truth worlds R2a and R2b with identical decoded front view (verified pixel-by-pixel), rotate complete arm around shoulder world z +30 degrees. Each agent receives one image once and blind to worlds. Equal weighting; no averaging Q1 and two Q2 worlds as 3 independent observations."
+  },
+  "metrics": [
+    "source moved joint mean 3D and depth error",
+    "final moved joint 3D error against truth after exact rotation",
+    "final front reprojection error",
+    "edit transform residual relative to own estimate",
+    "bone length error after edits",
+    "all untouched joints unchanged by structured representation",
+    "oracle best alternative error per world descriptive, not selection without truth",
+    "Q2 theoretical lower bound under equal prior: half distance between two true edited joint positions, per-joint Euclidean mean; same for xz projection."
+  ],
+  "limits": "two unique synthetic images and 3 continuing agents; no physical joint constraints/animation; known calibration; instructions not technical isolation; alternatives and primary scored separately",
+  "hashes": {
+    "input/Q2.png": "75fe34e0963784a3714d96b0c1cb8429d9424118700ff1da6e51f06a2cd2de4c",
+    "input/calibration.json": "b25bd4ab65e138fae2308237d8c857b13c35177af312346497ffb17227ede671",
+    "input/Q1.png": "1d32530b09e1f40c8a09f3ce96963e6ca67c5b6bd656328c5d27b80f778e3417",
+    "arm_A.txt": "21e22978c8b119778a6524d7c3702685d80511611d9bec488b3af27ba98b59a6",
+    "arm_B.txt": "f44bd880c8628a6b46a2d6b78e65133c5705d2fe083d24cfd398ec52b9635c2a",
+    "arm_C.txt": "14bca81b8a5ff1972c4981f4387aa4834b2e10da9d235231c940340a124c6dc1",
+    "truth/R1.json": "e1497b85c5c9d1ee6502dd6c8ebb039671acdd84f6b48a030ba7086056831446",
+    "truth/R2a.json": "c226457c65b89a17be952c8c84280ca1c9462b5b470272987bd5304d0f49140a",
+    "truth/R2b.json": "e2f4340ba9620bf5f565183813f4ab1b68ca35d2c52a585088ef2453b00eb4ad",
+    "targets.json": "47768c620dfacf5e39aff421528003cf204d0f772507fbae806f4138363a6f04"
+  }
+}

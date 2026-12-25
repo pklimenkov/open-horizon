@@ -1,0 +1,273 @@
+{
+  "Q1": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0,
+        0.9835938
+      ],
+      "neck": [
+        0.0,
+        0,
+        1.5235938
+      ],
+      "head": [
+        0.0,
+        0,
+        1.7285938
+      ],
+      "L_shoulder": [
+        0.195,
+        0,
+        1.4485938
+      ],
+      "L_elbow": [
+        0.4609375,
+        0.0601096,
+        1.3234375
+      ],
+      "L_wrist": [
+        0.6484375,
+        0.2224063,
+        1.2453125
+      ],
+      "R_shoulder": [
+        -0.195,
+        0,
+        1.4485938
+      ],
+      "R_elbow": [
+        -0.453125,
+        -0.0712468,
+        1.5838542
+      ],
+      "R_wrist": [
+        -0.6744792,
+        -0.1792185,
+        1.5005208
+      ],
+      "L_hip": [
+        0.135,
+        0,
+        0.9835938
+      ],
+      "L_knee": [
+        0.2213542,
+        -0.0701086,
+        0.5682292
+      ],
+      "L_ankle": [
+        0.2916667,
+        -0.0045768,
+        0.159375
+      ],
+      "R_hip": [
+        -0.135,
+        0,
+        0.9835938
+      ],
+      "R_knee": [
+        -0.2317708,
+        -0.0548422,
+        0.5682292
+      ],
+      "R_ankle": [
+        -0.3125,
+        -0.0306587,
+        0.1567708
+      ]
+    },
+    "edit": {
+      "L_wrist": [
+        0.6484375,
+        0.2397252,
+        1.3369276
+      ]
+    },
+    "notes": "The visible proximal forearm fixes its screen direction but not its endpoint or depth; primary selects moderate foreshortening away from camera. Wrist alone is rotated +30 degrees about the world x-axis through the fixed elbow.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6484375,
+            -0.1021872,
+            1.2453125
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6484375,
+            -0.041381,
+            1.1746309
+          ]
+        },
+        "reason": "Reversed forearm depth increment gives the identical visible projection and bone length."
+      },
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6822917,
+            0.1603878,
+            1.2309896
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6822917,
+            0.193177,
+            1.2935144
+          ]
+        },
+        "reason": "A less foreshortened forearm along the same projected ray can also stay entirely behind the panel."
+      }
+    ]
+  },
+  "Q2": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0,
+        0.9627604
+      ],
+      "neck": [
+        0.0,
+        0,
+        1.5027604
+      ],
+      "head": [
+        0.0,
+        0,
+        1.7077604
+      ],
+      "L_shoulder": [
+        0.195,
+        0,
+        1.4277604
+      ],
+      "L_elbow": [
+        0.4296875,
+        0.1258128,
+        1.2895833
+      ],
+      "L_wrist": [
+        0.5989583,
+        0.3021868,
+        1.2010417
+      ],
+      "R_shoulder": [
+        -0.195,
+        0,
+        1.4277604
+      ],
+      "R_elbow": [
+        -0.460702,
+        0.0,
+        1.2884678
+      ],
+      "R_wrist": [
+        -0.6171875,
+        -0.0672929,
+        1.4848958
+      ],
+      "L_hip": [
+        0.135,
+        0,
+        0.9627604
+      ],
+      "L_knee": [
+        0.2473958,
+        -0.0435433,
+        0.55
+      ],
+      "L_ankle": [
+        0.3385417,
+        -0.0130358,
+        0.1411458
+      ],
+      "R_hip": [
+        -0.135,
+        0,
+        0.9627604
+      ],
+      "R_knee": [
+        -0.2159788,
+        0.0,
+        0.5404543
+      ],
+      "R_ankle": [
+        -0.2942708,
+        0.0159651,
+        0.128125
+      ]
+    },
+    "edit": {
+      "L_elbow": [
+        0.3353389,
+        0.2263009,
+        1.2895833
+      ],
+      "L_wrist": [
+        0.3937448,
+        0.4636806,
+        1.2010417
+      ]
+    },
+    "notes": "The panel hides the entire left arm. Primary estimates a lowered outward arm entirely behind the panel, but flexion and depth are not determined. Both moved joints receive one rigid +30 degree rotation about world z through the fixed shoulder.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.4296875,
+            -0.1258128,
+            1.2895833
+          ],
+          "L_wrist": [
+            0.5989583,
+            -0.3021868,
+            1.2010417
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.4611518,
+            0.0083866,
+            1.2895833
+          ],
+          "L_wrist": [
+            0.6959316,
+            -0.0597222,
+            1.2010417
+          ]
+        },
+        "reason": "The entirely obscured arm can be depth-reflected and still satisfy its hidden projection and nominal lengths."
+      },
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.4192708,
+            0.1647065,
+            1.315625
+          ],
+          "L_wrist": [
+            0.5703125,
+            -0.0446015,
+            1.346875
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.306871,
+            0.2547755,
+            1.315625
+          ],
+          "L_wrist": [
+            0.5423309,
+            0.1490302,
+            1.346875
+          ]
+        },
+        "reason": "The hidden forearm may bend forward and upward while the shoulder is unchanged, also fully contained behind the panel."
+      }
+    ]
+  }
+}

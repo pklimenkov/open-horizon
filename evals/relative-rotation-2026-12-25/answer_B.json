@@ -1,0 +1,273 @@
+{
+  "Q1": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.9861979
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.5261979
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.7311979
+      ],
+      "L_shoulder": [
+        0.195,
+        0.0,
+        1.4511979
+      ],
+      "L_hip": [
+        0.135,
+        0.0,
+        0.9861979
+      ],
+      "L_elbow": [
+        0.4544271,
+        0.0846381,
+        1.3265625
+      ],
+      "L_wrist": [
+        0.6640625,
+        0.2135623,
+        1.2427083
+      ],
+      "L_knee": [
+        0.2213542,
+        -0.0701086,
+        0.5708333
+      ],
+      "L_ankle": [
+        0.2916667,
+        -0.0672106,
+        0.1567708
+      ],
+      "R_shoulder": [
+        -0.195,
+        0.0,
+        1.4511979
+      ],
+      "R_hip": [
+        -0.135,
+        0.0,
+        0.9861979
+      ],
+      "R_elbow": [
+        -0.453125,
+        -0.0803613,
+        1.58125
+      ],
+      "R_wrist": [
+        -0.6692708,
+        0.0376918,
+        1.4979167
+      ],
+      "R_knee": [
+        -0.2369792,
+        0.0791966,
+        0.5760417
+      ],
+      "R_ankle": [
+        -0.3114257,
+        0.073257,
+        0.162735
+      ]
+    },
+    "edit": {
+      "L_wrist": [
+        0.6640625,
+        0.2382168,
+        1.3184048
+      ]
+    },
+    "notes": "The visible proximal forearm fixes a screen direction but not its full projected length or depth sign. Primary extrapolation is slightly away from the camera, with the wrist behind the panel. The +30 degree right-hand world-x rotation keeps the original elbow fixed and preserves forearm length.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6640625,
+            -0.0442862,
+            1.2427083
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6640625,
+            0.0149134,
+            1.1894805
+          ]
+        },
+        "reason": "Same estimated projected wrist, but forearm points toward the camera instead of away."
+      },
+      {
+        "before_overrides": {
+          "L_wrist": [
+            0.6927083,
+            0.1263223,
+            1.23125
+          ]
+        },
+        "edit": {
+          "L_wrist": [
+            0.6927083,
+            0.1683939,
+            1.2648616
+          ]
+        },
+        "reason": "Less foreshortened forearm along the visible forearm axis; its glove still fits behind the panel."
+      }
+    ]
+  },
+  "Q2": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.9643229
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.5043229
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.7093229
+      ],
+      "L_shoulder": [
+        0.195,
+        0.0,
+        1.4293229
+      ],
+      "L_hip": [
+        0.135,
+        0.0,
+        0.9643229
+      ],
+      "L_knee": [
+        0.2447917,
+        0.0343847,
+        0.55
+      ],
+      "L_ankle": [
+        0.3385417,
+        -0.0163289,
+        0.14375
+      ],
+      "R_shoulder": [
+        -0.195,
+        0.0,
+        1.4293229
+      ],
+      "R_hip": [
+        -0.135,
+        0.0,
+        0.9643229
+      ],
+      "R_elbow": [
+        -0.4609375,
+        -0.0343306,
+        1.2947917
+      ],
+      "R_wrist": [
+        -0.6015625,
+        -0.151113,
+        1.4796875
+      ],
+      "R_knee": [
+        -0.21875,
+        0.0433528,
+        0.5447917
+      ],
+      "R_ankle": [
+        -0.2966135,
+        0.0374133,
+        0.132115
+      ],
+      "L_elbow": [
+        0.445,
+        0.1029563,
+        1.2993229
+      ],
+      "L_wrist": [
+        0.635,
+        0.2289523,
+        1.1743229
+      ]
+    },
+    "edit": {
+      "L_elbow": [
+        0.3600282,
+        0.2141628,
+        1.2993229
+      ],
+      "L_wrist": [
+        0.461575,
+        0.4182785,
+        1.1743229
+      ]
+    },
+    "notes": "The panel hides the whole left arm below its fixed shoulder, so neither the projected chain nor the depths are uniquely recovered. Primary chain is an outward, descending pose behind the panel. Both joints receive the same +30 degree right-hand world-z rotation about the source shoulder; the edited system is rigid.",
+    "alternatives": [
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.445,
+            -0.1029563,
+            1.2993229
+          ],
+          "L_wrist": [
+            0.635,
+            -0.2289523,
+            1.1743229
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.4629845,
+            0.0358372,
+            1.2993229
+          ],
+          "L_wrist": [
+            0.6905273,
+            0.0217215,
+            1.1743229
+          ]
+        },
+        "reason": "Both arm depth components reflected towards the camera; projected chain is unchanged and remains behind the panel."
+      },
+      {
+        "before_overrides": {
+          "L_elbow": [
+            0.42,
+            0.1173669,
+            1.2693229
+          ],
+          "L_wrist": [
+            0.575,
+            -0.0374717,
+            1.4093229
+          ]
+        },
+        "edit": {
+          "L_elbow": [
+            0.3311722,
+            0.2141428,
+            1.2693229
+          ],
+          "L_wrist": [
+            0.5428255,
+            0.1575486,
+            1.4093229
+          ]
+        },
+        "reason": "A bent elbow with the forearm rising rather than descending, also entirely behind the panel."
+      }
+    ]
+  }
+}

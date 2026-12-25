@@ -1,0 +1,47 @@
+{
+  "Q1": {
+    "anchor": "L_elbow",
+    "moved": [
+      "L_wrist"
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "angle_deg": 30,
+    "occluder": {
+      "center_xz_m": [
+        0.65,
+        1.28
+      ],
+      "width_m": 0.25,
+      "height_m": 0.36,
+      "center_y_m": -0.65,
+      "thickness_m": 0.1
+    }
+  },
+  "Q2": {
+    "anchor": "L_shoulder",
+    "moved": [
+      "L_elbow",
+      "L_wrist"
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "angle_deg": 30,
+    "occluder": {
+      "center_xz_m": [
+        0.43,
+        1.2899999999999998
+      ],
+      "width_m": 0.6,
+      "height_m": 0.48,
+      "center_y_m": -0.75,
+      "thickness_m": 0.1
+    }
+  }
+}

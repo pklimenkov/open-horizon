@@ -1,0 +1,657 @@
+{
+  "image_pair": {
+    "different_pixels": 0,
+    "total_pixels": 921600,
+    "world_separation_3d_cm": {
+      "L_elbow": 40.956,
+      "L_wrist": 64.252
+    },
+    "world_separation_front_cm": {
+      "L_elbow": 20.477999999999998,
+      "L_wrist": 32.126
+    },
+    "equal_prior_lower_bound_mean_joint_3d_cm": 26.302,
+    "equal_prior_lower_bound_mean_joint_front_cm": 13.151
+  },
+  "arms": {
+    "A": {
+      "Q1": {
+        "R1": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 4.985997920366593,
+            "source_moved_depth_cm": 4.425370000000001,
+            "source_all_3d_cm": 1.949643816461983,
+            "source_visible_front_cm": 0.40078088056635175,
+            "final_moved_3d_cm": 4.776855044419307,
+            "final_moved_front_cm": 2.7172242657802723,
+            "final_per_joint_3d_cm": {
+              "L_wrist": 4.776855044419307
+            },
+            "final_per_joint_front_cm": {
+              "L_wrist": 2.7172242657802723
+            },
+            "rotation_residual_max_cm": 3.807209692491264e-06,
+            "bone_error_max_pct": 9.637832865116991e-06,
+            "bone_change_max_cm": 2.3279770888784412e-06,
+            "fixed_joint_count": 14,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 36.95617465462842,
+              "source_moved_depth_cm": 36.88472,
+              "source_all_3d_cm": 4.080988932079438,
+              "source_visible_front_cm": 0.40078088056635175,
+              "final_moved_3d_cm": 36.71751161644948,
+              "final_moved_front_cm": 17.93473603924134,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 36.71751161644948
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 17.93473603924134
+              },
+              "rotation_residual_max_cm": 6.229301387532976e-06,
+              "bone_error_max_pct": 9.637832865116991e-06,
+              "bone_change_max_cm": 4.004484416286758e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 12.183941336812975,
+              "source_moved_depth_cm": 10.627220000000001,
+              "source_all_3d_cm": 2.4295067108917414,
+              "source_visible_front_cm": 0.40078088056635175,
+              "final_moved_3d_cm": 11.832402770779037,
+              "final_moved_front_cm": 8.144210773419632,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 11.832402770779037
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 8.144210773419632
+              },
+              "rotation_residual_max_cm": 3.5259917703438795e-06,
+              "bone_error_max_pct": 9.637832865116991e-06,
+              "bone_change_max_cm": 1.298707597019444e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 4.776855044419307
+        }
+      },
+      "Q2": {
+        "R2a": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 13.248001846535164,
+            "source_moved_depth_cm": 4.90202,
+            "source_all_3d_cm": 3.049878932347118,
+            "source_visible_front_cm": 0.2509954002005243,
+            "final_moved_3d_cm": 13.248000678631417,
+            "final_moved_front_cm": 13.179190365044107,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 13.497745569456281,
+              "L_wrist": 12.998255787806553
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 13.38650015629442,
+              "L_wrist": 12.971880573793793
+            },
+            "rotation_residual_max_cm": 7.834044227498222e-06,
+            "bone_error_max_pct": 1.0312530103366685e-05,
+            "bone_change_max_cm": 3.93879626137128e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 49.240610623706246,
+              "source_moved_depth_cm": 47.70198,
+              "source_all_3d_cm": 7.848893435969928,
+              "source_visible_front_cm": 0.2509954002005243,
+              "final_moved_3d_cm": 49.24061278692114,
+              "final_moved_front_cm": 31.53963063060052,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 34.824527366175154,
+                "L_wrist": 63.65669820766713
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 25.681107589368562,
+                "L_wrist": 37.398153671832475
+              },
+              "rotation_residual_max_cm": 1.0784748550125332e-05,
+              "bone_error_max_pct": 1.623074096064496e-05,
+              "bone_change_max_cm": 5.4775310842636316e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 24.350732069028094,
+              "source_moved_depth_cm": 20.296750000000003,
+              "source_all_3d_cm": 4.530242962012841,
+              "source_visible_front_cm": 0.2509954002005243,
+              "final_moved_3d_cm": 24.350734627036204,
+              "final_moved_front_cm": 16.09607199413562,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 11.95458574660776,
+                "L_wrist": 36.746883507464645
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 11.902185240673974,
+                "L_wrist": 20.289958747597268
+              },
+              "rotation_residual_max_cm": 9.554880647115336e-06,
+              "bone_error_max_pct": 1.3319115773254472e-05,
+              "bone_change_max_cm": 8.861060130094245e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 13.248000678631417
+        },
+        "R2b": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 49.240610623706246,
+            "source_moved_depth_cm": 47.70198,
+            "source_all_3d_cm": 7.848893435969928,
+            "source_visible_front_cm": 0.2509954002005243,
+            "final_moved_3d_cm": 49.24061351926557,
+            "final_moved_front_cm": 19.00215101667193,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 34.824525613177485,
+              "L_wrist": 63.65670142535366
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 8.624951906530303,
+              "L_wrist": 29.37935012681356
+            },
+            "rotation_residual_max_cm": 7.834044227498222e-06,
+            "bone_error_max_pct": 1.0312530103366685e-05,
+            "bone_change_max_cm": 3.93879626137128e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 13.248001846535164,
+              "source_moved_depth_cm": 4.90202,
+              "source_all_3d_cm": 3.049878932347118,
+              "source_visible_front_cm": 0.2509954002005243,
+              "final_moved_3d_cm": 13.248002095530687,
+              "final_moved_front_cm": 9.301859044071676,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 13.497746132693969,
+                "L_wrist": 12.998258058367403
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 6.279441275480957,
+                "L_wrist": 12.324276812662397
+              },
+              "rotation_residual_max_cm": 1.0784748550125332e-05,
+              "bone_error_max_pct": 1.623074096064496e-05,
+              "bone_change_max_cm": 5.4775310842636316e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 33.25260001051096,
+              "source_moved_depth_cm": 32.307249999999996,
+              "source_all_3d_cm": 5.717158687543891,
+              "source_visible_front_cm": 0.2509954002005243,
+              "final_moved_3d_cm": 33.25260297600697,
+              "final_moved_front_cm": 12.355323675492567,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 38.62714661781436,
+                "L_wrist": 27.878059334199577
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 12.387354588402138,
+                "L_wrist": 12.323292762582996
+              },
+              "rotation_residual_max_cm": 9.554880647115336e-06,
+              "bone_error_max_pct": 1.3319115773254472e-05,
+              "bone_change_max_cm": 8.861060130094245e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 13.248002095530687
+        }
+      }
+    },
+    "B": {
+      "Q1": {
+        "R1": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 6.57446293504648,
+            "source_moved_depth_cm": 5.309769999999999,
+            "source_all_3d_cm": 3.3257359367979284,
+            "source_visible_front_cm": 0.584402718017057,
+            "final_moved_3d_cm": 6.530012033293464,
+            "final_moved_front_cm": 5.098827736481976,
+            "final_per_joint_3d_cm": {
+              "L_wrist": 6.530012033293464
+            },
+            "final_per_joint_front_cm": {
+              "L_wrist": 5.098827736481976
+            },
+            "rotation_residual_max_cm": 7.477959050720175e-06,
+            "bone_error_max_pct": 2.5076822648321204e-05,
+            "bone_change_max_cm": 2.1231350566530693e-06,
+            "fixed_joint_count": 14,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 31.335368170420463,
+              "source_moved_depth_cm": 31.09462,
+              "source_all_3d_cm": 4.976462952489528,
+              "source_visible_front_cm": 0.584402718017057,
+              "final_moved_3d_cm": 31.27086397183091,
+              "final_moved_front_cm": 16.744634988217868,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 31.27086397183091
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 16.744634988217868
+              },
+              "rotation_residual_max_cm": 8.288485331825033e-06,
+              "bone_error_max_pct": 6.9876107464330935e-06,
+              "bone_change_max_cm": 1.2549922601134966e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 15.656150818825171,
+              "source_moved_depth_cm": 14.03377,
+              "source_all_3d_cm": 3.931181795716508,
+              "source_visible_front_cm": 0.584402718017057,
+              "final_moved_3d_cm": 15.605269681516706,
+              "final_moved_front_cm": 11.007241514899604,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 15.605269681516706
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 11.007241514899604
+              },
+              "rotation_residual_max_cm": 5.316612410385378e-06,
+              "bone_error_max_pct": 2.561546923292195e-05,
+              "bone_change_max_cm": 1.940661970012414e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 6.530012033293464
+        }
+      },
+      "Q2": {
+        "R2a": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 17.76582265772153,
+            "source_moved_depth_cm": 9.70657,
+            "source_all_3d_cm": 5.158817328055281,
+            "source_visible_front_cm": 0.5608627191376622,
+            "final_moved_3d_cm": 17.765821566476014,
+            "final_moved_front_cm": 17.450984818817034,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 16.30172326860769,
+              "L_wrist": 19.22991986434434
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 16.033833747285282,
+              "L_wrist": 18.868135890348782
+            },
+            "rotation_residual_max_cm": 2.881391538785504e-06,
+            "bone_error_max_pct": 2.102313090706759e-05,
+            "bone_change_max_cm": 3.930629377535411e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 45.42607538267829,
+              "source_moved_depth_cm": 42.89743,
+              "source_all_3d_cm": 8.846851024716182,
+              "source_visible_front_cm": 0.5608627191376622,
+              "final_moved_3d_cm": 45.426075099221435,
+              "final_moved_front_cm": 31.928946835038303,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 33.30288216328024,
+                "L_wrist": 57.54926803516264
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 26.027874410612306,
+                "L_wrist": 37.8300192594643
+              },
+              "rotation_residual_max_cm": 2.8813915401433322e-06,
+              "bone_error_max_pct": 1.566691693044575e-05,
+              "bone_change_max_cm": 2.5380137436137318e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 24.966505018210942,
+              "source_moved_depth_cm": 22.30724,
+              "source_all_3d_cm": 6.118908309453869,
+              "source_visible_front_cm": 0.5608627191376622,
+              "final_moved_3d_cm": 24.966499033480744,
+              "final_moved_front_cm": 17.293168148969325,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 12.86779278050009,
+                "L_wrist": 37.0652052864614
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 12.526210815659072,
+                "L_wrist": 22.06012548227958
+              },
+              "rotation_residual_max_cm": 1.0597873465559544e-05,
+              "bone_error_max_pct": 1.6919029638833978e-05,
+              "bone_change_max_cm": 5.927801594030058e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 17.765821566476014
+        },
+        "R2b": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 45.42607538267829,
+            "source_moved_depth_cm": 42.89743,
+            "source_all_3d_cm": 8.846851024716182,
+            "source_visible_front_cm": 0.5608627191376622,
+            "final_moved_3d_cm": 45.42607691216078,
+            "final_moved_front_cm": 15.9764382753431,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 33.302883264023755,
+              "L_wrist": 57.54927056029781
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 7.152463667232039,
+              "L_wrist": 24.800412883454158
+            },
+            "rotation_residual_max_cm": 2.881391538785504e-06,
+            "bone_error_max_pct": 2.102313090706759e-05,
+            "bone_change_max_cm": 3.930629377535411e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 17.76582265772153,
+              "source_moved_depth_cm": 9.70657,
+              "source_all_3d_cm": 5.158817328055281,
+              "source_visible_front_cm": 0.5608627191376622,
+              "final_moved_3d_cm": 17.76582140430046,
+              "final_moved_front_cm": 10.931463837262928,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 16.30172125759041,
+                "L_wrist": 19.229921551010513
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 7.060901920441685,
+                "L_wrist": 14.802025754084172
+              },
+              "rotation_residual_max_cm": 2.8813915401433322e-06,
+              "bone_error_max_pct": 1.566691693044575e-05,
+              "bone_change_max_cm": 2.5380137436137318e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 31.72080690269751,
+              "source_moved_depth_cm": 30.296760000000003,
+              "source_all_3d_cm": 7.0194818940520785,
+              "source_visible_front_cm": 0.5608627191376622,
+              "final_moved_3d_cm": 31.720813697869193,
+              "final_moved_front_cm": 11.635705265169562,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 33.57017576759271,
+                "L_wrist": 29.871451628145678
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 8.316399634085915,
+                "L_wrist": 14.955010896253212
+              },
+              "rotation_residual_max_cm": 1.0597873465559544e-05,
+              "bone_error_max_pct": 1.6919029638833978e-05,
+              "bone_change_max_cm": 5.927801594030058e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 17.76582140430046
+        }
+      }
+    },
+    "C": {
+      "Q1": {
+        "R1": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 10.228535359444187,
+            "source_moved_depth_cm": 8.714960000000001,
+            "source_all_3d_cm": 2.985579069357451,
+            "source_visible_front_cm": 0.4764609703151061,
+            "final_moved_3d_cm": 9.981605794184727,
+            "final_moved_front_cm": 7.410850114683737,
+            "final_per_joint_3d_cm": {
+              "L_wrist": 9.981605794184727
+            },
+            "final_per_joint_front_cm": {
+              "L_wrist": 7.410850114683737
+            },
+            "rotation_residual_max_cm": 4.541070198390766e-06,
+            "bone_error_max_pct": 1.5121617809773133e-05,
+            "bone_change_max_cm": 1.910469232813128e-06,
+            "fixed_joint_count": 14,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 30.43939638817104,
+              "source_moved_depth_cm": 29.96472,
+              "source_all_3d_cm": 4.3329698046059075,
+              "source_visible_front_cm": 0.4764609703151061,
+              "final_moved_3d_cm": 30.221641523533187,
+              "final_moved_front_cm": 16.848244929617692,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 30.221641523533187
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 16.848244929617692
+              },
+              "rotation_residual_max_cm": 8.827219954112616e-06,
+              "bone_error_max_pct": 1.5121617809773133e-05,
+              "bone_change_max_cm": 4.758593974418801e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 2.406853234973,
+              "source_moved_depth_cm": 2.12513,
+              "source_all_3d_cm": 2.464133594392705,
+              "source_visible_front_cm": 0.4764609703151061,
+              "final_moved_3d_cm": 2.2464747549599005,
+              "final_moved_front_cm": 1.3193585853606986,
+              "final_per_joint_3d_cm": {
+                "L_wrist": 2.2464747549599005
+              },
+              "final_per_joint_front_cm": {
+                "L_wrist": 1.3193585853606986
+              },
+              "rotation_residual_max_cm": 8.388018754717267e-06,
+              "bone_error_max_pct": 1.5121617809773133e-05,
+              "bone_change_max_cm": 2.1990921361680904e-06,
+              "fixed_joint_count": 14,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 2.2464747549599005
+        }
+      },
+      "Q2": {
+        "R2a": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 12.084352345205287,
+            "source_moved_depth_cm": 3.621125,
+            "source_all_3d_cm": 3.5842659843830247,
+            "source_visible_front_cm": 0.4011246673436109,
+            "final_moved_3d_cm": 12.084356092414641,
+            "final_moved_front_cm": 12.012685458696092,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 12.24896570907484,
+              "L_wrist": 11.919746475754442
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 12.245605817178998,
+              "L_wrist": 11.779765100213186
+            },
+            "rotation_residual_max_cm": 7.500977625325245e-06,
+            "bone_error_max_pct": 1.1043560492011533e-05,
+            "bone_change_max_cm": 1.6196616492436533e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 50.34189129274536,
+              "source_moved_depth_cm": 48.98287499999999,
+              "source_all_3d_cm": 8.685271177388367,
+              "source_visible_front_cm": 0.4011246673436109,
+              "final_moved_3d_cm": 50.341885595042186,
+              "final_moved_front_cm": 32.180236018352616,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 36.72409356621482,
+                "L_wrist": 63.95967762386956
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 26.2993657667517,
+                "L_wrist": 38.06110626995354
+              },
+              "rotation_residual_max_cm": 6.434729958533456e-06,
+              "bone_error_max_pct": 5.175473511292567e-06,
+              "bone_change_max_cm": 3.923073149669776e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 31.243460937580572,
+              "source_moved_depth_cm": 30.121694999999995,
+              "source_all_3d_cm": 6.138813796699729,
+              "source_visible_front_cm": 0.4011246673436109,
+              "final_moved_3d_cm": 31.24346142413179,
+              "final_moved_front_cm": 19.070543906513343,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 18.6768081486685,
+                "L_wrist": 43.81011469959508
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 15.396252733582472,
+                "L_wrist": 22.74483507944422
+              },
+              "rotation_residual_max_cm": 4.0790009214787385e-06,
+              "bone_error_max_pct": 8.350805880130707e-06,
+              "bone_change_max_cm": 3.981730734015088e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 12.084356092414641
+        },
+        "R2b": {
+          "primary": {
+            "valid": true,
+            "source_moved_3d_cm": 50.34189129274536,
+            "source_moved_depth_cm": 48.98287499999999,
+            "source_all_3d_cm": 8.685271177388367,
+            "source_visible_front_cm": 0.4011246673436109,
+            "final_moved_3d_cm": 50.3418857637636,
+            "final_moved_front_cm": 19.305891853569737,
+            "final_per_joint_3d_cm": {
+              "L_elbow": 36.72409427023429,
+              "L_wrist": 63.95967725729291
+            },
+            "final_per_joint_front_cm": {
+              "L_elbow": 10.530046508217254,
+              "L_wrist": 28.08173719892222
+            },
+            "rotation_residual_max_cm": 7.500977625325245e-06,
+            "bone_error_max_pct": 1.1043560492011533e-05,
+            "bone_change_max_cm": 1.6196616492436533e-06,
+            "fixed_joint_count": 13,
+            "constraints_pass": true
+          },
+          "alternatives": [
+            {
+              "valid": true,
+              "source_moved_3d_cm": 12.084352345205287,
+              "source_moved_depth_cm": 3.621125,
+              "source_all_3d_cm": 3.5842659843830247,
+              "source_visible_front_cm": 0.4011246673436109,
+              "final_moved_3d_cm": 12.084352691214288,
+              "final_moved_front_cm": 9.2191781296479,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 12.248960944438158,
+                "L_wrist": 11.919744437990419
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 7.2988266953587395,
+                "L_wrist": 11.139529563937062
+              },
+              "rotation_residual_max_cm": 6.434729958533456e-06,
+              "bone_error_max_pct": 5.175473511292567e-06,
+              "bone_change_max_cm": 3.923073149669776e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            },
+            {
+              "valid": true,
+              "source_moved_3d_cm": 23.44795196103116,
+              "source_moved_depth_cm": 22.482304999999997,
+              "source_all_3d_cm": 5.099412599826475,
+              "source_visible_front_cm": 0.4011246673436109,
+              "final_moved_3d_cm": 23.44795041513015,
+              "final_moved_front_cm": 8.603874136580894,
+              "final_per_joint_3d_cm": {
+                "L_elbow": 25.684893193778553,
+                "L_wrist": 21.21100763648175
+              },
+              "final_per_joint_front_cm": {
+                "L_elbow": 6.31530633554984,
+                "L_wrist": 10.892441937611947
+              },
+              "rotation_residual_max_cm": 4.0790009214787385e-06,
+              "bone_error_max_pct": 8.350805880130707e-06,
+              "bone_change_max_cm": 3.981730734015088e-06,
+              "fixed_joint_count": 13,
+              "constraints_pass": true
+            }
+          ],
+          "oracle_valid_min_3d_cm": 12.084352691214288
+        }
+      }
+    }
+  }
+}
