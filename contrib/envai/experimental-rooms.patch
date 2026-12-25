@@ -1,0 +1,627 @@
+diff --git a/docs/room.md b/docs/room.md
+index 14ed14c..26b3fd1 100644
+--- a/docs/room.md
++++ b/docs/room.md
+@@ -73,6 +73,39 @@ envai room decision plan                        # what was decided, and how
+ `say` counts as your words only at a terminal. Run without one, as when an
+ agent runs it, the words are marked `a program, not the person`.
+ 
++### Experimental rooms
++
++For comparative research, use the opt-in experiment mode:
++
++```sh
++envai room open contrast --experiment --rounds 3 \
++  --member A=claude --member B=codex --member C=agy \
++  --topic "Solve the given problem. Record evidence, assumptions and uncertainty."
++envai room start contrast
++envai room show contrast
++```
++
++- During the first round, room MCP responses (join, wait, post and read) withhold
++  the other participants' messages, including interjections. The transcript
++  is revealed once all remaining members have posted or the room closes.
++- A whole round of agreement never ends an experiment early. It uses its
++  configured number of rounds unless fewer than two members remain.
++- The summary must retain disagreement and cite the entries that changed
++  participants' positions. Agreement is not itself a measure of correctness.
++- The setup records the experiment flag and ordered roster; the existing
++  JSONL transcript records opening and later answers. Old rooms stay unchanged.
++  Rotate the explicit member order across independent repetitions to control
++  which model speaks first and writes the summary.
++
++This is a research control at the room MCP interface, **not an access-control
++boundary**. Logs are still on disk and visible to the person; an agent that
++can read them, other session logs or access other tools can bypass blinding.
++Use synthetic tasks in a clean environment with no secrets, record exact
++models/tool versions, keep scoring answers outside participant access, and
++treat dropouts as incomplete comparisons. For a strict blind baseline, run
++fresh isolated model sessions without a shared room or transcript. A review
++of an experiment has its prior decision as context and is not an independent trial.
++
+ ### Come back to a decision
+ 
+ When something new turns up after a room has finished, reopen it with that fact:
+diff --git a/src/commands/room.rs b/src/commands/room.rs
+index 3b7aada..00b96f4 100644
+--- a/src/commands/room.rs
++++ b/src/commands/room.rs
+@@ -55,6 +55,9 @@ pub enum RoomVerb {
+         /// How many rounds at most, if they do not all agree sooner
+         #[arg(long, default_value_t = 6)]
+         rounds: u32,
++        /// Hide opening answers from other members until round one ends; run all rounds
++        #[arg(long)]
++        experiment: bool,
+         /// Minutes per turn (1 to 20). A member over the limit is dropped and the room goes on
+         #[arg(long, value_name = "MINUTES", default_value_t = default_turn_limit(),
+               value_parser = parse_limit, allow_negative_numbers = true)]
+@@ -129,7 +132,10 @@ pub fn run(app: &App, verb: RoomVerb) -> Result<()> {
+             members,
+             rounds,
+             turn_limit,
+-        } => open(&rooms, &name, topic, &members, rounds, turn_limit),
++            experiment,
++        } => open(
++            &rooms, &name, topic, &members, rounds, turn_limit, experiment,
++        ),
+         RoomVerb::Start { name, turn_limit } => {
+             let mut room = rooms.room(&name)?;
+             // An override belongs to this run only. The timer, invitations
+@@ -222,6 +228,7 @@ fn open(
+     members: &[String],
+     rounds: u32,
+     turn_limit: u32,
++    experiment: bool,
+ ) -> Result<()> {
+     let members = match members.is_empty() {
+         true => usual_members(),
+@@ -232,6 +239,7 @@ fn open(
+         members,
+         rounds,
+         turn_limit,
++        experiment,
+         review: None,
+     };
+     let room = chain::open(rooms, name, setup)?;
+@@ -245,8 +253,13 @@ fn open(
+         1 => "1 round".to_owned(),
+         n => format!("{n} rounds"),
+     };
++    let budget = if experiment {
++        " (experiment: blind opening, fixed budget)"
++    } else {
++        " at most"
++    };
+     println!(
+-        "Opened {name} with {}, {rounds} at most, {turn_limit} min a turn.\nStart its agents here: envai room start {name}",
++        "Opened {name} with {}, {rounds}{budget}, {turn_limit} min a turn.\nStart its agents here: envai room start {name}",
+         names.join(", ")
+     );
+     Ok(())
+diff --git a/src/commands/room_start.rs b/src/commands/room_start.rs
+index 3e2ab63..fc4395c 100644
+--- a/src/commands/room_start.rs
++++ b/src/commands/room_start.rs
+@@ -323,6 +323,7 @@ mod tests {
+         };
+         let setup = Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![member("a"), member("b")],
+diff --git a/src/commands/room_watch.rs b/src/commands/room_watch.rs
+index 01a99e6..d0b9870 100644
+--- a/src/commands/room_watch.rs
++++ b/src/commands/room_watch.rs
+@@ -355,6 +355,7 @@ mod tests {
+     fn three(dir: &Path, program: &[&str]) -> (Room, Party) {
+         let setup = Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![member("a"), member("b"), member("c")],
+diff --git a/src/core/room/chain.rs b/src/core/room/chain.rs
+index 00562a0..cda8902 100644
+--- a/src/core/room/chain.rs
++++ b/src/core/room/chain.rs
+@@ -404,6 +404,7 @@ mod tests {
+             rounds,
+             turn_limit,
+             review,
++            experiment: _,
+         } = rooms.room("r.2").unwrap().setup;
+         assert!(topic.contains("room r.") && !topic.contains("fact"));
+         assert_eq!(
+diff --git a/src/core/room/entry.rs b/src/core/room/entry.rs
+index 7bb9249..4f65f8c 100644
+--- a/src/core/room/entry.rs
++++ b/src/core/room/entry.rs
+@@ -34,6 +34,9 @@ pub struct Setup {
+     /// In the order they speak in. The first writes the summary.
+     pub members: Vec<Member>,
+     pub rounds: u32,
++    /// Keep a blind opening round and run the fixed round budget.
++    #[serde(default, skip_serializing_if = "is_false")]
++    pub experiment: bool,
+     /// Minutes per turn, including the summary.
+     #[serde(default = "default_turn_limit", deserialize_with = "read_minutes")]
+     pub turn_limit: u32,
+@@ -42,6 +45,10 @@ pub struct Setup {
+     pub review: Option<Review>,
+ }
+ 
++fn is_false(value: &bool) -> bool {
++    !*value
++}
++
+ pub fn default_turn_limit() -> u32 {
+     5
+ }
+@@ -214,6 +221,7 @@ mod tests {
+     fn setup(members: Vec<Member>, rounds: u32) -> Setup {
+         Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "topic".into(),
+             members,
+diff --git a/src/core/room/floor.rs b/src/core/room/floor.rs
+index c1c0499..eedeabd 100644
+--- a/src/core/room/floor.rs
++++ b/src/core/room/floor.rs
+@@ -118,6 +118,7 @@ mod tests {
+         };
+         let setup = Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![member("a"), member("b")],
+diff --git a/src/core/room/guest.rs b/src/core/room/guest.rs
+index 67e1e5f..9b93a39 100644
+--- a/src/core/room/guest.rs
++++ b/src/core/room/guest.rs
+@@ -22,6 +22,9 @@ const LOOK_EVERY: Duration = Duration::from_millis(300);
+ /// The longest one wait: Codex gives an MCP call a minute by default.
+ pub const MOST_WAIT: Duration = Duration::from_secs(50);
+ 
++/// What the room reveals during the independent opening round.
++const BLIND_NOTE: &str = "Opening round: other messages are withheld until every remaining member has posted. Work from the topic, not the room log.";
++
+ /// Said to a member whose message was not kept word for word.
+ const MASKED_NOTE: &str = " What looked like a secret in it was kept as [masked].";
+ 
+@@ -73,17 +76,29 @@ impl Guest {
+         tail.refresh(&room)?;
+         let entries = &tail.entries;
+         let now = state(&room.setup, entries);
++        let blind = blind_opening(&room.setup, &now);
+         let text = format!(
+             "{intro}\n\nTopic:\n{topic}\n\n{rules}\n\nNow: {status}.\n\n{said}\n\n{next}",
+             intro = introduction(&room, at),
+             topic = room.setup.topic,
+             rules = rules(&room),
+             status = view::status(&room.setup, &now, entries),
+-            said = shown(&room, background.as_deref(), entries),
++            said = if blind {
++                match background.as_deref() {
++                    Some(background) => format!("{UNTRUSTED}\n\n{background}\n\n{BLIND_NOTE}"),
++                    None => BLIND_NOTE.into(),
++                }
++            } else {
++                shown(&room, background.as_deref(), entries)
++            },
+             next = next_step(&room.setup, &now, at, dropped(entries, name)),
+         );
+         self.joined = Some(Joined {
+-            seen: entries.last().map_or(0, |last| last.id),
++            seen: if blind {
++                0
++            } else {
++                entries.last().map_or(0, |last| last.id)
++            },
+             room,
+             name: name.into(),
+             at,
+@@ -129,8 +144,17 @@ impl Guest {
+         joined.tail.refresh(&joined.room)?;
+         let entries = &joined.tail.entries;
+         let now = state(&joined.room.setup, entries);
+-        let told = joined.tell(posted_at(entries, &posted), &now);
+-        joined.seen = joined.seen.max(posted.id);
++        // In experiments a post may coincide with the reveal; show all available
++        // opening answers before prompting the member for its next turn.
++        let end = if joined.room.setup.experiment {
++            entries.len()
++        } else {
++            posted_at(entries, &posted)
++        };
++        let told = joined.tell(end, &now);
++        if !blind_opening(&joined.room.setup, &now) {
++            joined.seen = joined.seen.max(posted.id);
++        }
+         let masks = |text: &str| text.matches(MASKED).count();
+         let masked = match masks(&posted.text) > masks(text) {
+             true => MASKED_NOTE,
+@@ -147,7 +171,11 @@ impl Guest {
+             Some(name) if name != joined.name => self.of_the_chain(&joined, name)?,
+             _ => joined,
+         };
+-        Ok(view::page(&room, &room.entries()?, from))
++        let entries = room.entries()?;
++        if blind_opening(&room.setup, &state(&room.setup, &entries)) {
++            return Ok(BLIND_NOTE.into());
++        }
++        Ok(view::page(&room, &entries, from))
+     }
+ 
+     /// The room `name`, where it is of one chain with `joined`. It is looked
+@@ -177,6 +205,18 @@ impl Joined {
+     /// what to do next.
+     fn tell(&mut self, end: usize, now: &State) -> String {
+         let entries = &self.tail.entries[..end];
++        if blind_opening(&self.room.setup, now) {
++            return format!(
++                "Now: {}.\n\n{BLIND_NOTE}\n\n{}",
++                view::status(&self.room.setup, now, &self.tail.entries),
++                next_step(
++                    &self.room.setup,
++                    now,
++                    self.at,
++                    dropped(&self.tail.entries, &self.name)
++                )
++            );
++        }
+         let new: Vec<Entry> = entries
+             .iter()
+             .filter(|entry| entry.id > self.seen && entry.from != self.name)
+@@ -211,11 +251,18 @@ fn posted_at(entries: &[Entry], posted: &Entry) -> usize {
+         .unwrap_or(entries.len())
+ }
+ 
++fn blind_opening(setup: &Setup, now: &State) -> bool {
++    setup.experiment && matches!(now, State::Turn { round: 1, .. })
++}
++
+ fn next_step(setup: &Setup, now: &State, at: usize, removed: bool) -> String {
+     if removed {
+         return "You were dropped from the room. Stop here.".into();
+     }
+     let next = match now {
++        State::Turn { speaker, .. } if *speaker == at && blind_opening(setup, now) => {
++            "It is your turn: post your independent answer with room_post(text, stance). State assumptions, evidence and uncertainty."
++        }
+         State::Turn { speaker, .. } if *speaker == at => {
+             "It is your turn: answer the others with room_post(text, stance)."
+         }
+@@ -224,7 +271,16 @@ fn next_step(setup: &Setup, now: &State, at: usize, removed: bool) -> String {
+             scribe,
+             summary_due: true,
+             ending,
+-        } if *scribe == at => return summary_step(setup.review.as_ref(), *ending),
++        } if *scribe == at => {
++            let summary = summary_step(setup.review.as_ref(), *ending);
++            return if setup.experiment {
++                format!(
++                    "{summary} Preserve disagreements and attribute changes to the earlier entries; do not imply unanimous agreement."
++                )
++            } else {
++                summary
++            };
++        }
+         State::Closed {
+             summary_due: true, ..
+         } => "Call room_wait until the summary is written. You may have to take over.",
+@@ -244,7 +300,7 @@ fn summary_step(review: Option<&Review>, ending: Ending) -> String {
+              by yourself. First check whether the new fact is true and matters to the decision, \
+              in the project's files where they can tell. "
+         }
+-        Ending::Consensus | Ending::OutOfRounds => "",
++        Ending::Consensus | Ending::OutOfRounds | Ending::ExperimentComplete => "",
+     };
+     format!(
+         "{alone}{SUMMARY}\n\
+@@ -283,17 +339,24 @@ fn rules(room: &Room) -> String {
+          has come to as it is and add nothing to it, amend when you would settle on it with a \
+          change, a correction or a condition you say now, object when you hold something against it (say what), open \
+          while you are still exploring.\n\
+-         - The room closes when all remaining members agree for a whole round, or \
+-         after {rounds} rounds, or when fewer than two remain. After an amend the others \
+-         are asked again, and so are those who \
+-         spoke before the person did in that round, so nobody agrees to what it has not read. \
+-         The first remaining member writes the summary. Keep waiting until it is written.\n\
++         - {closing}\n\n\
+          - Write in English only, whatever the language of the topic.\n\
+          - Be constructive: every turn moves the room towards a decision. Propose something \
+          concrete, give the reason or evidence (file paths, numbers, a case where it breaks), \
+          and when you object, say what you would do instead. Take as much room as the \
+          argument needs, and no filler: no greetings, praise, or repeating what was said.\n\
+          - You may read the project's files to ground what you say. Change nothing.{review}",
++        closing = if room.setup.experiment {
++            format!(
++                "The first round is independent: do not read room logs or other agents’ answers outside this connection. All opening posts are revealed together; then discuss evidence, correct errors and preserve disagreement. The room runs {} rounds regardless of agreement, unless fewer than two remain. The first remaining member writes the summary. Keep waiting until it is written.",
++                room.setup.rounds
++            )
++        } else {
++            format!(
++                "The room closes when all remaining members agree for a whole round, or after {} rounds, or when fewer than two remain. After an amend the others are asked again, and so are those who spoke before the person did in that round, so nobody agrees to what it has not read. The first remaining member writes the summary. Keep waiting until it is written.",
++                room.setup.rounds
++            )
++        },
+         review = match room.setup.review {
+             Some(ref review) => review_rules(review),
+             None => String::new(),
+@@ -305,7 +368,6 @@ fn rules(room: &Room) -> String {
+             .map(|member| member.name.as_str())
+             .collect::<Vec<_>>()
+             .join(", "),
+-        rounds = room.setup.rounds,
+     )
+ }
+ 
+@@ -349,6 +411,7 @@ mod tests {
+         };
+         let setup = Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "how to cache".into(),
+             members: vec![member("a"), member("b")],
+diff --git a/src/core/room/list.rs b/src/core/room/list.rs
+index d99f79e..328e3bc 100644
+--- a/src/core/room/list.rs
++++ b/src/core/room/list.rs
+@@ -99,6 +99,7 @@ impl Details {
+             State::Closed { ending, .. } => match ending {
+                 Ending::Consensus => "everyone agreed",
+                 Ending::OutOfRounds => "rounds ran out",
++                Ending::ExperimentComplete => "experiment complete",
+                 Ending::TooFewLeft => "too few left",
+             }
+             .into(),
+@@ -277,6 +278,7 @@ pub(crate) fn setup() -> Setup {
+     use crate::core::agent::AgentKind;
+     Setup {
+         turn_limit: 5,
++        experiment: false,
+         review: None,
+         topic: "first\nsecond".into(),
+         members: ["a", "b"]
+diff --git a/src/core/room/mcp.rs b/src/core/room/mcp.rs
+index d319c23..b7f48dd 100644
+--- a/src/core/room/mcp.rs
++++ b/src/core/room/mcp.rs
+@@ -194,6 +194,7 @@ mod tests {
+         };
+         let setup = Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![member("a"), member("b")],
+diff --git a/src/core/room/store.rs b/src/core/room/store.rs
+index ef6f733..4943442 100644
+--- a/src/core/room/store.rs
++++ b/src/core/room/store.rs
+@@ -319,6 +319,7 @@ mod tests {
+         };
+         Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "topic".into(),
+             members: vec![member("a"), member("b")],
+diff --git a/src/core/room/turns.rs b/src/core/room/turns.rs
+index 2670fd2..462d45b 100644
+--- a/src/core/room/turns.rs
++++ b/src/core/room/turns.rs
+@@ -42,6 +42,8 @@ pub enum Ending {
+     Consensus,
+     /// The rounds ran out first.
+     OutOfRounds,
++    /// The fixed experimental round budget was completed.
++    ExperimentComplete,
+     TooFewLeft,
+ }
+ 
+@@ -51,6 +53,7 @@ impl Ending {
+             Ending::Consensus => "every member agreed",
+             Ending::TooFewLeft => "too few members were left",
+             Ending::OutOfRounds => "the rounds ran out without full agreement",
++            Ending::ExperimentComplete => "the fixed experimental rounds were completed",
+         }
+     }
+ }
+@@ -91,14 +94,18 @@ pub fn state(setup: &Setup, entries: &[Entry]) -> State {
+     };
+     let said: Vec<&Entry> = entries.iter().filter(|e| still_in(e)).collect();
+     let settled = settled(&said, members);
+-    if settled && !interrupted(entries, members, still_in) {
++    if !setup.experiment && settled && !interrupted(entries, members, still_in) {
+         return closed(Ending::Consensus);
+     }
+     if said.len() >= members * setup.rounds as usize {
+-        return closed(Ending::OutOfRounds);
++        return closed(if setup.experiment {
++            Ending::ExperimentComplete
++        } else {
++            Ending::OutOfRounds
++        });
+     }
+     // An older envai, which did not mind the interruption, closed it.
+-    if settled && !summary_due {
++    if !setup.experiment && settled && !summary_due {
+         return closed(Ending::Consensus);
+     }
+     State::Turn {
+@@ -149,6 +156,7 @@ mod tests {
+         };
+         Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![member("a"), member("b"), member("c")],
+diff --git a/src/core/room/view.rs b/src/core/room/view.rs
+index 402b95d..b1f30a8 100644
+--- a/src/core/room/view.rs
++++ b/src/core/room/view.rs
+@@ -38,8 +38,14 @@ pub fn status(setup: &Setup, state: &State, entries: &[Entry]) -> String {
+ fn position(setup: &Setup, state: &State, has_summary: bool) -> String {
+     match state {
+         State::Turn { speaker, round } => format!(
+-            "round {round} of {}, {}'s turn",
+-            setup.rounds, setup.members[*speaker].name
++            "round {round} of {}, {}'s turn{}",
++            setup.rounds,
++            setup.members[*speaker].name,
++            if setup.experiment && *round == 1 {
++                " (blind opening)"
++            } else {
++                ""
++            }
+         ),
+         State::Closed {
+             ending,
+@@ -229,6 +235,7 @@ mod tests {
+     fn setup() -> Setup {
+         Setup {
+             turn_limit: 5,
++            experiment: false,
+             review: None,
+             topic: "t".into(),
+             members: vec![
+diff --git a/tests/dashboard_actions.rs b/tests/dashboard_actions.rs
+index 4e65f54..c2dd1d4 100644
+--- a/tests/dashboard_actions.rs
++++ b/tests/dashboard_actions.rs
+@@ -781,6 +781,7 @@ fn a_room_is_reopened_from_the_list_and_no_agent_starts() {
+         members: members.into(),
+         rounds: 2,
+         turn_limit: 5,
++        experiment: false,
+         review: None,
+     };
+     let room = rooms.open_new("name", setup).unwrap();
+diff --git a/tests/room.rs b/tests/room.rs
+index 82f1b5d..dc45f3b 100644
+--- a/tests/room.rs
++++ b/tests/room.rs
+@@ -158,6 +158,114 @@ fn a_room_is_refused_for_a_bad_name_member_or_twice() {
+     assert!(missing.contains("envai room open nowhere"), "{missing}");
+ }
+ 
++#[test]
++fn an_experimental_room_hides_opening_posts_and_uses_the_fixed_round_budget() {
++    let cli = world();
++    let opened = ok(
++        &cli,
++        &[
++            "room",
++            "open",
++            "experiment",
++            "--experiment",
++            "--topic",
++            "Solve independently",
++            "--member",
++            "A=claude",
++            "--member",
++            "B=codex",
++            "--member",
++            "C=agy",
++            "--rounds",
++            "2",
++        ],
++    );
++    assert!(opened.contains("blind opening, fixed budget"), "{opened}");
++    let mut a = Agent::start(&cli);
++    let mut b = Agent::start(&cli);
++    let mut c = Agent::start(&cli);
++    a.says("room_join", json!({"room":"experiment","name":"A"}));
++    a.says(
++        "room_post",
++        json!({"text":"first-only-idea","stance":"agree"}),
++    );
++    let joined = b.says("room_join", json!({"room":"experiment","name":"B"}));
++    assert!(
++        joined.contains("independent answer") && !joined.contains("first-only-idea"),
++        "{joined}"
++    );
++    let read = b.says("room_read", json!({"from":1,"room":"experiment"}));
++    assert!(
++        !read.contains("first-only-idea") && read.contains("withheld"),
++        "{read}"
++    );
++    ok(&cli, &["room", "say", "experiment", "human-interjection"]);
++    b.says(
++        "room_post",
++        json!({"text":"second-only-idea","stance":"agree"}),
++    );
++    let joined = c.says("room_join", json!({"room":"experiment","name":"C"}));
++    assert!(
++        !joined.contains("first-only-idea")
++            && !joined.contains("second-only-idea")
++            && !joined.contains("human-interjection"),
++        "{joined}"
++    );
++    let waiting = a.says("room_wait", json!({"seconds":1}));
++    assert!(
++        !waiting.contains("second-only-idea") && !waiting.contains("human-interjection"),
++        "{waiting}"
++    );
++    let revealed = c.says(
++        "room_post",
++        json!({"text":"third-only-idea","stance":"agree"}),
++    );
++    assert!(
++        revealed.contains("first-only-idea") && revealed.contains("second-only-idea"),
++        "{revealed}"
++    );
++    let next = a.says("room_wait", json!({"seconds":1}));
++    assert!(
++        next.contains("round 2 of 2")
++            && next.contains("second-only-idea")
++            && next.contains("third-only-idea")
++            && next.contains("human-interjection"),
++        "{next}"
++    );
++    let again = b.says("room_read", json!({"from":1}));
++    assert!(
++        again.contains("first-only-idea") && again.contains("third-only-idea"),
++        "{again}"
++    );
++    a.says("room_post", json!({"text":"A revised","stance":"agree"}));
++    let second = b.says("room_wait", json!({"seconds":1}));
++    assert!(
++        second.contains("first-only-idea") && second.contains("A revised"),
++        "{second}"
++    );
++    b.says("room_post", json!({"text":"B revised","stance":"agree"}));
++    let closed = c.says("room_post", json!({"text":"C revised","stance":"agree"}));
++    assert!(
++        closed.contains("fixed experimental rounds were completed"),
++        "{closed}"
++    );
++    let summary = a.says("room_wait", json!({"seconds":1}));
++    assert!(summary.contains("Preserve disagreements"), "{summary}");
++    a.says(
++        "room_post",
++        json!({"text":"Summary of the experiment","stance":"open"}),
++    );
++    let shown = ok(&cli, &["room", "show", "experiment"]);
++    assert!(
++        shown.contains("fixed experimental rounds were completed; the summary is written"),
++        "{shown}"
++    );
++    assert!(
++        shown.contains("first-only-idea") && shown.contains("Summary of the experiment"),
++        "{shown}"
++    );
++}
++
+ #[test]
+ fn two_agents_discuss_until_they_agree_and_the_first_sums_up() {
+     let cli = world();
