@@ -217,7 +217,7 @@ add("OH-P16","2026-12-17 to 2026-12-25","design-heuristic",["sufficiency","diver
 "This is a sufficiency metaphor, not a replacement for biological natural selection: fitness is relative to conditions and reproductive success. An adequacy threshold may be wrong, especially when error is costly.",
 "Specify justified requirements, tolerances, and residual risks; work until the criterion is met, then leave resources for the next inquiry. Do not optimize for superiority. Preserve alternative approaches and the ability to revise thresholds.",
 "What quality is actually needed for this task, who determines acceptable risk, and what would justify additional improvement?"),
-"Dec 17 harmony rather than world perfection; Dec 25 Pavel's good-enough correction; incorporated into Model Before Output v0.5.0.")
+"Dec 17 harmony rather than world perfection; Dec 25 Pavel's good-enough correction; incorporated into Model Before Output v0.4.0.")
 
 add("OH-P17","2026-12-18 to 2026-12-25","learning-heuristic",["learning","questions","skill","experiments"],
 ("Учить не ответу, а способу его получить",

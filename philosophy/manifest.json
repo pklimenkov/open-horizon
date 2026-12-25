@@ -51,12 +51,12 @@
     {
       "path": "build_corpus.py",
       "bytes": 74676,
-      "sha256": "cfa1ec4762a1b839c944e9f0605b9416dd8dac6d7bbda697925b45fce0099085"
+      "sha256": "829bcec2e7f3bfec6bedc72558543a36f39e4962deebad5971a76eea5c59f653"
     },
     {
       "path": "cards.jsonl",
       "bytes": 76613,
-      "sha256": "038542b9d90d4965f550e4aa7593bca3f8a44d2fb907e07011b5b3d10a330117"
+      "sha256": "ba3fe04bae93ac4019149ab30cc2ff32611020d509172157964813115774a776"
     },
     {
       "path": "dialogue-examples.jsonl",
