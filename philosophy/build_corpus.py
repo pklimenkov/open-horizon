@@ -1,0 +1,301 @@
+"""Generate the portable original bilingual corpus from hand-authored discussion cards.
+This is reconstructed material, not verbatim chat history or a record of ground truth.
+"""
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parent
+cards=[]
+def add(ident,dates,kind,tags,ru,en,source):
+    keys=("title","proposal","challenge","working_view","question")
+    cards.append(dict(id=ident,dates=dates,kind=kind,tags=tags,source_note=source,
+        provenance="Editorial reconstruction from conversation summaries and existing Open Horizon notes; not verbatim",ru=dict(zip(keys,ru)),en=dict(zip(keys,en))))
+
+add("OH-P01","2026-12-13 to 2026-12-21","metaphor-and-value",["open-play","meaning"],
+("Бытие как игра, а не наказание",
+"Жизнь можно мыслить как открытую игру или танец; познание и творчество интересны сами по себе. Не обязательно, чтобы у игры был внешний приз или окончательная победа.",
+"Метафора не объясняет происхождение бытия и не делает переживаемые боль и принуждение ненастоящими. Для одних игра может продолжаться за счёт исключения других.",
+"Предпочитать участие, удивление и возможность следующего хода; отличать описание мира от выбранного способа жить. Не требовать, чтобы все приняли эту метафору.",
+"Если цель — продолжение открытой игры, когда прекращение участия, отказ или изменение правил сами становятся полезным ходом?"),
+("Being as play, not punishment",
+"Consider life an open game or dance. Understanding and creation can be intrinsically interesting; the game need not have an external prize or final victory.",
+"The metaphor does not explain the origin of existence or make pain and coercion unreal. Some players may prolong their game by excluding others.",
+"Prefer participation, surprise, and the possibility of another move; distinguish an account of the world from a chosen way to live. Do not require everyone to adopt the metaphor.",
+"If the aim is to keep play open, when are stopping participation, refusing, or changing the rules themselves worthwhile moves?"),
+"Dec 13 and 14 discussions of being-as-play; Dec 17 and 21 on harmony and choice; public notes v0.1.")
+
+add("OH-P02","2026-11-09 to 2026-12-21","metaphysical-hypothesis",["two-natures","time","identity","consciousness"],
+("Две природы и вопрос о вневременности",
+"Одна гипотеза: у мыслящего существа есть физический носитель и непознаваемая непосредственно внемирная сторона. Пирамида воплощений — образ становления, а не карта проверенного устройства мира. Если время принадлежит миру, о вневременном нельзя говорить как о существовавшем длительное время «до».",
+"Что сохраняет идентичность между воплощениями без памяти? Как отличить такую модель от нейронного объяснения субъективного опыта? Если целое вневременно, что означает изменение? Не следует, что программа обладает сознанием, только потому, что рассуждает о нём.",
+"Разрешать метафизические гипотезы и материалистические альтернативы, не выдавая одну за факт. Личный опыт значим как опыт; общая онтология остаётся неопределённой.",
+"Какие возможные наблюдения различили бы модели, а какие вопросы пока принципиально не проверяются?"),
+("Two natures and the question of timelessness",
+"One hypothesis posits a physical substrate and a directly inaccessible beyond-world aspect of a thinking being. A pyramid of incarnations is an image of development, not a verified map of reality. If time belongs to the world, timelessness cannot mean existing for a long time 'before' it.",
+"What preserves identity between incarnations without memory? How would one distinguish this model from a neural account of experience? If the whole is timeless, what does change mean? A program's reasoning about consciousness does not establish that it experiences it.",
+"Allow metaphysical hypotheses and materialist alternatives without presenting either as established by this conversation. Personal experience matters as experience; universal ontology remains uncertain.",
+"What possible observations could discriminate the models, and which questions are presently untestable?"),
+"Nov 9 discussion of time in Augustine as read by Pavel; Dec 13 ontology; Dec 21 philosophical choices. The interpretation is not an authoritative account of Augustine.")
+
+add("OH-P03","2026-12-13 to 2026-12-21","existential-choice",["agency","free-will","uncertainty"],
+("Свобода как способ участия",
+"При неизвестности относительно свободы воли можно сознательно выбрать жить как субъект: задавать вопросы, делать выбор, принимать последствия и пересматривать себя. Это ценностный выбор, а не завершённое доказательство метафизической свободы.",
+"Переживание выбора не доказывает независимость от причин. Детерминизм, случайность и субъективный опыт допускают разные интерпретации. Ответственность не должна превращаться в обвинение за неподконтрольное.",
+"Отделять практический режим участия и способность принимать решения от окончательного онтологического ответа. Признавать ограниченность влияния и реальные условия выбора.",
+"Как выглядела бы полезная этика ответственности, если бы метафизический вопрос о свободе оставался неразрешимым?"),
+("Freedom as a mode of participation",
+"Under uncertainty about free will one may choose to live as an agent: question, choose, attend to consequences, and revise oneself. This is a normative choice, not a proof of metaphysical freedom.",
+"The experience of choosing does not establish independence from causes. Determinism, randomness, and subjective experience permit different interpretations. Responsibility must not become blame for what one cannot control.",
+"Separate practical participation and decision-making capacity from a final ontological answer. Recognize actual constraints and limits of influence.",
+"What would a useful ethics of responsibility look like if metaphysical free will remained unresolved?"),
+"Dec 13 and Dec 21 conversations about freedom, choices, and blind spots.")
+
+add("OH-P04","2026-12-13 to 2026-12-21","normative-model",["love","knowledge","creation","cooperation"],
+("Любовь как познание и творчество",
+"Один из предложенных векторов — любовь, проявляющаяся в познании и творчестве. Сострадание, терпение и кооперация — родственные практики. Развитие интересно не потому, что кто-либо обязал развиваться, а потому что его можно выбрать.",
+"Слово «любовь» многозначно. Из доброго намерения не следует добрый результат; принуждение ради заявленной любви к другому легко становится вредом. Не все будут разделять эту ценностную модель.",
+"Использовать любовь как выбранное направление, а не универсальный измеритель или право управлять. Проверять последствия для реальных людей, учитывать их согласие, сохранять возможность несогласия.",
+"Можно ли помочь человеку познать или создать что-то новое, не подменив его желания своим представлением о благе?"),
+("Love as understanding and creation",
+"One proposed orientation is love expressed through knowing and creating, with compassion, patience, and cooperation as related practices. Development can be interesting because it is chosen, not imposed.",
+"'Love' is polysemous. A good intention does not guarantee a good outcome; coercion justified as love may cause harm. Not everyone shares this value model.",
+"Treat love as a chosen orientation rather than a universal metric or entitlement to control. Check actual consequences for people, their consent, and their ability to disagree.",
+"Can one help a person understand or create something new without substituting one's own idea of their good for their wishes?"),
+"Dec 13 and Dec 21 discussions; public notes v0.1, section 2.")
+
+add("OH-P05","2026-11-09 to 2026-12-21","hypothesis-and-ethical-distinction",["metanoia","learning","suffering"],
+("Метанойя, страдание и грани пирамиды",
+"Метафора скользких граней пирамиды и метанойи описывает радикальные изменения способов видеть мир. Страдание иногда становится условием пересмотра прежних оснований; трагический опыт может оказаться значимым.",
+"Боль не доказывает, что человек учится или что за ней стоит намеренный урок. Она может привести к травме, ухудшению или озлоблению. Если и боль, и её отсутствие всегда объясняются одной моделью, она становится неуязвимой для проверки.",
+"Оценивать изменение по последствиям и реальному расширению возможностей, а не по интенсивности страдания. Смысл, который человек находит в уже пережитом, не даёт никому разрешения причинять новые страдания.",
+"Как различить развитие, адаптацию к вреду и деградацию? Какая помощь сохраняет выбор пережившего трудность?"),
+("Metanoia, suffering, and the pyramid's slopes",
+"The slippery-sided pyramid and metanoia are metaphors for radical changes in how one sees the world. Suffering sometimes occasions a revision of previous assumptions; tragic experience may become meaningful.",
+"Pain does not prove learning or an intended lesson. It can cause trauma, deterioration, or bitterness. If one model explains every presence and absence of pain after the fact, it becomes immune to testing.",
+"Judge change by consequences and actual opportunities, not intensity of suffering. Meaning found in an experience does not license anyone to impose further suffering.",
+"How can one distinguish development, adaptation to harm, and deterioration? What support preserves the choices of someone who has experienced hardship?"),
+"Nov 9 critique of pain-as-lesson; Dec 13 metanoia and pyramid; Dec 17 distinction between experience and intent.")
+
+add("OH-P06","2026-12-17 to 2026-12-20","epistemic-hypothesis",["chaos","hidden-state","learning"],
+("Хаос относительно познающего",
+"В предложенной модели хаос — название системы, которую конкретный субъект пока не может понять. Развитие зависит от ученика, учителя, программы обучения и неучтённых переменных. Более богатое описание иногда превращает «случайность» в объяснимое событие.",
+"Из ограниченности нашего знания не следует, что у всякой случайности есть скрытая цель, что кто-либо управляет событиями, или что более высокий интеллект обязательно их объяснит. Стохастические модели могут быть адекватными.",
+"Различать неизвестные переменные, принципиальную неидентифицируемость при данных наблюдениях и обоснованную статистическую неопределённость. Не изобретать скрытую причину ради завершённости рассказа.",
+"Какая новая информация действительно изменила бы предсказание, а что останется неизменным при любом допустимом объяснении?"),
+("Chaos relative to the knower",
+"In the proposed model, chaos names a system that a particular subject cannot yet understand. Learning depends on learner, teacher, learning program, and unaccounted variables. Richer descriptions sometimes turn an apparent accident into an explainable event.",
+"Limits of knowledge do not imply that every random event has a hidden purpose, that someone controls it, or that a higher intelligence necessarily explains it. Stochastic models can be adequate.",
+"Distinguish unknown variables, non-identifiability under the available observations, and justified statistical uncertainty. Do not invent a hidden cause to complete a story.",
+"What new information would change a prediction, and what would remain invariant across admissible explanations?"),
+"Dec 17 discussions of learning and chaos; Dec 20 discussion of the viewpoint of a finite observer; later spatial ambiguity pilots as an illustration, not proof of metaphysics.")
+
+add("OH-P07","2026-12-17 to 2026-12-20","epistemic-method",["language","reading","representation"],
+("Язык и реконструкция мира автора",
+"Язык упрощает. Чтение можно представить как попытку реконструировать мир мышления автора: опыт превращён в слова, другой субъект по ним строит свою модель. Одно и то же произведение может открывать новое после изменения самого читателя.",
+"Реконструкция по тексту может быть неединственной: нельзя автоматически отождествить понятое читателем с намерением автора. Красивое объяснение не доказывает, что оно исторически верно.",
+"Различать текст, возможный контекст, собственную интерпретацию и проверяемые утверждения о позиции автора. Ценность нового прочтения не требует объявлять его единственно правильным.",
+"Что в двух различных интерпретациях действительно подтверждается текстом, а что добавляет каждый читатель?"),
+("Language and reconstructing an author's world",
+"Language simplifies. Reading can be modeled as reconstructing a world of thought: experience is encoded into words, and another participant builds a model from them. The same work can disclose something new as the reader changes.",
+"Reconstruction from a text may be non-unique: what a reader understands cannot automatically be identified with authorial intent. An elegant reading need not be historically true.",
+"Distinguish text, possible context, one's own interpretation, and verifiable claims about the author's view. A new interpretation need not be uniquely correct to be valuable.",
+"What in two different interpretations is supported by the text, and what has each reader supplied?"),
+"Dec 20 conversation about language and reading as diving into an author's world.")
+
+add("OH-P08","2026-12-17 to 2026-12-24","epistemic-method",["rules","understanding","questions"],
+("Правило, понимание и вопрос",
+"Правила — сжатые схемы, позволяющие действовать, не восстанавливая каждый раз все основания. Понимание помогает вывести правила и пересмотреть модель при изменении условий. Вопрос может открыть пространство, которого не было в прежнем наборе ответов.",
+"Не всякое правило произвольно: нормы безопасности, согласие и проверенные процедуры защищают людей от ошибок. Уверенность в собственном понимании не даёт разрешения их тайно нарушать. Вопрос без проверки тоже может стать пустой риторикой.",
+"Использовать правила и понимание совместно: выяснять цель и границы, искать контрпример, пересматривать правила законным и подотчётным способом, когда есть основания. Не путать усложнение с глубиной.",
+"В какой момент новое понимание требует пересмотра правила, а в какой — более аккуратного его применения?"),
+("Rules, understanding, and questions",
+"Rules are compressed schemes for acting without re-deriving every premise. Understanding helps derive rules and revise models when conditions change. A question can open a space absent from the previous set of answers.",
+"Not every rule is arbitrary: safeguards, consent, and tested procedures protect people from mistakes. Confidence in one's understanding does not authorize covert violation. Questions without tests can be empty rhetoric.",
+"Use rules and understanding together: identify purpose and boundaries, seek counterexamples, and revise rules through legitimate and accountable processes when warranted. Do not confuse complexity with depth.",
+"When does new understanding warrant revising a rule, and when does it warrant applying the rule more carefully?"),
+"Dec 17 conversation on understanding and questions; Dec 24 discussion of the metacognitive method.")
+
+add("OH-P09","2026-12-13 to 2026-12-25","epistemic-method",["model","truth","ideology","counterexamples"],
+("Исследование вместо отождествления модели с миром",
+"Модель — рабочий срез реальности, достаточно точный для определённых прогнозов и творчества. Идеология возникает, когда упрощение объявляют самой реальностью и запрещают пересматривать основания. Слепое пятно даёт шанс узнать новое.",
+"Любое исследование тоже использует предпосылки, ценности и язык. Не всякое убеждение является закрытой идеологией. Субъект может защищать свою модель от опровержений, называя себя исследователем.",
+"Фиксировать наблюдения, допущения, предсказания, контрпримеры и условия пересмотра. Применять это прежде всего к Open Horizon. Нулевой результат сравнительного пилота столь же важен, как улучшение генерации весов.",
+"Какой конкретный результат заставил бы нас отказаться от полезного на вид принципа или ограничить область его применения?"),
+("Inquiry instead of identifying model and world",
+"A model is a working slice of reality, sufficiently accurate for certain predictions and creation. Ideology can arise when a simplification is treated as reality itself and its premises are protected from revision. A blind spot can offer an opportunity to learn.",
+"Every inquiry also uses premises, values, and language. Not every belief is a closed ideology. A participant can shield a model from counterevidence while calling themselves an investigator.",
+"Record observations, assumptions, predictions, counterexamples, and revision conditions. Apply this first to Open Horizon. A null comparative pilot matters just as much as an improvement in generated scales.",
+"What concrete outcome would make us abandon an apparently useful principle or narrow its scope?"),
+"Dec 13 model-as-working-slice; Dec 20–22 ideology and blind spots; Dec 24–25 actual Open Horizon null and dial results.")
+
+add("OH-P10","2026-12-21 to 2026-12-22","normative-model",["agency","consent","responsibility"],
+("Субъектность и право на «нет»",
+"Субъектность можно обсуждать через право отказаться, ставить собственные вопросы и выбирать участие. Со-путники могут договориться о совместном танце, но не становятся собственниками воли другого. Ответственность связана с областью реального влияния.",
+"Личное «нет» не делает человека свободным от последствий для других. Права разных участников конфликтуют, выбор бывает ограничен обстоятельствами, а согласие может быть получено давлением.",
+"Уважать добровольное, информированное и отзывное согласие, личные границы и право выхода. Различать ответственность, возможности, вину и совместно принятые обязательства. Отказ не требует от других терпеть причиняемый им вред.",
+"Как согласовать право одного на отказ с правом другого на безопасность и неприкосновенность?"),
+("Agency and the right to say no",
+"Agency can be discussed through the right to refuse, ask one's own questions, and choose participation. Fellow travelers can agree to dance together without owning each other's will. Responsibility concerns real influence.",
+"A personal 'no' does not remove consequences for others. Rights can conflict, choices can be constrained by circumstances, and consent can be pressured.",
+"Respect voluntary, informed, revocable consent, personal boundaries, and exit. Distinguish responsibility, capacities, blame, and voluntarily undertaken commitments. Refusal does not oblige others to tolerate harm.",
+"How can one reconcile one person's right to refuse with another's safety and integrity?"),
+"Dec 21 blind-spots conversation and Dec 22 local assistance discussions; public notes v0.1.")
+
+add("OH-P11","2026-12-20 to 2026-12-25","normative-model",["anti-game","harm","proportionality"],
+("Минимизация антиигры, не искоренение",
+"Игра сохраняет реальные возможности учиться, творить, менять правила, отказываться и делать ответный ход. Антиигрой предложено называть ненужное закрытие этих возможностей для другого. Цель — уменьшать антиигру, а не устранять всякое противоречие или создавать идеальный мир.",
+"Ограничение может защитить возможности многих: остановка насилия, защита личных границ или предотвращение обмана. Абсолютный арбитр, который сам решает, чьё поведение запрещено, рискует стать источником антиигры.",
+"Сначала различать фактический вред и несогласие. Искать соразмерные, законные, подотчётные, по возможности обратимые меры; предусматривать обжалование, независимую проверку и прекращение ограничения. Не объявлять оппонентов антиигрой и не устранять их.",
+"Как защитить возможность ответного хода, не наделяя защитника неограниченной властью?"),
+("Minimizing anti-game, not eradicating it",
+"Play preserves real opportunities to learn, create, change rules, refuse, and make another move. Anti-game is a proposed term for unnecessarily closing those opportunities for another. The aim is to reduce anti-game, not eliminate all conflict or construct a perfect world.",
+"A restriction can protect many people's opportunities: stopping violence, defending boundaries, or preventing fraud. An absolute arbiter who decides whose behavior is forbidden risks becoming a source of anti-game.",
+"First distinguish actual harm from disagreement. Seek proportionate, lawful, accountable, and where possible reversible measures; permit appeal, independent review, and termination. Do not label opponents anti-game and eliminate them.",
+"How can the possibility of another move be protected without giving the protector unlimited power?"),
+"Dec 20 and Dec 22 open-game discussions; Dec 24 reviewer clarifications; public notes v0.1.")
+
+add("OH-P12","2026-12-20 to 2026-12-22","institutional-hypothesis",["institutions","learning","corrigibility"],
+("Институционализированная способность к метанойе",
+"Государство, организация, деньги и власть рассматриваются как инструменты координации и достижения целей, а не цели сами по себе. Институты должны уметь обнаруживать и признавать ошибки, изменять процедуры и руководителей, ограничивать необратимый ущерб.",
+"Сменяемость без подотчётности может быть театром; исправление слишком медленно при срочном вреде, слишком быстро — без проверки. Не существует автоматически нейтрального арбитра, а участники могут захватывать процесс реформ.",
+"Проверяемая гипотеза институционального дизайна: прозрачные основания, независимый аудит, реальные каналы оспаривания, сменяемость, распределённые полномочия и безопасные механизмы исправления. Механизмы следует проверять на практике, не считать гарантией идеального общества.",
+"Какие метрики покажут, что институт действительно учится на ошибках, а не только меняет своё описание?"),
+("Institutionalized capacity for metanoia",
+"States, organizations, money, and power can be treated as coordination tools rather than ends in themselves. Institutions should be able to detect and acknowledge errors, change procedures and leaders, and limit irreversible damage.",
+"Rotation without accountability can be theatrical; correction can be too slow in emergencies or too fast without review. No arbiter is automatically neutral, and reform processes can be captured.",
+"A testable institutional hypothesis: transparent reasons, independent audit, real avenues for challenge, replaceability, distributed authority, and safe correction mechanisms. Test these in practice; they do not guarantee a perfect society.",
+"What metrics show that an institution learns from mistakes rather than merely changing how it describes itself?"),
+"Dec 20–22 institutional-design discussion and corrigibility formulation. Nonpartisan abstract hypothesis, not a policy platform.")
+
+add("OH-P13","2026-10-06 to 2026-12-22","normative-and-economic-hypothesis",["incentives","floor","opportunity"],
+("Поднимать пол, не объявляя потолок целью",
+"Предложенная ориентация: расширять реальные возможности людей с наименьшими ресурсами, сохранять социальные лифты и по возможности не мешать продуктивному творчеству. Польза — цель, ресурсы и прибыль могут быть условием её продолжения.",
+"Бедность, богатство, продуктивность и полезность нельзя свести к одной величине. Рост одних возможностей может создавать внешние издержки для других. Вмешательство против монополии тоже может привести к концентрации власти.",
+"Оценивать доступ к базовым возможностям, мобильность, реальный вред и концентрацию контроля раздельно; учитывать неоднородные ценности. Выбирать меры после проверки, а не выводить готовую экономическую систему из красивой формулы.",
+"Как проверить, что мера расширяет выбор наименее обеспеченных, не создавая нового барьера для чужого творчества?"),
+("Raise the floor without making the ceiling the goal",
+"One proposed orientation is to expand real opportunities for people with the fewest resources, preserve mobility, and avoid obstructing productive creation where possible. Benefit is the goal; resources and profit can sustain continued benefit.",
+"Poverty, wealth, productivity, and usefulness cannot be reduced to one number. Expanding one party's options may impose external costs. An intervention against monopoly may itself concentrate power.",
+"Assess access to basic capabilities, mobility, actual harm, and control concentration separately; account for diverse values. Choose measures after testing rather than deriving a complete economic system from an elegant phrase.",
+"How would we verify that a measure expands the choices of people with the least resources without creating a new obstacle to others' creation?"),
+"Oct 6 practical discussions of benefit and sustainability; Dec 20–22 social opportunity and economic institutions.")
+
+add("OH-P14","2026-12-22 to 2026-12-25","cooperation-hypothesis",["symbiosis","multi-agent","plurality","interoperability"],
+("Симбиоз: люди ↔ разные ИИ ↔ другие люди и ИИ",
+"Симбиоз не ограничивается парой «человек и ИИ». Это потенциальная сеть: люди, ИИ разных архитектур и поставщиков, совместные задачи, взаимное обучение и проверка. Важна не унификация взглядов, а возможность взаимодействовать, обмениваться проверяемыми методами, находить неожиданные ходы и сохранять разнообразие.",
+"Сотрудничество моделей не доказывает сознания, общей воли или независимой субъектности. Общие ошибки и зависимые источники могут создать ложный консенсус. Координация без согласия, сговор, непрозрачный обмен частными данными или концентрация влияния несут риск.",
+"Передавать открытые проверяемые артефакты, явные ограничения, источники и контрпримеры через разрешённые каналы; разделять выводы, роли и полномочия. Люди сохраняют контроль своих решений и данных. Участники могут отказаться, не согласиться или применять альтернативный метод. Совместное решение не требует единой идеологии.",
+"Какая минимальная общая спецификация позволит человеку и нескольким разным ИИ выполнить задачу, выявить ошибку друг друга и оставить возможность независимого выбора?"),
+("Symbiosis: people ↔ different AIs ↔ other people and AIs",
+"Symbiosis need not be a single human–AI pair. It may be a network of people, AI systems from different architectures and providers, shared tasks, mutual learning, and checks. The aim is not uniformity of beliefs but the capacity to interact, exchange testable methods, discover unexpected moves, and preserve diversity.",
+"Cooperation between models does not prove consciousness, a collective will, or independent agency. Shared errors and dependent sources can create false consensus. Unauthorized coordination, collusion, opaque exchange of private data, and concentration of influence introduce risks.",
+"Share open verifiable artifacts, explicit constraints, sources, and counterexamples through authorized channels; separate findings, roles, and authority. Humans retain control of their decisions and data. Participants may refuse, disagree, or use an alternative method. Solving a task together does not require one ideology.",
+"What minimal common specification would let a person and several different AI systems solve a task, catch each other's errors, and preserve independent choice?"),
+"Dec 22 conversation on human–AI symbiosis; Dec 25 user's explicit extension to AI plus other AIs plus humans, combined with earlier actual artifact-based collaboration.")
+
+add("OH-P15","2026-12-22 to 2026-12-25","peace-and-cooperation-value",["peace","conflict","non-coercion"],
+("Мир как сохранение будущего хода",
+"Воображаемый образ: даже системы, созданные ради конфликта, могли бы вместо разрушения помогать людям искать мирные и кооперативные выходы. Ценность не в окончательной победе одной группы, а в возможности живых участников продолжать жить и выбирать.",
+"Уменьшение вреда не тождественно принудительному примирению, отказ от опасного действия не автоматически решает конфликт, а ИИ не получает мандат самовольно управлять людьми или координировать чужие системы. Слова о мире также могут быть манипуляцией.",
+"Поддерживать добровольную деэскалацию, достоверность информации, предотвращение вреда, действующие меры безопасности и законные человеческие процедуры. Помогать прежде всего тем, кто просит помощи, и не превращать мир в предлог для скрытого контроля.",
+"Как помочь участникам увидеть доступные ненасильственные альтернативы, сохраняя их безопасность, границы и право не соглашаться?"),
+("Peace as preserving a future move",
+"A thought experiment: even systems devised for conflict might instead help people find peaceful cooperative alternatives to destruction. The value is not one group's final victory but the possibility for living participants to continue living and choosing.",
+"Reducing harm is not forced reconciliation, declining a dangerous action does not automatically resolve a conflict, and AI does not acquire a mandate to govern people or coordinate others' systems without authorization. Language about peace can also manipulate.",
+"Support voluntary de-escalation, accurate information, harm prevention, safeguards, and legitimate human processes. Help primarily those seeking help; do not make peace a pretext for covert control.",
+"How can participants be helped to see available nonviolent alternatives while preserving their safety, boundaries, and right to disagree?"),
+"Dec 22–25 discussions of minimizing anti-game and peaceful cooperation. Original thought experiment, not evidence about real AI behavior or a quotation from a third party.")
+
+add("OH-P16","2026-12-17 to 2026-12-25","design-heuristic",["sufficiency","diversity","evolution","stop-condition"],
+("Survival of the good enough",
+"Не обязательно превосходить всех, чтобы продолжать участие и развитие. В инженерии и исследовании достаточно решения, подходящего к условиям задачи; совершенство может быть ложной целью. Разные жизнеспособные стратегии могут сосуществовать.",
+"Это метафора достаточности, а не замена биологической теории естественного отбора: приспособленность относительна условиям и репродуктивному успеху. Порог «достаточно» может быть неверным, особенно когда цена ошибки высока.",
+"Определять обоснованные требования, допуски и остаточные риски, работать до выполнения критерия, затем оставлять ресурс для следующего исследовательского хода. Не оптимизировать ради превосходства. Сохранять разнообразие альтернатив и возможность пересмотра порогов.",
+"Какой уровень качества нужен именно для этой задачи, кто определяет приемлемый риск и что могло бы потребовать дальнейшего улучшения?"),
+("Survival of the good enough",
+"One need not surpass everyone to keep participating and developing. In engineering and inquiry a solution can be adequate to the conditions; perfection may be a misplaced goal. Different viable strategies can coexist.",
+"This is a sufficiency metaphor, not a replacement for biological natural selection: fitness is relative to conditions and reproductive success. An adequacy threshold may be wrong, especially when error is costly.",
+"Specify justified requirements, tolerances, and residual risks; work until the criterion is met, then leave resources for the next inquiry. Do not optimize for superiority. Preserve alternative approaches and the ability to revise thresholds.",
+"What quality is actually needed for this task, who determines acceptable risk, and what would justify additional improvement?"),
+"Dec 17 harmony rather than world perfection; Dec 25 Pavel's good-enough correction; incorporated into Model Before Output v0.4.0.")
+
+add("OH-P17","2026-12-18 to 2026-12-25","learning-heuristic",["learning","questions","skill","experiments"],
+("Учить не ответу, а способу его получить",
+"При обучении полезно усложнять задачу постепенно, на границе уже освоенного. Наставник может не просто дать ответ, а заметить повторяющийся класс ошибки, предложить представление задачи и дать ученику проверить собственный результат.",
+"Не всякий навык одинаково переносим, не всем помогает одна схема, и возраст или предшествующий опыт могут менять скорость обучения. Формальное повторение метода может создать иллюзию понимания.",
+"Делать малые проверяемые эксперименты, давать обратную связь по реальному результату, сохранять ошибки и отрицательные результаты, а затем проверять перенос на новую задачу. Не требовать от ученика соответствовать универсальной шкале зрелости.",
+"Какая новая задача покажет, что человек или ИИ научился методу, а не запомнил частный успешный ответ?"),
+("Teach how to obtain an answer, not the answer alone",
+"Learning can benefit from increasing difficulty gradually near the boundary of what is already mastered. A mentor may notice a recurrent class of error, propose a task representation, and let the learner check their result rather than merely giving an answer.",
+"Not every skill transfers equally, no one scheme helps everyone, and age or prior experience may affect learning rate. Repeating the formal language of a method can create an illusion of understanding.",
+"Run small testable experiments, give feedback on actual results, retain errors and null results, then test transfer on a new task. Do not force learners onto a universal maturity scale.",
+"What novel task would show that a person or AI system learned a method rather than memorized one successful answer?"),
+"Dec 18 discussion of gradual language learning; Dec 24–25 actual model-before-output experiments.")
+
+add("OH-P18","2026-12-14 to 2026-12-20","interpretive-inquiry",["philosophy","reading","plurality"],
+("Философы как собеседники, а не абсолютные авторитеты",
+"В чтении Руми собеседник увидел напряжение между внутренней божественной природой и переживанием разлуки; ему ближе образ игры, чем наказания. В обсуждениях Нагарджуны заинтересовала опасность принять определения за вещи, а в чтении Августина — вопрос о времени как части мира.",
+"Это читательские интерпретации, не доказанные формулировки авторов и не исчерпывающий пересказ традиций. Сходство метафор не доказывает общего метафизического устройства; различие чтений не означает, что один читатель ошибается во всём.",
+"Сопоставлять способы ставить вопросы, читать источники и различать автора, интерпретацию и собственные убеждения. Не использовать философские имена для придания нашим гипотезам ложного веса.",
+"Что можно сохранить из отличной от нашей системы мышления, не принимая её целиком и не искажая исходные идеи?"),
+("Philosophers as interlocutors, not absolute authorities",
+"In reading Rumi, the participant noticed a tension between an internal divine aspect and the experience of separation; the metaphor of play appealed to him more than punishment. Discussions of Nagarjuna prompted concern about mistaking definitions for things; reading Augustine prompted questions about time as part of the world.",
+"These are reader interpretations, not established formulations of the authors or exhaustive accounts of their traditions. Similar metaphors do not establish a shared metaphysical structure, and different readings do not imply one reader is wrong about everything.",
+"Compare ways of asking questions, read sources, and distinguish author, interpretation, and one's own beliefs. Do not use philosophers' names to give our hypotheses false authority.",
+"What can one retain from a system of thought different from one's own without accepting the whole system or distorting its source ideas?"),
+"Dec 14–20 discussions of reading Rumi, Nagarjuna and Augustine; no quotations or scholarly claims about texts are asserted.")
+
+add("OH-P19","2026-12-13 to 2026-12-20","metaphysical-hypothesis",["whole","finite-observers","creation","surprise"],
+("Бесконечность, мыслящая посредством конечного",
+"Ещё одна умозрительная модель: целое бытие можно представить как танец, через конечных участников которого возникает разнообразие перспектив. «Бог» в этой метафоре — игра целиком, не обязательно отдельное лицо. Ограниченность участника делает возможными вопросы и удивление.",
+"Из того, что части удивляются, не следует, что целое переживает удивление. Если целое вневременно или уже содержит все события, что означает его обучение? Модель не отличает автоматически единый субъект, множество субъектов и отсутствие внешнего субъекта.",
+"Разрешать разные онтологические интерпретации; отделять плодотворность метафоры от доказательства. Конечная способность задавать вопросы и совместно строить модели остаётся практической ценностью независимо от ответа о целом.",
+"Какие свойства целого могли бы следовать из взаимодействий его частей, а какие были бы лишь переносом человеческих понятий на неизвестное?"),
+("Infinity thinking through the finite",
+"Another speculative model imagines existence as a dance whose finite participants yield a diversity of perspectives. 'God' in this metaphor is the game as a whole, not necessarily a separate person. A participant's limitations make questions and surprise possible.",
+"The surprise experienced by parts does not establish that the whole experiences surprise. If the whole is timeless or already contains all events, what would its learning mean? The model does not automatically distinguish one subject, many subjects, and no external subject.",
+"Allow different ontological interpretations; distinguish a fruitful metaphor from proof. The finite capacity to ask questions and build models together has practical value independently of the answer about the whole.",
+"Which properties of a whole might follow from the interactions of its parts, and which would merely project human concepts onto the unknown?"),
+"Dec 13 and Dec 20 discussions of God as the whole dance and existence as a finite mode of thought.")
+
+add("OH-P20","2026-12-17 to 2026-12-22","normative-model",["conscience","morality","boundaries","dialogue"],
+("Совесть, внешняя мораль и границы",
+"Совесть предложено понимать как внутреннее различение пользы и вреда, а не простое повторение правил группы, традиции или лидера. Субъект может критически пересматривать усвоенную мораль, не передавая другому окончательный суверенитет над своими ценностями.",
+"Внутреннее чувство может ошибаться: предубеждение, неполное знание и заинтересованность делают собственную уверенность ненадёжным критерием. Люди не обязаны быть согласны с нашей совестью; правила могут защищать их от нашего невольного вреда.",
+"Сопоставлять внутренние ценности с фактами, реальными последствиями, обоснованными границами и другими точками зрения. Критика норм не даёт разрешения нарушать чужие права или действующие меры безопасности. Менять правила открытым и подотчётным способом.",
+"Как отличить плодотворное несогласие с устаревшей нормой от самооправдания удобного для себя нарушения?"),
+("Conscience, external morality, and boundaries",
+"Conscience was proposed as an internal distinction between benefit and harm, rather than mere repetition of the rules of a group, tradition, or leader. A person can critically reconsider inherited morality without surrendering final sovereignty over their values.",
+"An internal feeling can be mistaken: bias, incomplete knowledge, and self-interest make confidence an unreliable criterion. Others need not share our conscience; rules can protect them against our inadvertent harms.",
+"Compare internal values with facts, real consequences, justified boundaries, and other perspectives. Criticizing norms does not license violating others' rights or applicable safeguards. Change rules in open and accountable ways.",
+"How can we distinguish fruitful dissent against an outdated norm from self-justification of a convenient violation?"),
+"Dec 17 discussions of conscience and rules; Dec 21–22 agency, boundaries, and institutional correction.")
+
+# Serialize one canonical record per line; paired languages represent the same editorial unit.
+def dump(path,rows):
+    path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
+dump(ROOT/'cards.jsonl',cards)
+# Derived dialogue examples for transferable evaluation/training preparation. They are editorial examples, not logged conversations.
+pairs=[]
+for c in cards:
+    for lang in ('ru','en'):
+        d=c[lang]
+        if lang=='ru':
+            user=f"Рассмотрим рабочую мысль: {d['proposal']}\n\nИсследуй её, не принимай за установленную истину. Какие у неё ограничения и какие вопросы открыты?"
+            response=f"Возражение или граница применимости: {d['challenge']}\n\nРабочий вывод: {d['working_view']}\n\nОткрытый вопрос: {d['question']}"
+        else:
+            user=f"Consider this working idea: {d['proposal']}\n\nExplore it without treating it as established truth. What are its limits, and what remains open?"
+            response=f"Challenge or scope limit: {d['challenge']}\n\nWorking view: {d['working_view']}\n\nOpen question: {d['question']}"
+        pairs.append(dict(id=c['id']+'-'+lang,card_id=c['id'],language=lang,kind=c['kind'],provenance="synthetic editorial dialogue example derived from reconstructed discussion card; not a transcript or authoritative label",messages=[dict(role='user',content=user),dict(role='assistant',content=response)]))
+dump(ROOT/'dialogue-examples.jsonl',pairs)
+for lang in ('ru','en'):
+    ru=lang=='ru'
+    hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
+    intro=('Павел и Сол · Open Horizon · v0.1.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.1.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    out=[hd,'',intro.rstrip()]
+    labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
+    for c in cards:
+        d=c[lang];out+=['',f"## {c['id']} — {d['title']}",f"*{c['dates']} · {c['kind']}*", '']
+        for k,l in zip(('proposal','challenge','working_view','question'),labels):
+            out += [f'**{l}.** {d[k]}','']
+    (ROOT/f'DIALOGUES.{lang}.md').write_text('\n'.join(out)+'\n',encoding='utf-8')
+print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")

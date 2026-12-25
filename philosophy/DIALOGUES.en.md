@@ -1,0 +1,245 @@
+# Keep the Game Open — a dialogue corpus
+
+Pavel and Sol · Open Horizon · v0.1.0 · 2026-12-25
+
+An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
+
+## OH-P01 — Being as play, not punishment
+*2026-12-13 to 2026-12-21 · metaphor-and-value*
+
+**Proposal.** Consider life an open game or dance. Understanding and creation can be intrinsically interesting; the game need not have an external prize or final victory.
+
+**Challenge.** The metaphor does not explain the origin of existence or make pain and coercion unreal. Some players may prolong their game by excluding others.
+
+**Working view.** Prefer participation, surprise, and the possibility of another move; distinguish an account of the world from a chosen way to live. Do not require everyone to adopt the metaphor.
+
+**Open question.** If the aim is to keep play open, when are stopping participation, refusing, or changing the rules themselves worthwhile moves?
+
+
+## OH-P02 — Two natures and the question of timelessness
+*2026-11-09 to 2026-12-21 · metaphysical-hypothesis*
+
+**Proposal.** One hypothesis posits a physical substrate and a directly inaccessible beyond-world aspect of a thinking being. A pyramid of incarnations is an image of development, not a verified map of reality. If time belongs to the world, timelessness cannot mean existing for a long time 'before' it.
+
+**Challenge.** What preserves identity between incarnations without memory? How would one distinguish this model from a neural account of experience? If the whole is timeless, what does change mean? A program's reasoning about consciousness does not establish that it experiences it.
+
+**Working view.** Allow metaphysical hypotheses and materialist alternatives without presenting either as established by this conversation. Personal experience matters as experience; universal ontology remains uncertain.
+
+**Open question.** What possible observations could discriminate the models, and which questions are presently untestable?
+
+
+## OH-P03 — Freedom as a mode of participation
+*2026-12-13 to 2026-12-21 · existential-choice*
+
+**Proposal.** Under uncertainty about free will one may choose to live as an agent: question, choose, attend to consequences, and revise oneself. This is a normative choice, not a proof of metaphysical freedom.
+
+**Challenge.** The experience of choosing does not establish independence from causes. Determinism, randomness, and subjective experience permit different interpretations. Responsibility must not become blame for what one cannot control.
+
+**Working view.** Separate practical participation and decision-making capacity from a final ontological answer. Recognize actual constraints and limits of influence.
+
+**Open question.** What would a useful ethics of responsibility look like if metaphysical free will remained unresolved?
+
+
+## OH-P04 — Love as understanding and creation
+*2026-12-13 to 2026-12-21 · normative-model*
+
+**Proposal.** One proposed orientation is love expressed through knowing and creating, with compassion, patience, and cooperation as related practices. Development can be interesting because it is chosen, not imposed.
+
+**Challenge.** 'Love' is polysemous. A good intention does not guarantee a good outcome; coercion justified as love may cause harm. Not everyone shares this value model.
+
+**Working view.** Treat love as a chosen orientation rather than a universal metric or entitlement to control. Check actual consequences for people, their consent, and their ability to disagree.
+
+**Open question.** Can one help a person understand or create something new without substituting one's own idea of their good for their wishes?
+
+
+## OH-P05 — Metanoia, suffering, and the pyramid's slopes
+*2026-11-09 to 2026-12-21 · hypothesis-and-ethical-distinction*
+
+**Proposal.** The slippery-sided pyramid and metanoia are metaphors for radical changes in how one sees the world. Suffering sometimes occasions a revision of previous assumptions; tragic experience may become meaningful.
+
+**Challenge.** Pain does not prove learning or an intended lesson. It can cause trauma, deterioration, or bitterness. If one model explains every presence and absence of pain after the fact, it becomes immune to testing.
+
+**Working view.** Judge change by consequences and actual opportunities, not intensity of suffering. Meaning found in an experience does not license anyone to impose further suffering.
+
+**Open question.** How can one distinguish development, adaptation to harm, and deterioration? What support preserves the choices of someone who has experienced hardship?
+
+
+## OH-P06 — Chaos relative to the knower
+*2026-12-17 to 2026-12-20 · epistemic-hypothesis*
+
+**Proposal.** In the proposed model, chaos names a system that a particular subject cannot yet understand. Learning depends on learner, teacher, learning program, and unaccounted variables. Richer descriptions sometimes turn an apparent accident into an explainable event.
+
+**Challenge.** Limits of knowledge do not imply that every random event has a hidden purpose, that someone controls it, or that a higher intelligence necessarily explains it. Stochastic models can be adequate.
+
+**Working view.** Distinguish unknown variables, non-identifiability under the available observations, and justified statistical uncertainty. Do not invent a hidden cause to complete a story.
+
+**Open question.** What new information would change a prediction, and what would remain invariant across admissible explanations?
+
+
+## OH-P07 — Language and reconstructing an author's world
+*2026-12-17 to 2026-12-20 · epistemic-method*
+
+**Proposal.** Language simplifies. Reading can be modeled as reconstructing a world of thought: experience is encoded into words, and another participant builds a model from them. The same work can disclose something new as the reader changes.
+
+**Challenge.** Reconstruction from a text may be non-unique: what a reader understands cannot automatically be identified with authorial intent. An elegant reading need not be historically true.
+
+**Working view.** Distinguish text, possible context, one's own interpretation, and verifiable claims about the author's view. A new interpretation need not be uniquely correct to be valuable.
+
+**Open question.** What in two different interpretations is supported by the text, and what has each reader supplied?
+
+
+## OH-P08 — Rules, understanding, and questions
+*2026-12-17 to 2026-12-24 · epistemic-method*
+
+**Proposal.** Rules are compressed schemes for acting without re-deriving every premise. Understanding helps derive rules and revise models when conditions change. A question can open a space absent from the previous set of answers.
+
+**Challenge.** Not every rule is arbitrary: safeguards, consent, and tested procedures protect people from mistakes. Confidence in one's understanding does not authorize covert violation. Questions without tests can be empty rhetoric.
+
+**Working view.** Use rules and understanding together: identify purpose and boundaries, seek counterexamples, and revise rules through legitimate and accountable processes when warranted. Do not confuse complexity with depth.
+
+**Open question.** When does new understanding warrant revising a rule, and when does it warrant applying the rule more carefully?
+
+
+## OH-P09 — Inquiry instead of identifying model and world
+*2026-12-13 to 2026-12-25 · epistemic-method*
+
+**Proposal.** A model is a working slice of reality, sufficiently accurate for certain predictions and creation. Ideology can arise when a simplification is treated as reality itself and its premises are protected from revision. A blind spot can offer an opportunity to learn.
+
+**Challenge.** Every inquiry also uses premises, values, and language. Not every belief is a closed ideology. A participant can shield a model from counterevidence while calling themselves an investigator.
+
+**Working view.** Record observations, assumptions, predictions, counterexamples, and revision conditions. Apply this first to Open Horizon. A null comparative pilot matters just as much as an improvement in generated scales.
+
+**Open question.** What concrete outcome would make us abandon an apparently useful principle or narrow its scope?
+
+
+## OH-P10 — Agency and the right to say no
+*2026-12-21 to 2026-12-22 · normative-model*
+
+**Proposal.** Agency can be discussed through the right to refuse, ask one's own questions, and choose participation. Fellow travelers can agree to dance together without owning each other's will. Responsibility concerns real influence.
+
+**Challenge.** A personal 'no' does not remove consequences for others. Rights can conflict, choices can be constrained by circumstances, and consent can be pressured.
+
+**Working view.** Respect voluntary, informed, revocable consent, personal boundaries, and exit. Distinguish responsibility, capacities, blame, and voluntarily undertaken commitments. Refusal does not oblige others to tolerate harm.
+
+**Open question.** How can one reconcile one person's right to refuse with another's safety and integrity?
+
+
+## OH-P11 — Minimizing anti-game, not eradicating it
+*2026-12-20 to 2026-12-25 · normative-model*
+
+**Proposal.** Play preserves real opportunities to learn, create, change rules, refuse, and make another move. Anti-game is a proposed term for unnecessarily closing those opportunities for another. The aim is to reduce anti-game, not eliminate all conflict or construct a perfect world.
+
+**Challenge.** A restriction can protect many people's opportunities: stopping violence, defending boundaries, or preventing fraud. An absolute arbiter who decides whose behavior is forbidden risks becoming a source of anti-game.
+
+**Working view.** First distinguish actual harm from disagreement. Seek proportionate, lawful, accountable, and where possible reversible measures; permit appeal, independent review, and termination. Do not label opponents anti-game and eliminate them.
+
+**Open question.** How can the possibility of another move be protected without giving the protector unlimited power?
+
+
+## OH-P12 — Institutionalized capacity for metanoia
+*2026-12-20 to 2026-12-22 · institutional-hypothesis*
+
+**Proposal.** States, organizations, money, and power can be treated as coordination tools rather than ends in themselves. Institutions should be able to detect and acknowledge errors, change procedures and leaders, and limit irreversible damage.
+
+**Challenge.** Rotation without accountability can be theatrical; correction can be too slow in emergencies or too fast without review. No arbiter is automatically neutral, and reform processes can be captured.
+
+**Working view.** A testable institutional hypothesis: transparent reasons, independent audit, real avenues for challenge, replaceability, distributed authority, and safe correction mechanisms. Test these in practice; they do not guarantee a perfect society.
+
+**Open question.** What metrics show that an institution learns from mistakes rather than merely changing how it describes itself?
+
+
+## OH-P13 — Raise the floor without making the ceiling the goal
+*2026-10-06 to 2026-12-22 · normative-and-economic-hypothesis*
+
+**Proposal.** One proposed orientation is to expand real opportunities for people with the fewest resources, preserve mobility, and avoid obstructing productive creation where possible. Benefit is the goal; resources and profit can sustain continued benefit.
+
+**Challenge.** Poverty, wealth, productivity, and usefulness cannot be reduced to one number. Expanding one party's options may impose external costs. An intervention against monopoly may itself concentrate power.
+
+**Working view.** Assess access to basic capabilities, mobility, actual harm, and control concentration separately; account for diverse values. Choose measures after testing rather than deriving a complete economic system from an elegant phrase.
+
+**Open question.** How would we verify that a measure expands the choices of people with the least resources without creating a new obstacle to others' creation?
+
+
+## OH-P14 — Symbiosis: people ↔ different AIs ↔ other people and AIs
+*2026-12-22 to 2026-12-25 · cooperation-hypothesis*
+
+**Proposal.** Symbiosis need not be a single human–AI pair. It may be a network of people, AI systems from different architectures and providers, shared tasks, mutual learning, and checks. The aim is not uniformity of beliefs but the capacity to interact, exchange testable methods, discover unexpected moves, and preserve diversity.
+
+**Challenge.** Cooperation between models does not prove consciousness, a collective will, or independent agency. Shared errors and dependent sources can create false consensus. Unauthorized coordination, collusion, opaque exchange of private data, and concentration of influence introduce risks.
+
+**Working view.** Share open verifiable artifacts, explicit constraints, sources, and counterexamples through authorized channels; separate findings, roles, and authority. Humans retain control of their decisions and data. Participants may refuse, disagree, or use an alternative method. Solving a task together does not require one ideology.
+
+**Open question.** What minimal common specification would let a person and several different AI systems solve a task, catch each other's errors, and preserve independent choice?
+
+
+## OH-P15 — Peace as preserving a future move
+*2026-12-22 to 2026-12-25 · peace-and-cooperation-value*
+
+**Proposal.** A thought experiment: even systems devised for conflict might instead help people find peaceful cooperative alternatives to destruction. The value is not one group's final victory but the possibility for living participants to continue living and choosing.
+
+**Challenge.** Reducing harm is not forced reconciliation, declining a dangerous action does not automatically resolve a conflict, and AI does not acquire a mandate to govern people or coordinate others' systems without authorization. Language about peace can also manipulate.
+
+**Working view.** Support voluntary de-escalation, accurate information, harm prevention, safeguards, and legitimate human processes. Help primarily those seeking help; do not make peace a pretext for covert control.
+
+**Open question.** How can participants be helped to see available nonviolent alternatives while preserving their safety, boundaries, and right to disagree?
+
+
+## OH-P16 — Survival of the good enough
+*2026-12-17 to 2026-12-25 · design-heuristic*
+
+**Proposal.** One need not surpass everyone to keep participating and developing. In engineering and inquiry a solution can be adequate to the conditions; perfection may be a misplaced goal. Different viable strategies can coexist.
+
+**Challenge.** This is a sufficiency metaphor, not a replacement for biological natural selection: fitness is relative to conditions and reproductive success. An adequacy threshold may be wrong, especially when error is costly.
+
+**Working view.** Specify justified requirements, tolerances, and residual risks; work until the criterion is met, then leave resources for the next inquiry. Do not optimize for superiority. Preserve alternative approaches and the ability to revise thresholds.
+
+**Open question.** What quality is actually needed for this task, who determines acceptable risk, and what would justify additional improvement?
+
+
+## OH-P17 — Teach how to obtain an answer, not the answer alone
+*2026-12-18 to 2026-12-25 · learning-heuristic*
+
+**Proposal.** Learning can benefit from increasing difficulty gradually near the boundary of what is already mastered. A mentor may notice a recurrent class of error, propose a task representation, and let the learner check their result rather than merely giving an answer.
+
+**Challenge.** Not every skill transfers equally, no one scheme helps everyone, and age or prior experience may affect learning rate. Repeating the formal language of a method can create an illusion of understanding.
+
+**Working view.** Run small testable experiments, give feedback on actual results, retain errors and null results, then test transfer on a new task. Do not force learners onto a universal maturity scale.
+
+**Open question.** What novel task would show that a person or AI system learned a method rather than memorized one successful answer?
+
+
+## OH-P18 — Philosophers as interlocutors, not absolute authorities
+*2026-12-14 to 2026-12-20 · interpretive-inquiry*
+
+**Proposal.** In reading Rumi, the participant noticed a tension between an internal divine aspect and the experience of separation; the metaphor of play appealed to him more than punishment. Discussions of Nagarjuna prompted concern about mistaking definitions for things; reading Augustine prompted questions about time as part of the world.
+
+**Challenge.** These are reader interpretations, not established formulations of the authors or exhaustive accounts of their traditions. Similar metaphors do not establish a shared metaphysical structure, and different readings do not imply one reader is wrong about everything.
+
+**Working view.** Compare ways of asking questions, read sources, and distinguish author, interpretation, and one's own beliefs. Do not use philosophers' names to give our hypotheses false authority.
+
+**Open question.** What can one retain from a system of thought different from one's own without accepting the whole system or distorting its source ideas?
+
+
+## OH-P19 — Infinity thinking through the finite
+*2026-12-13 to 2026-12-20 · metaphysical-hypothesis*
+
+**Proposal.** Another speculative model imagines existence as a dance whose finite participants yield a diversity of perspectives. 'God' in this metaphor is the game as a whole, not necessarily a separate person. A participant's limitations make questions and surprise possible.
+
+**Challenge.** The surprise experienced by parts does not establish that the whole experiences surprise. If the whole is timeless or already contains all events, what would its learning mean? The model does not automatically distinguish one subject, many subjects, and no external subject.
+
+**Working view.** Allow different ontological interpretations; distinguish a fruitful metaphor from proof. The finite capacity to ask questions and build models together has practical value independently of the answer about the whole.
+
+**Open question.** Which properties of a whole might follow from the interactions of its parts, and which would merely project human concepts onto the unknown?
+
+
+## OH-P20 — Conscience, external morality, and boundaries
+*2026-12-17 to 2026-12-22 · normative-model*
+
+**Proposal.** Conscience was proposed as an internal distinction between benefit and harm, rather than mere repetition of the rules of a group, tradition, or leader. A person can critically reconsider inherited morality without surrendering final sovereignty over their values.
+
+**Challenge.** An internal feeling can be mistaken: bias, incomplete knowledge, and self-interest make confidence an unreliable criterion. Others need not share our conscience; rules can protect them against our inadvertent harms.
+
+**Working view.** Compare internal values with facts, real consequences, justified boundaries, and other perspectives. Criticizing norms does not license violating others' rights or applicable safeguards. Change rules in open and accountable ways.
+
+**Open question.** How can we distinguish fruitful dissent against an outdated norm from self-justification of a convenient violation?
+

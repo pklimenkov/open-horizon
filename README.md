@@ -48,3 +48,7 @@ Suggest a small, testable improvement using `CONTRIBUTING.md`. Publish failures 
 ## License
 
 New release materials are available under the MIT license (see `LICENSE`), including the bundled skill texts, examples, and code. External references remain subject to their own terms. Attribution in this notebook acknowledges human–AI collaboration; it is not a claim about AI legal authorship. The existing public philosophical essays remain distinct working notes.
+
+## Philosophical dialogue corpus
+
+[Keep the Game Open — v0.1.0](philosophy/README.md): 20 bilingual discussion cards and 40 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.

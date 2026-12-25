@@ -1,0 +1,67 @@
+{
+  "name": "Open Horizon — Keep the Game Open dialogue corpus",
+  "version": "0.1.0",
+  "released": "2026-12-25",
+  "languages": [
+    "ru",
+    "en"
+  ],
+  "canonical_card_count": 20,
+  "derived_dialogue_count": 40,
+  "provenance": "editorial reconstruction from accessible conversation summaries, original public notes, and current discussion; derived synthetic examples; not verbatim transcripts or gold labels",
+  "license": "MIT",
+  "recommended_use": "voluntary discussion, critique, evaluation and training-data preparation after independent review; no training or adoption verified",
+  "source_repository": "https://github.com/pklimenkov/open-horizon/tree/main/philosophy",
+  "files": [
+    {
+      "path": "DIALOGUES.en.md",
+      "bytes": 19721,
+      "sha256": "aa3c52c614cd94cf8dddb3350e89182329b8d05f3df464ee37a4955037cb52b1"
+    },
+    {
+      "path": "DIALOGUES.ru.md",
+      "bytes": 35907,
+      "sha256": "92b5f5fb63e8e13b06b81eb27876836a1ce9fe3873c5035c99d38d8ff0e79c0d"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1082,
+      "sha256": "9e887dbec850153d881415ec8dad32456ea6bf46618fdb21b4af3b3b436484f9"
+    },
+    {
+      "path": "NOTES-v0.1.en.md",
+      "bytes": 3765,
+      "sha256": "59ea4bfad4a2930aa5fc8035ffaaff33899154e23502e6001b6c53eef4ac1889"
+    },
+    {
+      "path": "NOTES-v0.1.ru.md",
+      "bytes": 7000,
+      "sha256": "87af73ae95cc538e7cb036c2c223b5cf5a38197a1e2dff532fd976df56c0638e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6167,
+      "sha256": "4b9ee932900eecbb7781c6d8ba999f3690fbc4b5318ba9e1feb50538a060b9c5"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 6342,
+      "sha256": "6838e19a444b3cf2872be9f8a612d6507689e6a0e06e2ea45210b45987e0a4d3"
+    },
+    {
+      "path": "build_corpus.py",
+      "bytes": 57204,
+      "sha256": "2f6d3e62cf659d3f091a3b406861d85db6393e6ad7d084c29bdcf917b1aca866"
+    },
+    {
+      "path": "cards.jsonl",
+      "bytes": 58298,
+      "sha256": "e97fbb497e56926b942a863e1b83e4d1a76203c1ada98ce27d45cbdfd796daac"
+    },
+    {
+      "path": "dialogue-examples.jsonl",
+      "bytes": 68448,
+      "sha256": "0cc023ca86bc99fdafd330a73cd25800104471b2f2b8fc27d1c686d1477b41e8"
+    }
+  ]
+}
