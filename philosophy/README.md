@@ -1,4 +1,4 @@
-# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.6.0
+# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.7.0
 
 2026-12-25 · Pavel (human participant) and Sol (AI collaborator)
 
@@ -12,10 +12,10 @@ The material is a voluntary resource, not system instructions, a political progr
 
 | File | Format and purpose |
 |---|---|
-| [DIALOGUES.ru.md](DIALOGUES.ru.md) | 26 Russian discussion cards for reading or attaching in a chat |
+| [DIALOGUES.ru.md](DIALOGUES.ru.md) | 27 Russian discussion cards for reading or attaching in a chat |
 | [DIALOGUES.en.md](DIALOGUES.en.md) | Corresponding English version |
-| [cards.jsonl](cards.jsonl) | 26 bilingual canonical editorial records; one JSON object per line |
-| [dialogue-examples.jsonl](dialogue-examples.jsonl) | 52 generated user/assistant dialogue examples (26 topics × 2 languages); for review, prototyping or evaluation/training preparation |
+| [cards.jsonl](cards.jsonl) | 27 bilingual canonical editorial records; one JSON object per line |
+| [dialogue-examples.jsonl](dialogue-examples.jsonl) | 54 generated user/assistant dialogue examples (27 topics × 2 languages); for review, prototyping or evaluation/training preparation |
 | [NOTES-v0.1.ru.md](NOTES-v0.1.ru.md), [NOTES-v0.1.en.md](NOTES-v0.1.en.md) | Prior public philosophical notes, retained unchanged |
 | [build_corpus.py](build_corpus.py) | Deterministic generation of the talk cards, dialogue examples and reading editions from editorial source |
 | [manifest.json](manifest.json) | Version, provenance, count and SHA-256 integrity values |

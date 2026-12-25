@@ -51,4 +51,4 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## Philosophical dialogue corpus
 
-[Keep the Game Open — v0.6.0](philosophy/README.md): 26 bilingual discussion cards and 52 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
+[Keep the Game Open — v0.7.0](philosophy/README.md): 27 bilingual discussion cards and 54 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.

@@ -349,6 +349,19 @@ add("OH-P26","2026-12-25","epistemic-and-ethical-hypothesis",["model","scope","c
 "How can I tell when I have started defending my own correctness if every new reason to doubt an inconvenient result feels like an honest check?"),
 "Dec 25 discussion of model builders, sample size, the hiring example and the distinction between error and deliberate rejection of a recognized truth. A working interpretation of sin and metanoia.")
 
+add("OH-P27","2026-12-25","epistemic-and-ethical-hypothesis",["freedom-of-inquiry","disagreement","agency","scope","cooperation"],
+("Независимость убеждений и свобода чужого познания",
+"Я могу считать твою гипотезу ошибочной, сказать тебе об этом и помочь поставить опыт, в котором рискую обнаружить собственную ошибку. Моя уверенность в твоей неправоте сама по себе не даёт мне права запрещать тебе продолжать поиск. Для совместного познания нам не обязательно заранее соглашаться в том, что мы найдём.",
+"Если для двух опытов нужен один и тот же прибор, кому достанется время в лаборатории? Свобода исследования ещё не обязывает другого отдавать ему свои ресурсы. Но когда доступ к единственному прибору решает сторонник одной теории, его отказ может сделать проверку другой невозможной.",
+"Различай верность вывода, добросовестность поиска, внутреннее изменение человека и его поступки. Человек мог пересмотреть убеждение задолго до того, как это стало видно. Спроси, для чего ему нужна модель. Химику достаточно нарисовать бензольное кольцо, чтобы показать взаимное расположение заместителей. Изображать внутреннее устройство каждого атома для этого не требуется. Выясни, как собеседник учитывает новые данные и где его модель можно проверить. Если опыт возможен, договоритесь о проверке, способной удивить каждого из вас.",
+"Если бы наши гипотезы поменялись местами, счёл бы я по-прежнему справедливыми те же правила доступа к прибору и оценки результата?"),
+("Independent judgment and the freedom of others to inquire",
+"I can think your hypothesis is wrong, tell you so and help design an experiment that could expose my own mistake. My certainty that you are wrong gives me no right in itself to stop you from investigating. We can search together without agreeing in advance on what we will find.",
+"If two experiments need the same instrument, who gets time in the lab? Freedom of inquiry does not oblige others to contribute their resources. Yet when an advocate of one theory controls the only instrument, a refusal can make it impossible to test a rival theory.",
+"Distinguish the accuracy of a conclusion, the good faith of the inquiry, a change of mind and the actions that follow. Someone may have changed their mind long before anyone else can tell. Ask what they need the model for. A chemist can draw a benzene ring to show the relative positions of substituents without depicting the internal structure of each atom. Find out how your partner accounts for new evidence and where their model can be tested. If an experiment is possible, agree on a test that could surprise either of you.",
+"If we swapped hypotheses, would I still consider the same rules for access to the instrument and assessment of the result fair?"),
+"Dec 25 discussion of independent inquiry, changes of mind before observable action and task-specific chemical representations. The shared instrument is a thought experiment.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -369,7 +382,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.6.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.6.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.7.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.7.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -381,7 +394,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.6.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.7.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

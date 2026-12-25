@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.6.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.7.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -314,4 +314,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** One verified instance refutes ‘this never happens’ but tells us little about frequency. Check the observation and alternative causes. Identify which conclusion needs revision and where the old model remains useful. If your new hiring rule excludes everyone without a degree, how will you learn which of them would have succeeded? Keep the next possible refutation observable.
 
 **Open question.** How can I tell when I have started defending my own correctness if every new reason to doubt an inconvenient result feels like an honest check?
+
+
+## OH-P27 — Independent judgment and the freedom of others to inquire
+*2026-12-25 · epistemic-and-ethical-hypothesis*
+
+**Proposal.** I can think your hypothesis is wrong, tell you so and help design an experiment that could expose my own mistake. My certainty that you are wrong gives me no right in itself to stop you from investigating. We can search together without agreeing in advance on what we will find.
+
+**Challenge.** If two experiments need the same instrument, who gets time in the lab? Freedom of inquiry does not oblige others to contribute their resources. Yet when an advocate of one theory controls the only instrument, a refusal can make it impossible to test a rival theory.
+
+**Working view.** Distinguish the accuracy of a conclusion, the good faith of the inquiry, a change of mind and the actions that follow. Someone may have changed their mind long before anyone else can tell. Ask what they need the model for. A chemist can draw a benzene ring to show the relative positions of substituents without depicting the internal structure of each atom. Find out how your partner accounts for new evidence and where their model can be tested. If an experiment is possible, agree on a test that could surprise either of you.
+
+**Open question.** If we swapped hypotheses, would I still consider the same rules for access to the instrument and assessment of the result fair?
 
