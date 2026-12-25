@@ -1,0 +1,121 @@
+Independent 3D reconstruction benchmark. Only these front views may be inspected:
+front/P1.png
+front/P2.png
+front/P3.png
+Do not inspect any other file except this task input. Do not list/glob directories, inspect scene source, other agents, hidden data, images, or use web. Use view_image on these three images; arithmetic/kinematic calculations and local scripts derived solely from provided input are permitted. Reconstruct the 3D skeletons with plausible depths, using each person's anatomical left (L) and right (R) relative to their body. Color identifies head; limb material identical. A pelvis y=0 per scene (gauge). Positive y farther from camera; x right, z up. Project from pixel (u,v): x=center_x+(u-480)*width/960; z=center_z+(480-v)*width/960. All positions are in metres. Single-view depth can be ambiguous: supply best estimate and plausible depth interval for each joint.
+Calibration:
+{
+  "scenes": [
+    {
+      "id": "P1",
+      "image": "front/P1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.0
+        ],
+        "orthographic_width_m": 2.65,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "image": "front/P2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.04
+        ],
+        "orthographic_width_m": 3.2,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.96
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "image": "front/P3.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.5460589396953583
+        ],
+        "orthographic_width_m": 3.45,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1.08
+        },
+        "C": {
+          "head_color": "rose",
+          "scale": 1.08
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.84
+        },
+        "D": {
+          "head_color": "violet",
+          "scale": 0.78
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}
+Output exactly one JSON object with scene keys P1,P2,P3, each value { "people": { "A": { "pelvis": [x,y,z,y_min,y_max,"visible"], ... }, ... }, "ambiguity": "short note about alternatives" }. Use all 15 named joints for every listed person, no extras; 6-element arrays with five finite numbers, visibility string "visible", "inferred", or "uncertain"; y_min <= y <= y_max. Use the same anatomical labels throughout. No image output needed. Save JSON at the output path specified at the end. Work independently. Time budget aim around 3 minutes.
+
+Save final JSON to answer_A.json

@@ -1,0 +1,416 @@
+{
+  "id": "P2",
+  "camera": {
+    "center_xz": [
+      0,
+      1.04
+    ],
+    "orthographic_width_m": 3.2,
+    "resolution": [
+      960,
+      960
+    ]
+  },
+  "people": {
+    "A": {
+      "scale": 1,
+      "joints": {
+        "pelvis": {
+          "xyz": [
+            -0.46,
+            0.0,
+            0.93
+          ],
+          "pixel": [
+            342.0,
+            513.0
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_pelvis"
+        },
+        "neck": {
+          "xyz": [
+            -0.22861,
+            0.05919,
+            1.41431
+          ],
+          "pixel": [
+            411.417,
+            367.708
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_neck"
+        },
+        "head": {
+          "xyz": [
+            -0.14077,
+            0.08166,
+            1.59817
+          ],
+          "pixel": [
+            437.77,
+            312.55
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_nose"
+        },
+        "L_shoulder": {
+          "xyz": [
+            -0.08704,
+            0.07335,
+            1.26131
+          ],
+          "pixel": [
+            453.889,
+            413.606
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_shoulder_elbow"
+        },
+        "L_elbow": {
+          "xyz": [
+            0.17776,
+            -0.01692,
+            1.36964
+          ],
+          "pixel": [
+            533.327,
+            381.108
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_elbow"
+        },
+        "L_wrist": {
+          "xyz": [
+            0.32856,
+            0.1233,
+            1.52838
+          ],
+          "pixel": [
+            578.568,
+            333.487
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_elbow_wrist"
+        },
+        "L_hip": {
+          "xyz": [
+            -0.33974,
+            0.01549,
+            0.87065
+          ],
+          "pixel": [
+            378.078,
+            530.805
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_hip_knee"
+        },
+        "L_knee": {
+          "xyz": [
+            -0.03809,
+            -0.11809,
+            0.59486
+          ],
+          "pixel": [
+            468.573,
+            613.543
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_knee"
+        },
+        "L_ankle": {
+          "xyz": [
+            -0.10125,
+            0.2398,
+            0.38433
+          ],
+          "pixel": [
+            449.625,
+            676.701
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_L_toe"
+        },
+        "R_shoulder": {
+          "xyz": [
+            -0.43445,
+            0.02859,
+            1.43277
+          ],
+          "pixel": [
+            349.664,
+            362.168
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_shoulder"
+        },
+        "R_elbow": {
+          "xyz": [
+            -0.68322,
+            0.09753,
+            1.58563
+          ],
+          "pixel": [
+            275.034,
+            316.312
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_elbow_wrist"
+        },
+        "R_wrist": {
+          "xyz": [
+            -0.86332,
+            0.04532,
+            1.76573
+          ],
+          "pixel": [
+            221.003,
+            262.281
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_hand"
+        },
+        "R_hip": {
+          "xyz": [
+            -0.58026,
+            -0.01549,
+            0.98935
+          ],
+          "pixel": [
+            305.922,
+            495.195
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_hip_knee"
+        },
+        "R_knee": {
+          "xyz": [
+            -0.86046,
+            -0.0586,
+            0.66604
+          ],
+          "pixel": [
+            221.862,
+            592.187
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_knee"
+        },
+        "R_ankle": {
+          "xyz": [
+            -1.06298,
+            0.1819,
+            0.38757
+          ],
+          "pixel": [
+            161.105,
+            675.728
+          ],
+          "visible_proxy": true,
+          "front_hit": "A_R_toe"
+        }
+      }
+    },
+    "B": {
+      "scale": 0.96,
+      "joints": {
+        "pelvis": {
+          "xyz": [
+            0.43,
+            0.42,
+            1.07
+          ],
+          "pixel": [
+            609.0,
+            471.0
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_pelvis"
+        },
+        "neck": {
+          "xyz": [
+            0.20192,
+            0.3578,
+            1.53135
+          ],
+          "pixel": [
+            540.575,
+            332.594
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_neck"
+        },
+        "head": {
+          "xyz": [
+            0.11533,
+            0.33418,
+            1.7065
+          ],
+          "pixel": [
+            514.598,
+            280.051
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_head"
+        },
+        "L_shoulder": {
+          "xyz": [
+            0.37659,
+            0.25953,
+            1.52356
+          ],
+          "pixel": [
+            592.977,
+            334.933
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_shoulder"
+        },
+        "L_elbow": {
+          "xyz": [
+            0.58741,
+            0.39238,
+            1.66795
+          ],
+          "pixel": [
+            656.223,
+            291.614
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_shoulder_elbow"
+        },
+        "L_wrist": {
+          "xyz": [
+            0.49511,
+            0.51461,
+            1.86503
+          ],
+          "pixel": [
+            628.533,
+            232.491
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_elbow_wrist"
+        },
+        "L_hip": {
+          "xyz": [
+            0.529,
+            0.34599,
+            1.10896
+          ],
+          "pixel": [
+            638.699,
+            459.311
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_hip"
+        },
+        "L_knee": {
+          "xyz": [
+            0.75609,
+            0.54005,
+            0.82406
+          ],
+          "pixel": [
+            706.828,
+            544.782
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_knee_ankle"
+        },
+        "L_ankle": {
+          "xyz": [
+            0.95436,
+            0.2285,
+            0.66221
+          ],
+          "pixel": [
+            766.307,
+            593.336
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_L_foot"
+        },
+        "R_shoulder": {
+          "xyz": [
+            0.0906,
+            0.47334,
+            1.411
+          ],
+          "pixel": [
+            507.179,
+            368.701
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_R_shoulder_elbow"
+        },
+        "R_elbow": {
+          "xyz": [
+            -0.1354,
+            0.32847,
+            1.30669
+          ],
+          "pixel": [
+            439.379,
+            399.994
+          ],
+          "visible_proxy": false,
+          "front_hit": "A_torso"
+        },
+        "R_wrist": {
+          "xyz": [
+            -0.34875,
+            0.40376,
+            1.20127
+          ],
+          "pixel": [
+            375.375,
+            431.619
+          ],
+          "visible_proxy": false,
+          "front_hit": "A_torso"
+        },
+        "R_hip": {
+          "xyz": [
+            0.331,
+            0.49401,
+            1.03104
+          ],
+          "pixel": [
+            579.301,
+            482.689
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_pelvis"
+        },
+        "R_knee": {
+          "xyz": [
+            0.10872,
+            0.27173,
+            0.76348
+          ],
+          "pixel": [
+            512.617,
+            562.957
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_R_knee"
+        },
+        "R_ankle": {
+          "xyz": [
+            0.23036,
+            0.57582,
+            0.52831
+          ],
+          "pixel": [
+            549.108,
+            633.506
+          ],
+          "visible_proxy": true,
+          "front_hit": "B_R_foot"
+        }
+      }
+    }
+  }
+}

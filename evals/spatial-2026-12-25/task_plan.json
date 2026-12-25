@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-25",
+  "arms": {
+    "A": "baseline",
+    "B": "model-before-output",
+    "C": "generic guidance"
+  },
+  "runs_per_arm": 1,
+  "scenes": 3,
+  "joints": 105,
+  "metrics": {
+    "primary": "mean visible-joint/front reprojection error in cm and px; no alignment in xz",
+    "secondary": "mean Euclidean 3D position error and absolute depth error visible/occluded, after gauge y(A pelvis)=0; bone length deviations from ground truth edge lengths, percentage within 15%; interval coverage and width; depth order of cross-person joints with true projected distance <=0.18m and depth difference >=0.15m (predicted ties <=0.03m); joint completeness; nearest same-type ownership diagnostic on clearly separated points (>=0.18m)"
+  },
+  "limits": "single view non-identifiable; target match only; visibility via raycast proxy; no physical simulation; one run per arm; scene set synthetic, same model and tools, no inference about statistical significance",
+  "sha256": {
+    "front/calibration.json": "ee28b31f6f017c6789dfe0768aca77caebd721cf8baf1410117dfe95cd3557ae",
+    "front/P1.png": "6ddc4c4200ff2e8fa9be97d22b854d9838dc4a5e339e4998112cbc3a760a2107",
+    "front/P2.png": "3382cc2f24f196d26b96dcf0123f042ce1c8158a99be03d45a04aa0e76e01c8e",
+    "front/P3.png": "79c901785b167ed1c379b5422ca9adba0a8ec80c13367adf62fe66ec8d561e23",
+    "truth/P1.json": "7e653adbc3b2ad9875a36c9ac42d66b6f92019b5be5749fe007e2e9f5f0940e6",
+    "truth/P3.json": "61a4727b9065bc2b9fb7a51316af7c63331756a056d7a89d33ddec256b4423ef",
+    "truth/P2.json": "735f859f1b2201b7fe42fad9d3b14ad6b26ec19ee9e0326e74c5e4dc9a0dee16",
+    "arm_A.txt": "b9ac8c751175e76852d73c577b06802f4cc2264d212e8675cfb3997a528a106f",
+    "arm_B.txt": "f4d6a344ae508d23eadd3ee4b8513ed338e31e19403bd884d728ef0ed5120cff",
+    "arm_C.txt": "38e84964936a728c8c6b1fbf0fbd17c70b1de11c85c9532d066d3f23d77b7381"
+  }
+}

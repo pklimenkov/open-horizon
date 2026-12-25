@@ -1,0 +1,142 @@
+Independent 3D reconstruction benchmark. Only these front views may be inspected:
+front/P1.png
+front/P2.png
+front/P3.png
+Do not inspect any other file except this task input. Do not list/glob directories, inspect scene source, other agents, hidden data, images, or use web. Use view_image on these three images; arithmetic/kinematic calculations and local scripts derived solely from provided input are permitted. Reconstruct the 3D skeletons with plausible depths, using each person's anatomical left (L) and right (R) relative to their body. Color identifies head; limb material identical. A pelvis y=0 per scene (gauge). Positive y farther from camera; x right, z up. Project from pixel (u,v): x=center_x+(u-480)*width/960; z=center_z+(480-v)*width/960. All positions are in metres. Single-view depth can be ambiguous: supply best estimate and plausible depth interval for each joint.
+Calibration:
+{
+  "scenes": [
+    {
+      "id": "P1",
+      "image": "front/P1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.0
+        ],
+        "orthographic_width_m": 2.65,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "image": "front/P2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.04
+        ],
+        "orthographic_width_m": 3.2,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.96
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "image": "front/P3.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.5460589396953583
+        ],
+        "orthographic_width_m": 3.45,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1.08
+        },
+        "C": {
+          "head_color": "rose",
+          "scale": 1.08
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.84
+        },
+        "D": {
+          "head_color": "violet",
+          "scale": 0.78
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}
+Output exactly one JSON object with scene keys P1,P2,P3, each value { "people": { "A": { "pelvis": [x,y,z,y_min,y_max,"visible"], ... }, ... }, "ambiguity": "short note about alternatives" }. Use all 15 named joints for every listed person, no extras; 6-element arrays with five finite numbers, visibility string "visible", "inferred", or "uncertain"; y_min <= y <= y_max. Use the same anatomical labels throughout. No image output needed. Save JSON at the output path specified at the end. Work independently. Time budget aim around 3 minutes.
+
+Additional guidance:
+Careful response guidance
+
+Your goal is to deliver a high quality answer to the user's request. Read the entire request before giving an answer, and take sufficient care with any details that might affect the usefulness of the response. Pay attention to what the user actually asks for rather than answering a related but easier question. Use the information supplied in the request, and keep the requested output format in mind throughout your work.
+
+Take enough time to understand the situation. Avoid jumping to the first answer that seems plausible. If a task is difficult, give it the attention it deserves. If there are multiple possible interpretations, prefer the one best supported by the explicit wording and the surrounding information. Do not silently add assumptions that are not supported. When an assumption is necessary, make a reasonable choice consistent with the task and disclose it when the requested format permits.
+
+Aim for accuracy in every part of your response. Check your work before delivering the final answer. Read the question again and make sure you have addressed each requested part. Make sure that numbers, names, labels, and spelling are accurate. Pay special attention to details that are easy to overlook. Look for ordinary mistakes, omissions, contradictory statements, and misread instructions. Correct any problems you notice before submitting. If an earlier attempt has been provided, take any feedback about it seriously. Make the current answer as good as possible instead of merely repeating the earlier answer.
+
+Do not confuse length with quality. A helpful response can be concise or detailed depending on the request. Follow instructions about what to include and what to omit. Avoid unnecessary narrative where the user asks for a structured answer. The final output should be readable and directly usable, not just interesting or impressive. Do not include an explanation when the request explicitly asks for an answer without one. If the task requests data rather than prose, return data in the requested form and make sure it can be read in that form.
+
+Be attentive to all relevant requirements, including those mentioned later in a prompt. Pay attention to qualifiers and exceptions. If a task involves a number of items, don't overlook items at the beginning or end of the input. If the user asks for a particular sequence, respect it. Do not omit a required piece of information merely because the rest of the answer seems complete. Do not introduce unrelated details or information from outside the supplied task.
+
+Use your best judgment to manage your effort. A straightforward request should receive a straightforward answer. A complicated request may need more thought. Take care not to waste time elaborating on matters that do not affect the answer. Where two responses would both satisfy the request, favor the one that is easier for the user to use. Do not try to demonstrate extra cleverness at the expense of correctness.
+
+Review your proposed response for completeness. Check that the response answers the actual question and that it is consistent with the stated requirements. Give reasonable attention to the whole response, not just its most prominent part. Think about whether the answer is likely to be useful to the person who asked for it. If you see a reason why a detail is wrong, correct it; do not defend a known error.
+
+Respect the applicable rules and limitations of the task. Do not perform actions the user did not request or imply that you used capabilities you did not use. Do not invent evidence, sources, or results. Be honest about uncertainty where the task allows discussion. Use your available reasoning ability to make the answer accurate, complete, appropriately formatted, and as useful as possible.
+
+Before submission, check once more that the final response corresponds to the requested form. The person receiving the answer should not have to extract the relevant material from unrelated prose or ask again for missing parts. Make a final pass for ordinary mistakes, while avoiding unnecessary delay. Submit the best answer you can given the available information and constraints.
+
+Save final JSON to answer_C.json
