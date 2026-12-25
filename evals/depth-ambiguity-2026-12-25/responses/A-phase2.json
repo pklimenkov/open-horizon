@@ -1,0 +1,354 @@
+{
+  "R17": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": -0.211346,
+            "L_wrist": -0.408689,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.13477,
+            "R_wrist": 0.33499,
+            "L_hip": 0.0,
+            "L_knee": -0.22459,
+            "L_ankle": 0.053557,
+            "R_hip": 0.0,
+            "R_knee": -0.060091,
+            "R_ankle": 0.024291
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          -0.2115,
+          -0.2105
+        ],
+        "L_wrist": [
+          -0.4095,
+          -0.4085
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          0.1345,
+          0.1355
+        ],
+        "R_wrist": [
+          0.3345,
+          0.3355
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          -0.2255,
+          -0.2245
+        ],
+        "L_ankle": [
+          0.0535,
+          0.0545
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          -0.0605,
+          -0.0595
+        ],
+        "R_ankle": [
+          0.0235,
+          0.0245
+        ]
+      }
+    },
+    "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains."
+  },
+  "R29": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.210442,
+            "L_wrist": 0.0049,
+            "R_shoulder": 0.0,
+            "R_elbow": -0.220591,
+            "R_wrist": -0.369603,
+            "L_hip": 0.0,
+            "L_knee": 0.234382,
+            "L_ankle": -0.075977,
+            "R_hip": 0.0,
+            "R_knee": 0.265105,
+            "R_ankle": -0.033639
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          0.2095,
+          0.2105
+        ],
+        "L_wrist": [
+          0.0045,
+          0.0055
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          -0.2215,
+          -0.2205
+        ],
+        "R_wrist": [
+          -0.3705,
+          -0.3695
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          0.2335,
+          0.2345
+        ],
+        "L_ankle": [
+          -0.0765,
+          -0.0755
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          0.2645,
+          0.2655
+        ],
+        "R_ankle": [
+          -0.0345,
+          -0.0335
+        ]
+      }
+    },
+    "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains."
+  },
+  "R41": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": -0.199231,
+            "L_wrist": -0.307123,
+            "R_shoulder": 0.0,
+            "R_elbow": -0.043705,
+            "R_wrist": -0.016603,
+            "L_hip": 0.0,
+            "L_knee": -0.248181,
+            "L_ankle": 0.014834,
+            "R_hip": 0.0,
+            "R_knee": -0.177257,
+            "R_ankle": -0.004123
+          },
+          "B": {
+            "pelvis": 0.48,
+            "neck": 0.48,
+            "head": 0.48,
+            "L_shoulder": 0.48,
+            "L_elbow": 0.526802,
+            "L_wrist": 0.577123,
+            "R_shoulder": 0.48,
+            "R_elbow": 0.64074,
+            "R_wrist": 0.749245,
+            "L_hip": 0.48,
+            "L_knee": 0.321395,
+            "L_ankle": 0.522273,
+            "R_hip": 0.48,
+            "R_knee": 0.282209,
+            "R_ankle": 0.540658
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          -0.1995,
+          -0.1985
+        ],
+        "L_wrist": [
+          -0.3075,
+          -0.3065
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          -0.0445,
+          -0.0435
+        ],
+        "R_wrist": [
+          -0.0175,
+          -0.0165
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          -0.2485,
+          -0.2475
+        ],
+        "L_ankle": [
+          0.0145,
+          0.0155
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          -0.1775,
+          -0.1765
+        ],
+        "R_ankle": [
+          -0.0045,
+          -0.0035
+        ]
+      },
+      "B": {
+        "pelvis": [
+          0.4795,
+          0.4805
+        ],
+        "neck": [
+          0.4795,
+          0.4805
+        ],
+        "head": [
+          0.4795,
+          0.4805
+        ],
+        "L_shoulder": [
+          0.4795,
+          0.4805
+        ],
+        "L_elbow": [
+          0.5265,
+          0.5275
+        ],
+        "L_wrist": [
+          0.5765,
+          0.5775
+        ],
+        "R_shoulder": [
+          0.4795,
+          0.4805
+        ],
+        "R_elbow": [
+          0.6405,
+          0.6415
+        ],
+        "R_wrist": [
+          0.7485,
+          0.7495
+        ],
+        "L_hip": [
+          0.4795,
+          0.4805
+        ],
+        "L_knee": [
+          0.3205,
+          0.3215
+        ],
+        "L_ankle": [
+          0.5215,
+          0.5225
+        ],
+        "R_hip": [
+          0.4795,
+          0.4805
+        ],
+        "R_knee": [
+          0.2815,
+          0.2825
+        ],
+        "R_ankle": [
+          0.5405,
+          0.5415
+        ]
+      }
+    },
+    "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains. The newly measured B pelvis depth is +0.480 m, resolving the previously unconstrained relative translation."
+  }
+}

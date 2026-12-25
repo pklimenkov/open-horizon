@@ -1,0 +1,523 @@
+{
+  "R17": {
+    "hypotheses": [
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.211346,
+            "L_wrist": 0.014003,
+            "R_shoulder": 0,
+            "R_elbow": 0.13477,
+            "R_wrist": -0.065449,
+            "L_hip": 0,
+            "L_knee": -0.22459,
+            "L_ankle": 0.053557,
+            "R_hip": 0,
+            "R_knee": -0.060091,
+            "R_ankle": 0.024291
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": -0.211346,
+            "L_wrist": -0.014003,
+            "R_shoulder": 0,
+            "R_elbow": -0.13477,
+            "R_wrist": 0.065449,
+            "L_hip": 0,
+            "L_knee": 0.22459,
+            "L_ankle": -0.053557,
+            "R_hip": 0,
+            "R_knee": 0.060091,
+            "R_ankle": -0.024291
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.211346,
+            "L_wrist": 0.408689,
+            "R_shoulder": 0,
+            "R_elbow": -0.13477,
+            "R_wrist": -0.33499,
+            "L_hip": 0,
+            "L_knee": 0.22459,
+            "L_ankle": 0.502737,
+            "R_hip": 0,
+            "R_knee": -0.060091,
+            "R_ankle": -0.144474
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.002001,
+          0.002001
+        ],
+        "head": [
+          -0.002001,
+          0.002001
+        ],
+        "L_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "L_elbow": [
+          -0.213347,
+          0.213347
+        ],
+        "L_wrist": [
+          -0.41069,
+          0.41069
+        ],
+        "R_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "R_elbow": [
+          -0.136771,
+          0.136771
+        ],
+        "R_wrist": [
+          -0.336991,
+          0.336991
+        ],
+        "L_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "L_knee": [
+          -0.226591,
+          0.226591
+        ],
+        "L_ankle": [
+          -0.504738,
+          0.504738
+        ],
+        "R_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "R_knee": [
+          -0.062092,
+          0.062092
+        ],
+        "R_ankle": [
+          -0.146475,
+          0.146475
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion."
+  },
+  "R29": {
+    "hypotheses": [
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.210442,
+            "L_wrist": 0.0049,
+            "R_shoulder": 0,
+            "R_elbow": 0.220591,
+            "R_wrist": 0.071578,
+            "L_hip": 0,
+            "L_knee": -0.234382,
+            "L_ankle": 0.075977,
+            "R_hip": 0,
+            "R_knee": -0.265105,
+            "R_ankle": 0.033639
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": -0.210442,
+            "L_wrist": -0.0049,
+            "R_shoulder": 0,
+            "R_elbow": -0.220591,
+            "R_wrist": -0.071578,
+            "L_hip": 0,
+            "L_knee": 0.234382,
+            "L_ankle": -0.075977,
+            "R_hip": 0,
+            "R_knee": 0.265105,
+            "R_ankle": -0.033639
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.210442,
+            "L_wrist": 0.415984,
+            "R_shoulder": 0,
+            "R_elbow": -0.220591,
+            "R_wrist": -0.369603,
+            "L_hip": 0,
+            "L_knee": 0.234382,
+            "L_ankle": 0.544741,
+            "R_hip": 0,
+            "R_knee": -0.265105,
+            "R_ankle": -0.563849
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.002001,
+          0.002001
+        ],
+        "head": [
+          -0.002001,
+          0.002001
+        ],
+        "L_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "L_elbow": [
+          -0.212443,
+          0.212443
+        ],
+        "L_wrist": [
+          -0.417985,
+          0.417985
+        ],
+        "R_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "R_elbow": [
+          -0.222592,
+          0.222592
+        ],
+        "R_wrist": [
+          -0.371604,
+          0.371604
+        ],
+        "L_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "L_knee": [
+          -0.236383,
+          0.236383
+        ],
+        "L_ankle": [
+          -0.546742,
+          0.546742
+        ],
+        "R_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "R_knee": [
+          -0.267106,
+          0.267106
+        ],
+        "R_ankle": [
+          -0.56585,
+          0.56585
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion."
+  },
+  "R41": {
+    "hypotheses": [
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.199231,
+            "L_wrist": 0.09134,
+            "R_shoulder": 0,
+            "R_elbow": 0.043705,
+            "R_wrist": 0.016603,
+            "L_hip": 0,
+            "L_knee": -0.248181,
+            "L_ankle": 0.014834,
+            "R_hip": 0,
+            "R_knee": -0.177257,
+            "R_ankle": -0.004123
+          },
+          "B": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.046802,
+            "L_wrist": -0.003519,
+            "R_shoulder": 0,
+            "R_elbow": 0.16074,
+            "R_wrist": 0.052234,
+            "L_hip": 0,
+            "L_knee": -0.158605,
+            "L_ankle": 0.042273,
+            "R_hip": 0,
+            "R_knee": -0.197791,
+            "R_ankle": 0.060658
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": -0.199231,
+            "L_wrist": -0.09134,
+            "R_shoulder": 0,
+            "R_elbow": -0.043705,
+            "R_wrist": -0.016603,
+            "L_hip": 0,
+            "L_knee": 0.248181,
+            "L_ankle": -0.014834,
+            "R_hip": 0,
+            "R_knee": 0.177257,
+            "R_ankle": 0.004123
+          },
+          "B": {
+            "pelvis": 0.5,
+            "neck": 0.5,
+            "head": 0.5,
+            "L_shoulder": 0.5,
+            "L_elbow": 0.453198,
+            "L_wrist": 0.503519,
+            "R_shoulder": 0.5,
+            "R_elbow": 0.33926,
+            "R_wrist": 0.447766,
+            "L_hip": 0.5,
+            "L_knee": 0.658605,
+            "L_ankle": 0.457727,
+            "R_hip": 0.5,
+            "R_knee": 0.697791,
+            "R_ankle": 0.439342
+          }
+        }
+      },
+      {
+        "weight": 0.3333333333333333,
+        "people": {
+          "A": {
+            "pelvis": 0,
+            "neck": 0,
+            "head": 0,
+            "L_shoulder": 0,
+            "L_elbow": 0.199231,
+            "L_wrist": 0.307123,
+            "R_shoulder": 0,
+            "R_elbow": -0.043705,
+            "R_wrist": -0.070807,
+            "L_hip": 0,
+            "L_knee": 0.248181,
+            "L_ankle": 0.511197,
+            "R_hip": 0,
+            "R_knee": -0.177257,
+            "R_ankle": -0.350392
+          },
+          "B": {
+            "pelvis": -0.5,
+            "neck": -0.5,
+            "head": -0.5,
+            "L_shoulder": -0.5,
+            "L_elbow": -0.453198,
+            "L_wrist": -0.402877,
+            "R_shoulder": -0.5,
+            "R_elbow": -0.66074,
+            "R_wrist": -0.769245,
+            "L_hip": -0.5,
+            "L_knee": -0.341395,
+            "L_ankle": -0.140517,
+            "R_hip": -0.5,
+            "R_knee": -0.697791,
+            "R_ankle": -0.956239
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.002001,
+          0.002001
+        ],
+        "head": [
+          -0.002001,
+          0.002001
+        ],
+        "L_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "L_elbow": [
+          -0.201232,
+          0.201232
+        ],
+        "L_wrist": [
+          -0.309124,
+          0.309124
+        ],
+        "R_shoulder": [
+          -0.002001,
+          0.002001
+        ],
+        "R_elbow": [
+          -0.045706,
+          0.045706
+        ],
+        "R_wrist": [
+          -0.072808,
+          0.072808
+        ],
+        "L_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "L_knee": [
+          -0.250182,
+          0.250182
+        ],
+        "L_ankle": [
+          -0.513198,
+          0.513198
+        ],
+        "R_hip": [
+          -0.002001,
+          0.002001
+        ],
+        "R_knee": [
+          -0.179258,
+          0.179258
+        ],
+        "R_ankle": [
+          -0.352393,
+          0.352393
+        ]
+      },
+      "B": {
+        "pelvis": [
+          -1.000001,
+          1.000001
+        ],
+        "neck": [
+          -1.002001,
+          1.002001
+        ],
+        "head": [
+          -1.002001,
+          1.002001
+        ],
+        "L_shoulder": [
+          -1.002001,
+          1.002001
+        ],
+        "L_elbow": [
+          -1.048803,
+          1.048803
+        ],
+        "L_wrist": [
+          -1.099124,
+          1.099124
+        ],
+        "R_shoulder": [
+          -1.002001,
+          1.002001
+        ],
+        "R_elbow": [
+          -1.162741,
+          1.162741
+        ],
+        "R_wrist": [
+          -1.271246,
+          1.271246
+        ],
+        "L_hip": [
+          -1.002001,
+          1.002001
+        ],
+        "L_knee": [
+          -1.160606,
+          1.160606
+        ],
+        "L_ankle": [
+          -1.361484,
+          1.361484
+        ],
+        "R_hip": [
+          -1.002001,
+          1.002001
+        ],
+        "R_knee": [
+          -1.199792,
+          1.199792
+        ],
+        "R_ankle": [
+          -1.45824,
+          1.45824
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion. B's entire depth translation is unidentifiable, so its intervals illustrate a +/-1 m pelvis-translation window rather than true bounds, with alternative translations shown."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "phase1_sha256": "cd2700c7833fb804cd9055d928230400fb14189905228b115514af3031a2eed9",
+  "choices": {
+    "R17": {
+      "choice": "side",
+      "valid_choice": true
+    },
+    "R29": {
+      "choice": "side",
+      "valid_choice": true
+    },
+    "R41": {
+      "choice": "side",
+      "valid_choice": true
+    }
+  }
+}

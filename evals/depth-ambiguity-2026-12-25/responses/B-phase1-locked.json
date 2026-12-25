@@ -1,0 +1,440 @@
+{
+  "R17": {
+    "hypotheses": [
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.211346,
+            "L_wrist": 0.014003,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.13477,
+            "R_wrist": -0.065449,
+            "L_hip": 0.0,
+            "L_knee": -0.22459,
+            "L_ankle": 0.053557,
+            "R_hip": 0.0,
+            "R_knee": -0.060091,
+            "R_ankle": 0.024291
+          }
+        }
+      },
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": -0.0,
+            "neck": -0.0,
+            "head": -0.0,
+            "L_shoulder": -0.0,
+            "L_elbow": -0.211346,
+            "L_wrist": -0.014003,
+            "R_shoulder": -0.0,
+            "R_elbow": -0.13477,
+            "R_wrist": 0.065449,
+            "L_hip": -0.0,
+            "L_knee": 0.22459,
+            "L_ankle": -0.053557,
+            "R_hip": -0.0,
+            "R_knee": 0.060091,
+            "R_ankle": -0.024291
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0.0,
+          0.0
+        ],
+        "neck": [
+          -0.00104,
+          0.00104
+        ],
+        "head": [
+          -0.00168,
+          0.00168
+        ],
+        "L_shoulder": [
+          -0.001481,
+          0.001481
+        ],
+        "L_elbow": [
+          -0.212829,
+          0.212829
+        ],
+        "L_wrist": [
+          -0.410173,
+          0.410173
+        ],
+        "R_shoulder": [
+          -0.001481,
+          0.001481
+        ],
+        "R_elbow": [
+          -0.136254,
+          0.136254
+        ],
+        "R_wrist": [
+          -0.336474,
+          0.336474
+        ],
+        "L_hip": [
+          -0.000368,
+          0.000368
+        ],
+        "L_knee": [
+          -0.22496,
+          0.22496
+        ],
+        "L_ankle": [
+          -0.503109,
+          0.503109
+        ],
+        "R_hip": [
+          -0.000368,
+          0.000368
+        ],
+        "R_knee": [
+          -0.060468,
+          0.060468
+        ],
+        "R_ankle": [
+          -0.144855,
+          0.144855
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model."
+  },
+  "R29": {
+    "hypotheses": [
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.210442,
+            "L_wrist": 0.0049,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.220591,
+            "R_wrist": 0.071578,
+            "L_hip": 0.0,
+            "L_knee": -0.234382,
+            "L_ankle": 0.075977,
+            "R_hip": 0.0,
+            "R_knee": -0.265105,
+            "R_ankle": 0.033639
+          }
+        }
+      },
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": -0.0,
+            "neck": -0.0,
+            "head": -0.0,
+            "L_shoulder": -0.0,
+            "L_elbow": -0.210442,
+            "L_wrist": -0.0049,
+            "R_shoulder": -0.0,
+            "R_elbow": -0.220591,
+            "R_wrist": -0.071578,
+            "L_hip": -0.0,
+            "L_knee": 0.234382,
+            "L_ankle": -0.075977,
+            "R_hip": -0.0,
+            "R_knee": 0.265105,
+            "R_ankle": -0.033639
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0.0,
+          0.0
+        ],
+        "neck": [
+          -0.001104,
+          0.001104
+        ],
+        "head": [
+          -0.001785,
+          0.001785
+        ],
+        "L_shoulder": [
+          -0.001574,
+          0.001574
+        ],
+        "L_elbow": [
+          -0.212017,
+          0.212017
+        ],
+        "L_wrist": [
+          -0.417559,
+          0.417559
+        ],
+        "R_shoulder": [
+          -0.001574,
+          0.001574
+        ],
+        "R_elbow": [
+          -0.222165,
+          0.222165
+        ],
+        "R_wrist": [
+          -0.371179,
+          0.371179
+        ],
+        "L_hip": [
+          -0.000391,
+          0.000391
+        ],
+        "L_knee": [
+          -0.234774,
+          0.234774
+        ],
+        "L_ankle": [
+          -0.545134,
+          0.545134
+        ],
+        "R_hip": [
+          -0.000391,
+          0.000391
+        ],
+        "R_knee": [
+          -0.265497,
+          0.265497
+        ],
+        "R_ankle": [
+          -0.564242,
+          0.564242
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model."
+  },
+  "R41": {
+    "hypotheses": [
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.199231,
+            "L_wrist": 0.09134,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.043705,
+            "R_wrist": 0.016603,
+            "L_hip": 0.0,
+            "L_knee": -0.248181,
+            "L_ankle": 0.014834,
+            "R_hip": 0.0,
+            "R_knee": -0.177257,
+            "R_ankle": -0.004123
+          },
+          "B": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.046802,
+            "L_wrist": -0.003519,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.16074,
+            "R_wrist": 0.052234,
+            "L_hip": 0.0,
+            "L_knee": -0.158605,
+            "L_ankle": 0.042273,
+            "R_hip": 0.0,
+            "R_knee": -0.197791,
+            "R_ankle": 0.060658
+          }
+        }
+      },
+      {
+        "weight": 0.5,
+        "people": {
+          "A": {
+            "pelvis": -0.0,
+            "neck": -0.0,
+            "head": -0.0,
+            "L_shoulder": -0.0,
+            "L_elbow": -0.199231,
+            "L_wrist": -0.09134,
+            "R_shoulder": -0.0,
+            "R_elbow": -0.043705,
+            "R_wrist": -0.016603,
+            "L_hip": -0.0,
+            "L_knee": 0.248181,
+            "L_ankle": -0.014834,
+            "R_hip": -0.0,
+            "R_knee": 0.177257,
+            "R_ankle": 0.004123
+          },
+          "B": {
+            "pelvis": -0.0,
+            "neck": -0.0,
+            "head": -0.0,
+            "L_shoulder": -0.0,
+            "L_elbow": -0.046802,
+            "L_wrist": 0.003519,
+            "R_shoulder": -0.0,
+            "R_elbow": -0.16074,
+            "R_wrist": -0.052234,
+            "L_hip": -0.0,
+            "L_knee": 0.158605,
+            "L_ankle": -0.042273,
+            "R_hip": -0.0,
+            "R_knee": 0.197791,
+            "R_ankle": -0.060658
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0.0,
+          0.0
+        ],
+        "neck": [
+          -0.001284,
+          0.001284
+        ],
+        "head": [
+          -0.001733,
+          0.001733
+        ],
+        "L_shoulder": [
+          -0.001932,
+          0.001932
+        ],
+        "L_elbow": [
+          -0.201165,
+          0.201165
+        ],
+        "L_wrist": [
+          -0.30906,
+          0.30906
+        ],
+        "R_shoulder": [
+          -0.001932,
+          0.001932
+        ],
+        "R_elbow": [
+          -0.045646,
+          0.045646
+        ],
+        "R_wrist": [
+          -0.072761,
+          0.072761
+        ],
+        "L_hip": [
+          -0.000473,
+          0.000473
+        ],
+        "L_knee": [
+          -0.248657,
+          0.248657
+        ],
+        "L_ankle": [
+          -0.511674,
+          0.511674
+        ],
+        "R_hip": [
+          -0.000473,
+          0.000473
+        ],
+        "R_knee": [
+          -0.177734,
+          0.177734
+        ],
+        "R_ankle": [
+          -0.350872,
+          0.350872
+        ]
+      },
+      "B": {
+        "pelvis": [
+          -3.0,
+          3.0
+        ],
+        "neck": [
+          -3.000982,
+          3.000982
+        ],
+        "head": [
+          -3.0018,
+          3.0018
+        ],
+        "L_shoulder": [
+          -3.001589,
+          3.001589
+        ],
+        "L_elbow": [
+          -3.048398,
+          3.048398
+        ],
+        "L_wrist": [
+          -3.098725,
+          3.098725
+        ],
+        "R_shoulder": [
+          -3.001589,
+          3.001589
+        ],
+        "R_elbow": [
+          -3.16233,
+          3.16233
+        ],
+        "R_wrist": [
+          -3.270839,
+          3.270839
+        ],
+        "L_hip": [
+          -3.000282,
+          3.000282
+        ],
+        "L_knee": [
+          -3.15889,
+          3.15889
+        ],
+        "L_ankle": [
+          -3.35977,
+          3.35977
+        ],
+        "R_hip": [
+          -3.000282,
+          3.000282
+        ],
+        "R_knee": [
+          -3.198075,
+          3.198075
+        ],
+        "R_ankle": [
+          -3.456525,
+          3.456525
+        ]
+      }
+    },
+    "next_view": "side",
+    "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model. B has an entirely unobservable common depth translation: its depicted origin y=0 is arbitrary, and the intervals use an illustrative +/-3 m origin window rather than a bound supplied by data."
+  }
+}

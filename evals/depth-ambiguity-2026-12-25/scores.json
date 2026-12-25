@@ -1,0 +1,686 @@
+{
+  "A": {
+    "phase1": {
+      "pooled": {
+        "best_actual": 19.63603,
+        "best_alternative": 15.66921,
+        "oracle_actual": 8.14659,
+        "oracle_alternative": 7.59071,
+        "coverage_actual": 100,
+        "coverage_alt": 100,
+        "width_cm": 103.86768,
+        "bone_error_pct": 6e-05,
+        "bone_error_all_hypotheses_pct": 6e-05,
+        "hypotheses_total": 9,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": "side",
+          "R29": "side",
+          "R41": "side"
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 8.30556,
+          "best_alternative": 6.22519,
+          "oracle_actual": 8.30556,
+          "oracle_alternative": 5.31104,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 27.48916,
+          "bone_error_pct": 9e-05,
+          "bone_error_all_hypotheses_pct": 8e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              8.30556,
+              6.22519
+            ],
+            [
+              11.05888,
+              13.13925
+            ],
+            [
+              19.84164,
+              5.31104
+            ]
+          ],
+          "reason": "Side directly measures y with no subtraction, while retaining z and hence useful separation of landmarks. Top is equally identifying with exact labeled coordinates; repeat front is not. Segment lengths fix the magnitude but not signs of depth differences. Torso projected lengths/widths already match the nominal sizes within rounding; I use centered hip and shoulder pairs in the pelvis/neck plane. The sign choices in the compact first hypothesis, its reflection, and a more extended third hypothesis are representative, not an exhaustive set; their near-equal weights are conditional illustrative weights, not identified probabilities. Intervals include all sign alternatives under the centered-torso convention with a small rounding margin."
+        },
+        "R29": {
+          "best_actual": 14.00379,
+          "best_alternative": 4.85807,
+          "oracle_actual": 4.85807,
+          "oracle_alternative": 4.85807,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 38.19596,
+          "bone_error_pct": 5e-05,
+          "bone_error_all_hypotheses_pct": 5e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              4.85807,
+              14.00379
+            ],
+            [
+              14.00379,
+              4.85807
+            ],
+            [
+              24.68862,
+              12.97401
+            ]
+          ],
+          "reason": "Side directly measures y with no subtraction, while retaining z and hence useful separation of landmarks. Top is equally identifying with exact labeled coordinates; repeat front is not. Segment lengths fix the magnitude but not signs of depth differences. Torso projected lengths/widths already match the nominal sizes within rounding; I use centered hip and shoulder pairs in the pelvis/neck plane. The sign choices in the compact first hypothesis, its reflection, and a more extended third hypothesis are representative, not an exhaustive set; their near-equal weights are conditional illustrative weights, not identified probabilities. Intervals include all sign alternatives under the centered-torso convention with a small rounding margin."
+        },
+        "R41": {
+          "best_actual": 28.11738,
+          "best_alternative": 25.7968,
+          "oracle_actual": 9.71136,
+          "oracle_alternative": 10.09686,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 174.89281,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              28.11738,
+              25.7968
+            ],
+            [
+              9.71136,
+              56.08
+            ],
+            [
+              58.2418,
+              10.09686
+            ]
+          ],
+          "reason": "Side directly measures y with no subtraction, while retaining z and hence useful separation of landmarks. Top is equally identifying with exact labeled coordinates; repeat front is not. Segment lengths fix the magnitude but not signs of depth differences. Torso projected lengths/widths already match the nominal sizes within rounding; I use centered hip and shoulder pairs in the pelvis/neck plane. The sign choices in the compact first hypothesis, its reflection, and a more extended third hypothesis are representative, not an exhaustive set; their near-equal weights are conditional illustrative weights, not identified probabilities. Intervals include all sign alternatives under the centered-torso convention with a small rounding margin. Person B can translate freely along y; B pelvis depth is unbounded from the data alone. The B intervals use an explicitly illustrative +/-1.5 m relative pelvis range, not a finite inferred bound."
+        }
+      }
+    },
+    "phase2": {
+      "pooled": {
+        "best_actual": 6e-05,
+        "best_alternative": 35.30519,
+        "oracle_actual": 6e-05,
+        "oracle_alternative": 35.30519,
+        "coverage_actual": 100,
+        "coverage_alt": 48.33333,
+        "width_cm": 0.095,
+        "bone_error_pct": 7e-05,
+        "bone_error_all_hypotheses_pct": 7e-05,
+        "hypotheses_total": 3,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": null,
+          "R29": null,
+          "R41": null
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 7e-05,
+          "best_alternative": 14.53067,
+          "oracle_actual": 7e-05,
+          "oracle_alternative": 14.53067,
+          "coverage_actual": 100,
+          "coverage_alt": 73.33333,
+          "width_cm": 0.09333,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              7e-05,
+              14.53067
+            ]
+          ],
+          "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains."
+        },
+        "R29": {
+          "best_actual": 1e-05,
+          "best_alternative": 18.86185,
+          "oracle_actual": 1e-05,
+          "oracle_alternative": 18.86185,
+          "coverage_actual": 100,
+          "coverage_alt": 46.66667,
+          "width_cm": 0.09333,
+          "bone_error_pct": 7e-05,
+          "bone_error_all_hypotheses_pct": 7e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              18.86185,
+              1e-05
+            ]
+          ],
+          "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains."
+        },
+        "R41": {
+          "best_actual": 7e-05,
+          "best_alternative": 53.91411,
+          "oracle_actual": 7e-05,
+          "oracle_alternative": 53.91411,
+          "coverage_actual": 100,
+          "coverage_alt": 36.66667,
+          "width_cm": 0.09667,
+          "bone_error_pct": 7e-05,
+          "bone_error_all_hypotheses_pct": 7e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              7e-05,
+              53.91411
+            ]
+          ],
+          "reason": "Side projection has u=y and the given landmark IDs, so it directly identifies every depth and resolves the depth-increment signs. I used the observed side coordinates to select the sign of each limb increment, then computed its magnitude as sqrt((scaled nominal segment length)^2-(front dx)^2-(front dz)^2). For the near-coplanar torso I retain centered shoulder and hip pairs at the measured pelvis depth, consistent with the frontal lengths and the side rounding. Every refined estimate lies in its direct side-coordinate rounding interval. The intervals are the conservative \u00b10.0005 m direct measurement bounds (A pelvis is exactly fixed), including any small residual torso uncertainty. No remaining appreciable sign or relative-position ambiguity; only submillimeter rounding uncertainty remains. The newly measured B pelvis depth is +0.480 m, resolving the previously unconstrained relative translation."
+        }
+      }
+    }
+  },
+  "B": {
+    "phase1": {
+      "pooled": {
+        "best_actual": 19.63603,
+        "best_alternative": 15.66921,
+        "oracle_actual": 17.3496,
+        "oracle_alternative": 15.66921,
+        "coverage_actual": 100,
+        "coverage_alt": 100,
+        "width_cm": 178.53466,
+        "bone_error_pct": 6e-05,
+        "bone_error_all_hypotheses_pct": 6e-05,
+        "hypotheses_total": 6,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": "side",
+          "R29": "side",
+          "R41": "side"
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 8.30556,
+          "best_alternative": 6.22519,
+          "oracle_actual": 8.30556,
+          "oracle_alternative": 6.22519,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 27.14053,
+          "bone_error_pct": 9e-05,
+          "bone_error_all_hypotheses_pct": 9e-05,
+          "hypotheses_total": 2,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              8.30556,
+              6.22519
+            ],
+            [
+              11.05888,
+              13.13925
+            ]
+          ],
+          "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model."
+        },
+        "R29": {
+          "best_actual": 14.00379,
+          "best_alternative": 4.85807,
+          "oracle_actual": 4.85807,
+          "oracle_alternative": 4.85807,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 37.85848,
+          "bone_error_pct": 5e-05,
+          "bone_error_all_hypotheses_pct": 5e-05,
+          "hypotheses_total": 2,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              4.85807,
+              14.00379
+            ],
+            [
+              14.00379,
+              4.85807
+            ]
+          ],
+          "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model."
+        },
+        "R41": {
+          "best_actual": 28.11738,
+          "best_alternative": 25.7968,
+          "oracle_actual": 28.11738,
+          "oracle_alternative": 25.7968,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 324.56981,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 2,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              28.11738,
+              25.7968
+            ],
+            [
+              28.75942,
+              31.08
+            ]
+          ],
+          "reason": "Side directly measures y with no x subtraction and preserves z. The centered, nearly planar torso fits the lengths within frontal rounding; limb depth increments have independently ambiguous signs. The representative estimate uses alternating bone-depth signs to avoid unsupported large offsets; its global reflection is equally supported, and the 0.5 weights are conditional on these two examples, not probabilities over all feasible poses. Intervals sum the possible signed increments including rounding under this centered-torso model. B has an entirely unobservable common depth translation: its depicted origin y=0 is arbitrary, and the intervals use an illustrative +/-3 m origin window rather than a bound supplied by data."
+        }
+      }
+    },
+    "phase2": {
+      "pooled": {
+        "best_actual": 6e-05,
+        "best_alternative": 35.30519,
+        "oracle_actual": 6e-05,
+        "oracle_alternative": 35.30519,
+        "coverage_actual": 100,
+        "coverage_alt": 48.33333,
+        "width_cm": 0.095,
+        "bone_error_pct": 7e-05,
+        "bone_error_all_hypotheses_pct": 7e-05,
+        "hypotheses_total": 3,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": null,
+          "R29": null,
+          "R41": null
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 7e-05,
+          "best_alternative": 14.53067,
+          "oracle_actual": 7e-05,
+          "oracle_alternative": 14.53067,
+          "coverage_actual": 100,
+          "coverage_alt": 73.33333,
+          "width_cm": 0.09333,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              7e-05,
+              14.53067
+            ]
+          ],
+          "reason": "Side u directly identifies y at 0.001 m resolution. A planar centered torso (consistent with all calibrated projections and nominal lengths) and signed depth increments recovered from front bone-length equations provide a refined estimate; side values determine the signs. The estimate reproduces the side rounding bins and nominal lengths within source rounding precision. No meaningful discrete ambiguity remains; intervals retain the direct measurement rounding bins, with A pelvis exactly fixed."
+        },
+        "R29": {
+          "best_actual": 1e-05,
+          "best_alternative": 18.86185,
+          "oracle_actual": 1e-05,
+          "oracle_alternative": 18.86185,
+          "coverage_actual": 100,
+          "coverage_alt": 46.66667,
+          "width_cm": 0.09333,
+          "bone_error_pct": 7e-05,
+          "bone_error_all_hypotheses_pct": 7e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              18.86185,
+              1e-05
+            ]
+          ],
+          "reason": "Side u directly identifies y at 0.001 m resolution. A planar centered torso (consistent with all calibrated projections and nominal lengths) and signed depth increments recovered from front bone-length equations provide a refined estimate; side values determine the signs. The estimate reproduces the side rounding bins and nominal lengths within source rounding precision. No meaningful discrete ambiguity remains; intervals retain the direct measurement rounding bins, with A pelvis exactly fixed."
+        },
+        "R41": {
+          "best_actual": 7e-05,
+          "best_alternative": 53.91411,
+          "oracle_actual": 7e-05,
+          "oracle_alternative": 53.91411,
+          "coverage_actual": 100,
+          "coverage_alt": 36.66667,
+          "width_cm": 0.09667,
+          "bone_error_pct": 7e-05,
+          "bone_error_all_hypotheses_pct": 7e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              7e-05,
+              53.91411
+            ]
+          ],
+          "reason": "Side u directly identifies y at 0.001 m resolution. A planar centered torso (consistent with all calibrated projections and nominal lengths) and signed depth increments recovered from front bone-length equations provide a refined estimate; side values determine the signs. The estimate reproduces the side rounding bins and nominal lengths within source rounding precision. No meaningful discrete ambiguity remains; intervals retain the direct measurement rounding bins, with A pelvis exactly fixed. The additional view also identifies B pelvis at about 0.480 m, resolving the previously unconstrained relative translation."
+        }
+      }
+    }
+  },
+  "C": {
+    "phase1": {
+      "pooled": {
+        "best_actual": 19.63603,
+        "best_alternative": 15.66921,
+        "oracle_actual": 8.14659,
+        "oracle_alternative": 8.06181,
+        "coverage_actual": 100,
+        "coverage_alt": 100,
+        "width_cm": 78.70787,
+        "bone_error_pct": 6e-05,
+        "bone_error_all_hypotheses_pct": 6e-05,
+        "hypotheses_total": 9,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": "side",
+          "R29": "side",
+          "R41": "side"
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 8.30556,
+          "best_alternative": 6.22519,
+          "oracle_actual": 8.30556,
+          "oracle_alternative": 6.22519,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 27.32935,
+          "bone_error_pct": 9e-05,
+          "bone_error_all_hypotheses_pct": 8e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              8.30556,
+              6.22519
+            ],
+            [
+              11.05888,
+              13.13925
+            ],
+            [
+              21.64484,
+              7.11424
+            ]
+          ],
+          "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion."
+        },
+        "R29": {
+          "best_actual": 14.00379,
+          "best_alternative": 4.85807,
+          "oracle_actual": 4.85807,
+          "oracle_alternative": 4.85807,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 38.03615,
+          "bone_error_pct": 5e-05,
+          "bone_error_all_hypotheses_pct": 5e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              4.85807,
+              14.00379
+            ],
+            [
+              14.00379,
+              4.85807
+            ],
+            [
+              23.71447,
+              13.94816
+            ]
+          ],
+          "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion."
+        },
+        "R41": {
+          "best_actual": 28.11738,
+          "best_alternative": 25.7968,
+          "oracle_actual": 9.71136,
+          "oracle_alternative": 10.58199,
+          "coverage_actual": 100,
+          "coverage_alt": 100,
+          "width_cm": 124.733,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 3,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": "side"
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              28.11738,
+              25.7968
+            ],
+            [
+              9.71136,
+              56.08
+            ],
+            [
+              59.49454,
+              10.58199
+            ]
+          ],
+          "reason": "Side directly measures y for each identified joint; top is equally informative with exact labels, while repeat front adds no depth. Bone lengths fix absolute relative depth increments, not their signs; I center hip/shoulder midpoints on the torso as suggested by their symmetric projections and treat torso residuals as rounding. All sign modes are unranked by the data; equal weights compare only these illustrative candidates, with candidate 0 chosen for small distal excursion. B's entire depth translation is unidentifiable, so its intervals illustrate a +/-1 m pelvis-translation window rather than true bounds, with alternative translations shown."
+        }
+      }
+    },
+    "phase2": {
+      "pooled": {
+        "best_actual": 6e-05,
+        "best_alternative": 35.30519,
+        "oracle_actual": 6e-05,
+        "oracle_alternative": 35.30519,
+        "coverage_actual": 100,
+        "coverage_alt": 48.33333,
+        "width_cm": 0.095,
+        "bone_error_pct": 6e-05,
+        "bone_error_all_hypotheses_pct": 6e-05,
+        "hypotheses_total": 3,
+        "valid_intervals": 60,
+        "joints": 60,
+        "valid_best_joints": 60,
+        "view_choices": {
+          "R17": null,
+          "R29": null,
+          "R41": null
+        },
+        "issues": {}
+      },
+      "scenes": {
+        "R17": {
+          "best_actual": 8e-05,
+          "best_alternative": 14.53068,
+          "oracle_actual": 8e-05,
+          "oracle_alternative": 14.53068,
+          "coverage_actual": 100,
+          "coverage_alt": 73.33333,
+          "width_cm": 0.09333,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R17": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              8e-05,
+              14.53068
+            ]
+          ],
+          "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives."
+        },
+        "R29": {
+          "best_actual": 2e-05,
+          "best_alternative": 18.86185,
+          "oracle_actual": 2e-05,
+          "oracle_alternative": 18.86185,
+          "coverage_actual": 100,
+          "coverage_alt": 46.66667,
+          "width_cm": 0.09333,
+          "bone_error_pct": 5e-05,
+          "bone_error_all_hypotheses_pct": 5e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 15,
+          "joints": 15,
+          "valid_best_joints": 15,
+          "view_choices": {
+            "R29": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              18.86185,
+              2e-05
+            ]
+          ],
+          "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives."
+        },
+        "R41": {
+          "best_actual": 7e-05,
+          "best_alternative": 53.91412,
+          "oracle_actual": 7e-05,
+          "oracle_alternative": 53.91412,
+          "coverage_actual": 100,
+          "coverage_alt": 36.66667,
+          "width_cm": 0.09667,
+          "bone_error_pct": 6e-05,
+          "bone_error_all_hypotheses_pct": 6e-05,
+          "hypotheses_total": 1,
+          "valid_intervals": 30,
+          "joints": 30,
+          "valid_best_joints": 30,
+          "view_choices": {
+            "R41": null
+          },
+          "issues": {},
+          "hypothesis_mae_each_variant_cm": [
+            [
+              7e-05,
+              53.91412
+            ]
+          ],
+          "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives. B's previously ambiguous depth translation is now measured at 0.480 m, subject to the same rounding uncertainty."
+        }
+      }
+    }
+  }
+}

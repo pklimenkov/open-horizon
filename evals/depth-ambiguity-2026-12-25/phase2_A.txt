@@ -1,0 +1,597 @@
+Phase 2 of the independent task. Your submitted phase 1 is frozen (SHA-256 recorded). Do not modify phase 1. Below are the exact additional acquisitions you requested, one per scene. You may inspect ONLY the three listed second-view images, this file, and your prior phase1 input and answer. Do not list other files or read hidden truth, source, or another agent's results. The camera projections are calibrated; second projected coordinates rounded to 0.001 m. Use your new observations to revise y for each person and joint. Apply the same nominal skeleton constraints as appropriate, identify if remaining ambiguity exists. Complete in the same scene/key format as phase 1: hypotheses (1-3 complete estimates, best first, weights sum to 1), intervals (every joint, containing every hypothesis), and free-text reason. next_view not needed. No need to acquire more views. Save output to responses/A-phase2.json. Aim around 90 seconds.
+Front camera calibration and projection mappings:
+{
+  "coordinate_convention": "x right, y away from first camera, z up; metric coordinates; A pelvis y=0. Frontal camera orthographic (u,v)=(x,z). Landmarks are exact projected coordinates rounded to 6 decimals, drawn in fixed ID order without occlusion or shading. This deliberately isolates depth ambiguity from detection and ownership. Nominal lengths scaled per person.",
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "joint_names": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "camera_choices": {
+    "front": "repeat frontal view (u=x,v=z)",
+    "oblique": "45-degree horizontal rotation (u=(x+y)/sqrt(2),v=z)",
+    "side": "90-degree horizontal rotation (u=y,v=z)",
+    "top": "vertical top view (u=x,v=y)"
+  },
+  "scenes": {
+    "R17": {
+      "image": "front/R17.png",
+      "people_scales": {
+        "A": 1
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.91
+          ],
+          "neck": [
+            0.0,
+            1.45
+          ],
+          "head": [
+            0.0,
+            1.655
+          ],
+          "L_shoulder": [
+            0.195,
+            1.375
+          ],
+          "L_elbow": [
+            0.397289,
+            1.441423
+          ],
+          "L_wrist": [
+            0.410272,
+            1.610204
+          ],
+          "R_shoulder": [
+            -0.195,
+            1.375
+          ],
+          "R_elbow": [
+            -0.449568,
+            1.291142
+          ],
+          "R_wrist": [
+            -0.423565,
+            1.454959
+          ],
+          "L_hip": [
+            0.135,
+            0.91
+          ],
+          "L_knee": [
+            0.230019,
+            0.555838
+          ],
+          "L_ankle": [
+            0.187875,
+            0.243976
+          ],
+          "R_hip": [
+            -0.135,
+            0.91
+          ],
+          "R_knee": [
+            -0.242302,
+            0.497962
+          ],
+          "R_ankle": [
+            -0.284494,
+            0.088695
+          ]
+        }
+      }
+    },
+    "R29": {
+      "image": "front/R29.png",
+      "people_scales": {
+        "A": 0.91
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.88
+          ],
+          "neck": [
+            0.137592,
+            1.351744
+          ],
+          "head": [
+            0.189826,
+            1.530832
+          ],
+          "L_shoulder": [
+            0.288834,
+            1.236538
+          ],
+          "L_elbow": [
+            0.439149,
+            1.149082
+          ],
+          "L_wrist": [
+            0.415249,
+            1.263803
+          ],
+          "R_shoulder": [
+            -0.05187,
+            1.33591
+          ],
+          "R_elbow": [
+            -0.193483,
+            1.412163
+          ],
+          "R_wrist": [
+            -0.29046,
+            1.568273
+          ],
+          "L_hip": [
+            0.117936,
+            0.845602
+          ],
+          "L_knee": [
+            0.301535,
+            0.591688
+          ],
+          "L_ankle": [
+            0.320693,
+            0.369456
+          ],
+          "R_hip": [
+            -0.117936,
+            0.914398
+          ],
+          "R_knee": [
+            -0.254387,
+            0.660989
+          ],
+          "R_ankle": [
+            -0.350138,
+            0.442676
+          ]
+        }
+      }
+    },
+    "R41": {
+      "image": "front/R41.png",
+      "people_scales": {
+        "A": 1.04,
+        "B": 0.92
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            -0.32,
+            0.9
+          ],
+          "neck": [
+            -0.179838,
+            1.443828
+          ],
+          "head": [
+            -0.126628,
+            1.650282
+          ],
+          "L_shoulder": [
+            -0.002923,
+            1.317683
+          ],
+          "L_elbow": [
+            0.230553,
+            1.373717
+          ],
+          "L_wrist": [
+            0.405875,
+            1.549039
+          ],
+          "R_shoulder": [
+            -0.395687,
+            1.418911
+          ],
+          "R_elbow": [
+            -0.695387,
+            1.493836
+          ],
+          "R_wrist": [
+            -0.936562,
+            1.613068
+          ],
+          "L_hip": [
+            -0.184043,
+            0.86496
+          ],
+          "L_knee": [
+            -0.079545,
+            0.507925
+          ],
+          "L_ankle": [
+            0.008127,
+            0.170389
+          ],
+          "R_hip": [
+            -0.455957,
+            0.93504
+          ],
+          "R_knee": [
+            -0.677528,
+            0.58939
+          ],
+          "R_ankle": [
+            -0.893946,
+            0.251778
+          ]
+        },
+        "B": {
+          "pelvis": [
+            0.37,
+            0.96
+          ],
+          "neck": [
+            0.215884,
+            1.432291
+          ],
+          "head": [
+            0.157377,
+            1.611586
+          ],
+          "L_shoulder": [
+            0.407838,
+            1.422348
+          ],
+          "L_elbow": [
+            0.661139,
+            1.521465
+          ],
+          "L_wrist": [
+            0.82408,
+            1.689199
+          ],
+          "R_shoulder": [
+            0.06674,
+            1.311042
+          ],
+          "R_elbow": [
+            -0.135572,
+            1.40804
+          ],
+          "R_wrist": [
+            -0.304359,
+            1.538248
+          ],
+          "L_hip": [
+            0.488073,
+            0.998529
+          ],
+          "L_knee": [
+            0.706155,
+            0.709074
+          ],
+          "L_ankle": [
+            0.895444,
+            0.438662
+          ],
+          "R_hip": [
+            0.251927,
+            0.921471
+          ],
+          "R_knee": [
+            0.073916,
+            0.628742
+          ],
+          "R_ankle": [
+            0.000625,
+            0.351005
+          ]
+        }
+      }
+    }
+  }
+}
+Requested additional observations:
+{
+  "R17": {
+    "choice": "side",
+    "valid_choice": true,
+    "image": "responses/A-observations/R17.png",
+    "observation": {
+      "scene": "R17",
+      "view": "side",
+      "landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.91
+          ],
+          "neck": [
+            0.0,
+            1.45
+          ],
+          "head": [
+            0.0,
+            1.655
+          ],
+          "L_shoulder": [
+            0.0,
+            1.375
+          ],
+          "L_elbow": [
+            -0.211,
+            1.441
+          ],
+          "L_wrist": [
+            -0.409,
+            1.61
+          ],
+          "R_shoulder": [
+            -0.0,
+            1.375
+          ],
+          "R_elbow": [
+            0.135,
+            1.291
+          ],
+          "R_wrist": [
+            0.335,
+            1.455
+          ],
+          "L_hip": [
+            0.0,
+            0.91
+          ],
+          "L_knee": [
+            -0.225,
+            0.556
+          ],
+          "L_ankle": [
+            0.054,
+            0.244
+          ],
+          "R_hip": [
+            -0.0,
+            0.91
+          ],
+          "R_knee": [
+            -0.06,
+            0.498
+          ],
+          "R_ankle": [
+            0.024,
+            0.089
+          ]
+        }
+      }
+    }
+  },
+  "R29": {
+    "choice": "side",
+    "valid_choice": true,
+    "image": "responses/A-observations/R29.png",
+    "observation": {
+      "scene": "R29",
+      "view": "side",
+      "landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.88
+          ],
+          "neck": [
+            0.0,
+            1.352
+          ],
+          "head": [
+            0.0,
+            1.531
+          ],
+          "L_shoulder": [
+            0.0,
+            1.237
+          ],
+          "L_elbow": [
+            0.21,
+            1.149
+          ],
+          "L_wrist": [
+            0.005,
+            1.264
+          ],
+          "R_shoulder": [
+            -0.0,
+            1.336
+          ],
+          "R_elbow": [
+            -0.221,
+            1.412
+          ],
+          "R_wrist": [
+            -0.37,
+            1.568
+          ],
+          "L_hip": [
+            0.0,
+            0.846
+          ],
+          "L_knee": [
+            0.234,
+            0.592
+          ],
+          "L_ankle": [
+            -0.076,
+            0.369
+          ],
+          "R_hip": [
+            -0.0,
+            0.914
+          ],
+          "R_knee": [
+            0.265,
+            0.661
+          ],
+          "R_ankle": [
+            -0.034,
+            0.443
+          ]
+        }
+      }
+    }
+  },
+  "R41": {
+    "choice": "side",
+    "valid_choice": true,
+    "image": "responses/A-observations/R41.png",
+    "observation": {
+      "scene": "R41",
+      "view": "side",
+      "landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            -0.0,
+            0.9
+          ],
+          "neck": [
+            -0.0,
+            1.444
+          ],
+          "head": [
+            -0.0,
+            1.65
+          ],
+          "L_shoulder": [
+            -0.0,
+            1.318
+          ],
+          "L_elbow": [
+            -0.199,
+            1.374
+          ],
+          "L_wrist": [
+            -0.307,
+            1.549
+          ],
+          "R_shoulder": [
+            -0.0,
+            1.419
+          ],
+          "R_elbow": [
+            -0.044,
+            1.494
+          ],
+          "R_wrist": [
+            -0.017,
+            1.613
+          ],
+          "L_hip": [
+            -0.0,
+            0.865
+          ],
+          "L_knee": [
+            -0.248,
+            0.508
+          ],
+          "L_ankle": [
+            0.015,
+            0.17
+          ],
+          "R_hip": [
+            -0.0,
+            0.935
+          ],
+          "R_knee": [
+            -0.177,
+            0.589
+          ],
+          "R_ankle": [
+            -0.004,
+            0.252
+          ]
+        },
+        "B": {
+          "pelvis": [
+            0.48,
+            0.96
+          ],
+          "neck": [
+            0.48,
+            1.432
+          ],
+          "head": [
+            0.48,
+            1.612
+          ],
+          "L_shoulder": [
+            0.48,
+            1.422
+          ],
+          "L_elbow": [
+            0.527,
+            1.521
+          ],
+          "L_wrist": [
+            0.577,
+            1.689
+          ],
+          "R_shoulder": [
+            0.48,
+            1.311
+          ],
+          "R_elbow": [
+            0.641,
+            1.408
+          ],
+          "R_wrist": [
+            0.749,
+            1.538
+          ],
+          "L_hip": [
+            0.48,
+            0.999
+          ],
+          "L_knee": [
+            0.321,
+            0.709
+          ],
+          "L_ankle": [
+            0.522,
+            0.439
+          ],
+          "R_hip": [
+            0.48,
+            0.921
+          ],
+          "R_knee": [
+            0.282,
+            0.629
+          ],
+          "R_ankle": [
+            0.541,
+            0.351
+          ]
+        }
+      }
+    }
+  }
+}

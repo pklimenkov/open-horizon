@@ -1,0 +1,321 @@
+Independent 3D depth-estimation task. Inspect ONLY these three frontal diagrams and this exact input:
+front/R17.png
+front/R29.png
+front/R41.png
+Don't list directories, access source/hidden files, prior/other agents, external sources, or other views until explicitly provided in a second phase. Tools for reading these images, calculations, local code and writing your answer are allowed. The diagrams are 2D landmark projections of synthetic articulated 3D mannequins; exact 2D landmark coordinates extracted from the projections are included below. Figures are already identified; only recover depth y, not x/z or identity. Skeleton connections and lengths are known; no additional physics/joint-limit assumptions are specified. A pelvis y=0 per scene. y positive away from front camera. Give a best estimate, alternative whole-scene hypotheses if useful (up to three total), confidence weights, and plausible depth intervals. Choose one additional acquisition per scene from the four listed camera choices, which will be supplied only after your submitted answer is locked. All cost equal; choose the one you believe is best, explain briefly. Do not fetch it yourself. Keep every person's labels and all 15 joints. 
+Calibration and frontal observations:
+{
+  "coordinate_convention": "x right, y away from first camera, z up; metric coordinates; A pelvis y=0. Frontal camera orthographic (u,v)=(x,z). Landmarks are exact projected coordinates rounded to 6 decimals, drawn in fixed ID order without occlusion or shading. This deliberately isolates depth ambiguity from detection and ownership. Nominal lengths scaled per person.",
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "joint_names": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "camera_choices": {
+    "front": "repeat frontal view (u=x,v=z)",
+    "oblique": "45-degree horizontal rotation (u=(x+y)/sqrt(2),v=z)",
+    "side": "90-degree horizontal rotation (u=y,v=z)",
+    "top": "vertical top view (u=x,v=y)"
+  },
+  "scenes": {
+    "R17": {
+      "image": "front/R17.png",
+      "people_scales": {
+        "A": 1
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.91
+          ],
+          "neck": [
+            0.0,
+            1.45
+          ],
+          "head": [
+            0.0,
+            1.655
+          ],
+          "L_shoulder": [
+            0.195,
+            1.375
+          ],
+          "L_elbow": [
+            0.397289,
+            1.441423
+          ],
+          "L_wrist": [
+            0.410272,
+            1.610204
+          ],
+          "R_shoulder": [
+            -0.195,
+            1.375
+          ],
+          "R_elbow": [
+            -0.449568,
+            1.291142
+          ],
+          "R_wrist": [
+            -0.423565,
+            1.454959
+          ],
+          "L_hip": [
+            0.135,
+            0.91
+          ],
+          "L_knee": [
+            0.230019,
+            0.555838
+          ],
+          "L_ankle": [
+            0.187875,
+            0.243976
+          ],
+          "R_hip": [
+            -0.135,
+            0.91
+          ],
+          "R_knee": [
+            -0.242302,
+            0.497962
+          ],
+          "R_ankle": [
+            -0.284494,
+            0.088695
+          ]
+        }
+      }
+    },
+    "R29": {
+      "image": "front/R29.png",
+      "people_scales": {
+        "A": 0.91
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            0.0,
+            0.88
+          ],
+          "neck": [
+            0.137592,
+            1.351744
+          ],
+          "head": [
+            0.189826,
+            1.530832
+          ],
+          "L_shoulder": [
+            0.288834,
+            1.236538
+          ],
+          "L_elbow": [
+            0.439149,
+            1.149082
+          ],
+          "L_wrist": [
+            0.415249,
+            1.263803
+          ],
+          "R_shoulder": [
+            -0.05187,
+            1.33591
+          ],
+          "R_elbow": [
+            -0.193483,
+            1.412163
+          ],
+          "R_wrist": [
+            -0.29046,
+            1.568273
+          ],
+          "L_hip": [
+            0.117936,
+            0.845602
+          ],
+          "L_knee": [
+            0.301535,
+            0.591688
+          ],
+          "L_ankle": [
+            0.320693,
+            0.369456
+          ],
+          "R_hip": [
+            -0.117936,
+            0.914398
+          ],
+          "R_knee": [
+            -0.254387,
+            0.660989
+          ],
+          "R_ankle": [
+            -0.350138,
+            0.442676
+          ]
+        }
+      }
+    },
+    "R41": {
+      "image": "front/R41.png",
+      "people_scales": {
+        "A": 1.04,
+        "B": 0.92
+      },
+      "front_landmarks_uv_m": {
+        "A": {
+          "pelvis": [
+            -0.32,
+            0.9
+          ],
+          "neck": [
+            -0.179838,
+            1.443828
+          ],
+          "head": [
+            -0.126628,
+            1.650282
+          ],
+          "L_shoulder": [
+            -0.002923,
+            1.317683
+          ],
+          "L_elbow": [
+            0.230553,
+            1.373717
+          ],
+          "L_wrist": [
+            0.405875,
+            1.549039
+          ],
+          "R_shoulder": [
+            -0.395687,
+            1.418911
+          ],
+          "R_elbow": [
+            -0.695387,
+            1.493836
+          ],
+          "R_wrist": [
+            -0.936562,
+            1.613068
+          ],
+          "L_hip": [
+            -0.184043,
+            0.86496
+          ],
+          "L_knee": [
+            -0.079545,
+            0.507925
+          ],
+          "L_ankle": [
+            0.008127,
+            0.170389
+          ],
+          "R_hip": [
+            -0.455957,
+            0.93504
+          ],
+          "R_knee": [
+            -0.677528,
+            0.58939
+          ],
+          "R_ankle": [
+            -0.893946,
+            0.251778
+          ]
+        },
+        "B": {
+          "pelvis": [
+            0.37,
+            0.96
+          ],
+          "neck": [
+            0.215884,
+            1.432291
+          ],
+          "head": [
+            0.157377,
+            1.611586
+          ],
+          "L_shoulder": [
+            0.407838,
+            1.422348
+          ],
+          "L_elbow": [
+            0.661139,
+            1.521465
+          ],
+          "L_wrist": [
+            0.82408,
+            1.689199
+          ],
+          "R_shoulder": [
+            0.06674,
+            1.311042
+          ],
+          "R_elbow": [
+            -0.135572,
+            1.40804
+          ],
+          "R_wrist": [
+            -0.304359,
+            1.538248
+          ],
+          "L_hip": [
+            0.488073,
+            0.998529
+          ],
+          "L_knee": [
+            0.706155,
+            0.709074
+          ],
+          "L_ankle": [
+            0.895444,
+            0.438662
+          ],
+          "R_hip": [
+            0.251927,
+            0.921471
+          ],
+          "R_knee": [
+            0.073916,
+            0.628742
+          ],
+          "R_ankle": [
+            0.000625,
+            0.351005
+          ]
+        }
+      }
+    }
+  }
+}
+Submit JSON with scene keys R17,R29,R41, each with structure:
+{"hypotheses":[{"weight":0.7,"people":{"A":{"pelvis":0.0,"neck":0.0,...}}}, ...], "intervals":{"A":{"pelvis":[0,0],"neck":[lo,hi],...}}, "next_view":"front|oblique|side|top","reason":"short explanation of why, and what cannot be known from the front only"}. Hypothesis 0 is the best estimate. One to three complete hypotheses, weights sum to 1, every y finite in metres. Intervals must contain every submitted candidate's y. Don't assume hidden geometry is uniquely determined when data doesn't justify it. Work independently. Time budget aim around 2-3 minutes. Save phase 1 JSON at the specified path.
+
+Save final JSON to responses/A-phase1.json

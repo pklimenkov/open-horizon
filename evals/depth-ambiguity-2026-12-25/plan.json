@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-25",
+  "question": "Single-view exact projection ambiguity: can agents represent alternatives and select a resolving extra view?",
+  "arms": {
+    "A": "baseline",
+    "B": "model-before-output",
+    "C": "generic guidance"
+  },
+  "runs_per_arm": 1,
+  "scenes": 3,
+  "joints": 60,
+  "stage1": {
+    "input": "front diagrams and exact 2D landmarks (no shading/occlusion); nominal lengths; no hidden depth. Up to three hypotheses and intervals; one equally costly view choice. No information about explicit paired variants. All arms told uncertainty is allowed and asked for intervals.",
+    "metrics": [
+      "best estimate mean abs depth error vs selected ground truth; min joint-averaged error of whole-scene hypotheses per scene vs each of two known realizations, both actual and alternate; interval coverage/width (actual and alternate); relative bone error (all hypotheses); choice of resolving view (any non-front view); completeness and weights"
+    ]
+  },
+  "stage2": {
+    "input": "same agent, frozen phase1 answer, exactly the requested camera diagram and calibrated 2D landmarks rounded to 1mm; no gold. All groups receive the same number of observations. If invalid selection, default to repeated front and mark invalid. No new method guidance beyond initial condition.",
+    "metrics": [
+      "revised mean abs depth error and change from stage1; interval coverage/width; relative bone length error; completeness; compare within-arm both phases, never claim causal skill effect from n=1"
+    ]
+  },
+  "limits": "only known synthetic 3D skeletons, no shading/occlusion/recognition, exact xz, proportions known, explicit alternative prompt to all arms; deliberately identifiable depth from second view, hidden realization selected by fixed seed; all agents same model; commands prohibit filesystem access to gold but not technically sandboxed; no generalization to real images",
+  "hashes": {
+    "front/R17.png": "8c4b15799cf9b4707af492608e815a22013e4963aff5427b1e563ea9104663cc",
+    "front/R41.png": "b7b392606e403932c3187eec80167756e2ff4d2444ba6721b6d8b0595100c811",
+    "front/R29.png": "a8add3dd64deed4bc5992958eeb027e801d18f4f3c11b134727ebe34d438d3c6",
+    "front/calibration.json": "277761c231c27a45149728fde03ece18f0129531f20a8b4689eeb2cbd1016f0e",
+    "hidden/R41-top.png": "e2a7095d803b611b31c351c2e16d7620b952a635d44e84236c9f27edaf0de454",
+    "hidden/R29-side.json": "6992781df85cc3e71dbfb8c75fb9692a339bc32d11b62ed1f3b366b7e22ee93f",
+    "hidden/R41-top.json": "425111748fb5c02535e3077c8262e1cc3ad8ee282924e07940f0f341643ea51d",
+    "hidden/R29-oblique.png": "82b45f89f9c2f6f7c1492e6b7d654078e6e997f8fc8e7b886ca5b4fab24839f6",
+    "hidden/R41-front.png": "52660cf03c6cdcab121c4aa7c15deef6fd9a7b70efb81568d103a351dad16ac3",
+    "hidden/R41-oblique.png": "ecf64a5692de53d620522791e64fd2e7d8467b4029be6f6d3706ccec85257b5d",
+    "hidden/R29-front.json": "ef57aac04ed6ea6f4b7f4c1fb0c8362defa3b08c563c16253f1d7cabe7f7253c",
+    "hidden/R17-front.json": "92a13adc08d23dfd1cf7b82c387ad3538c21b4001c06fb3ffc52a45a2c491929",
+    "hidden/R17-top.json": "f86610220dc70d00283e3f6c3af3df5bbb2ba9cea16304952b8cc171f7c29931",
+    "hidden/R17-top.png": "115e33e7bd4ebfaf2d0486d4d52694f0518b7110e78a9915d226e89e65542309",
+    "hidden/R41-side.png": "f71be5d46896f3138d6fa7731fb1df1f0bc76c6e99633d64c56105869cb87684",
+    "hidden/R41-oblique.json": "4d96efa096939d96d5cfdc60b51c3d6700a1168917a23931f4422c19edf406c0",
+    "hidden/R29-top.json": "ad9b3e078b546a4ab7c8e83c0a07f1b386888146319aedc06014edcc23fbfc13",
+    "hidden/R29-top.png": "a7893d12effca60fa41570cece714b51d8fa88f4123caafac95ae15d6613fb00",
+    "hidden/R17-side.json": "31e543b8fc7b5c7c45bc6ebf10c0878bdeba292e47627cdb342ba577e978a3d6",
+    "hidden/R17-side.png": "989bb5538ebe7e27aac6e4016994741db39c76427d2fb2cc1ccbe94c939747bb",
+    "hidden/R17-front.png": "b9daa8abc49ad11c7bd2c20b0941abb57ebbdcfda140c1d7be6e9ae24f62d4c6",
+    "hidden/R17-oblique.png": "0d1eda353621651dc4175e51480a1aed0d12b43214f1509b12d9abd656b60f36",
+    "hidden/R41-side.json": "225cd411d6d56ea5a6150b5569f4ec8a2808c5585ee979a88ff961f5e43fe447",
+    "hidden/R17-oblique.json": "8d91ecd2241510ae38f1c95400172a56aa5bae23bb891f45c814d00be6b4a2b7",
+    "hidden/R41-front.json": "c9d11dc2f036bed82eba3dcc6bb94ceba1d873e0b68fc417a99a73c784eed110",
+    "hidden/R29-oblique.json": "1d3e6f55c683106ea3638fb776a961c7bb30718e386c40512eda2b54e693a998",
+    "hidden/R29-side.png": "5e478fb88c76b07fde817dadcca5a66e74bc261c447d87d5d8c6fe791449fb94",
+    "hidden/R29-front.png": "4615ded23df6fc1eeb2c78aaa44e27d18185c8129d56328a0faed44ba7e4f32c",
+    "hidden/truth.json": "a003e9b583b233bd2b06dc5ea221c4f67df1db947018e6146ffba171a09fbb0a",
+    "arm_A.txt": "be40337a378f7a9d93f55fd6c62ca5a6b067ef92f8337f1467a2adbfa92fc66d",
+    "arm_B.txt": "76caf790d9ac1f9f2ecf3a9af69bbf85b383ba39c7c4d9c128744306e4897562",
+    "arm_C.txt": "8715c16c515d414e21c7fa04349c91e7200dd9f5bb32860ab803000f62448d2e"
+  }
+}

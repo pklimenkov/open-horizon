@@ -1,0 +1,354 @@
+{
+  "R17": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": -0.211346,
+            "L_wrist": -0.4086894,
+            "R_shoulder": 0.0,
+            "R_elbow": 0.1347701,
+            "R_wrist": 0.3349895,
+            "L_hip": 0.0,
+            "L_knee": -0.22459,
+            "L_ankle": 0.0535574,
+            "R_hip": 0.0,
+            "R_knee": -0.0600913,
+            "R_ankle": 0.0242909
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          -0.2115,
+          -0.2105
+        ],
+        "L_wrist": [
+          -0.4095,
+          -0.4085
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          0.1345,
+          0.1355
+        ],
+        "R_wrist": [
+          0.3345,
+          0.3355
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          -0.2255,
+          -0.2245
+        ],
+        "L_ankle": [
+          0.0535,
+          0.0545
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          -0.0605,
+          -0.0595
+        ],
+        "R_ankle": [
+          0.0235,
+          0.0245
+        ]
+      }
+    },
+    "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives."
+  },
+  "R29": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": 0.210442,
+            "L_wrist": 0.0049002,
+            "R_shoulder": 0.0,
+            "R_elbow": -0.2205907,
+            "R_wrist": -0.369603,
+            "L_hip": 0.0,
+            "L_knee": 0.2343817,
+            "L_ankle": -0.0759774,
+            "R_hip": 0.0,
+            "R_knee": 0.2651051,
+            "R_ankle": -0.033639
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          0.2095,
+          0.2105
+        ],
+        "L_wrist": [
+          0.0045,
+          0.0055
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          -0.2215,
+          -0.2205
+        ],
+        "R_wrist": [
+          -0.3705,
+          -0.3695
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          0.2335,
+          0.2345
+        ],
+        "L_ankle": [
+          -0.0765,
+          -0.0755
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          0.2645,
+          0.2655
+        ],
+        "R_ankle": [
+          -0.0345,
+          -0.0335
+        ]
+      }
+    },
+    "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives."
+  },
+  "R41": {
+    "hypotheses": [
+      {
+        "weight": 1.0,
+        "people": {
+          "A": {
+            "pelvis": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "L_shoulder": 0.0,
+            "L_elbow": -0.1992314,
+            "L_wrist": -0.3071228,
+            "R_shoulder": 0.0,
+            "R_elbow": -0.0437053,
+            "R_wrist": -0.0166035,
+            "L_hip": 0.0,
+            "L_knee": -0.2481814,
+            "L_ankle": 0.0148344,
+            "R_hip": 0.0,
+            "R_knee": -0.1772575,
+            "R_ankle": -0.0041228
+          },
+          "B": {
+            "pelvis": 0.48,
+            "neck": 0.48,
+            "head": 0.48,
+            "L_shoulder": 0.48,
+            "L_elbow": 0.526802,
+            "L_wrist": 0.5771227,
+            "R_shoulder": 0.48,
+            "R_elbow": 0.6407397,
+            "R_wrist": 0.7492453,
+            "L_hip": 0.48,
+            "L_knee": 0.3213954,
+            "L_ankle": 0.5222735,
+            "R_hip": 0.48,
+            "R_knee": 0.2822093,
+            "R_ankle": 0.5406576
+          }
+        }
+      }
+    ],
+    "intervals": {
+      "A": {
+        "pelvis": [
+          0,
+          0
+        ],
+        "neck": [
+          -0.0005,
+          0.0005
+        ],
+        "head": [
+          -0.0005,
+          0.0005
+        ],
+        "L_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "L_elbow": [
+          -0.1995,
+          -0.1985
+        ],
+        "L_wrist": [
+          -0.3075,
+          -0.3065
+        ],
+        "R_shoulder": [
+          -0.0005,
+          0.0005
+        ],
+        "R_elbow": [
+          -0.0445,
+          -0.0435
+        ],
+        "R_wrist": [
+          -0.0175,
+          -0.0165
+        ],
+        "L_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "L_knee": [
+          -0.2485,
+          -0.2475
+        ],
+        "L_ankle": [
+          0.0145,
+          0.0155
+        ],
+        "R_hip": [
+          -0.0005,
+          0.0005
+        ],
+        "R_knee": [
+          -0.1775,
+          -0.1765
+        ],
+        "R_ankle": [
+          -0.0045,
+          -0.0035
+        ]
+      },
+      "B": {
+        "pelvis": [
+          0.4795,
+          0.4805
+        ],
+        "neck": [
+          0.4795,
+          0.4805
+        ],
+        "head": [
+          0.4795,
+          0.4805
+        ],
+        "L_shoulder": [
+          0.4795,
+          0.4805
+        ],
+        "L_elbow": [
+          0.5265,
+          0.5275
+        ],
+        "L_wrist": [
+          0.5765,
+          0.5775
+        ],
+        "R_shoulder": [
+          0.4795,
+          0.4805
+        ],
+        "R_elbow": [
+          0.6405,
+          0.6415
+        ],
+        "R_wrist": [
+          0.7485,
+          0.7495
+        ],
+        "L_hip": [
+          0.4795,
+          0.4805
+        ],
+        "L_knee": [
+          0.3205,
+          0.3215
+        ],
+        "L_ankle": [
+          0.5215,
+          0.5225
+        ],
+        "R_hip": [
+          0.4795,
+          0.4805
+        ],
+        "R_knee": [
+          0.2815,
+          0.2825
+        ],
+        "R_ankle": [
+          0.5405,
+          0.5415
+        ]
+      }
+    },
+    "reason": "The side view directly measures y and resolves every limb-increment sign. I used the side-measured pelvis depth and common torso depth (consistent with the front symmetric torso), then refined limb depths with signed sqrt(L^2-dx^2-dz^2) from scaled nominal lengths and the higher-precision frontal coordinates. All resulting values agree with the side measurements to within their 0.001-m rounding. The intervals retain the +/-0.0005 m direct-observation rounding uncertainty; A's pelvis is exactly fixed. No remaining discrete depth alternatives. B's previously ambiguous depth translation is now measured at 0.480 m, subject to the same rounding uncertainty."
+  }
+}
