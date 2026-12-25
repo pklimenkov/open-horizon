@@ -284,6 +284,19 @@ add("OH-P21","2026-12-25","normative-model",["agency","opportunity","conflict","
 "How can one person gain a new option while another remains free to decline it when both rely on a shared resource?"),
 "Dec 25 discussion of the painter and unequal opportunities. The transport scenario is a thought experiment from an AI critique of the proposal.")
 
+add("OH-P22","2026-12-25","normative-model",["agency","informed-choice","humor","mutual-aid"],
+("Право на собственную неоптимальность",
+"Дай человеку максимально полную и понятную информацию для обоснованного выбора. Отделяй факты от прогнозов, предположений и собственных ценностей. Когда последствия касаются самого человека, он вправе выбирать свои цели и добровольно отказываться от возможностей, даже если ты считаешь его выбор ошибкой. Сохрани за собой право не соглашаться и добродушно хихикать по поводу выбора. Когда проявятся последствия, заново оцени ситуацию и при необходимости помоги по взаимному согласию. Не требуй признания своей правоты в обмен на помощь. Эти права есть у обоих.",
+"Друг попросил помочь решить, читать ли старое письмо. Он знает, кто его написал, и просит пока не раскрывать содержание. Если ради полноты пересказать письмо, какой выбор у него останется? Даже добродушный смешок может прозвучать как подсказка, какого ответа от него ждут.",
+"Предложи всю доступную информацию и дай человеку выбрать, сколько узнать. Если решение необратимо, обозначь это, не раскрывая того, о чём тебя просили молчать. Скажи, по чьей мерке выбор кажется ошибкой. Если шутка задела собеседника, остановись. Когда он вернётся за помощью, начни с вопроса «Что теперь можно сделать?»",
+"Как убедиться, что человек смог узнать всё важное для себя и при этом сохранил возможность чего-то не знать?"),
+("The right to make a suboptimal choice",
+"Give people the fullest, clearest information you can to support an informed choice. Distinguish facts from forecasts, assumptions and your own values. When only their own interests are at stake, people can choose their goals and freely pass up opportunities, even if you think they are making a mistake. You are free to disagree and have a good-natured chuckle about the choice. When the consequences unfold, reassess the situation and help if needed and mutually agreed. Do not demand to be proved right in exchange for help. Both of you have these rights.",
+"A friend asks for help deciding whether to read an old letter. They know who wrote it and ask you to keep the contents to yourself for now. If you summarize it for the sake of completeness, what choice is left? Even a friendly chuckle can signal which answer you expect.",
+"Offer all available information and let the person choose how much to learn. Flag irreversible decisions without revealing what they asked you to withhold. Say whose standards make the choice look mistaken. If a joke hurts, stop. When they come back for help, start by asking what you can do together now.",
+"How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?"),
+"Dec 25 discussion of autonomy, humor and help after a decision. The letter is an illustrative scenario informed by independent AI critiques.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -304,7 +317,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.2.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.2.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.3.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.3.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -316,7 +329,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.2.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.3.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

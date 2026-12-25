@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.2.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.3.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -254,4 +254,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** If one person seems free to paint while the other can only permit or forbid it, ask the second person what they would like to create and what they lack. While exploring alternatives, identify who bears the cost of waiting. Check whether people who decline the new option can still participate. Reconsider the decision if anyone loses their last viable way in.
 
 **Open question.** How can one person gain a new option while another remains free to decline it when both rely on a shared resource?
+
+
+## OH-P22 — The right to make a suboptimal choice
+*2026-12-25 · normative-model*
+
+**Proposal.** Give people the fullest, clearest information you can to support an informed choice. Distinguish facts from forecasts, assumptions and your own values. When only their own interests are at stake, people can choose their goals and freely pass up opportunities, even if you think they are making a mistake. You are free to disagree and have a good-natured chuckle about the choice. When the consequences unfold, reassess the situation and help if needed and mutually agreed. Do not demand to be proved right in exchange for help. Both of you have these rights.
+
+**Challenge.** A friend asks for help deciding whether to read an old letter. They know who wrote it and ask you to keep the contents to yourself for now. If you summarize it for the sake of completeness, what choice is left? Even a friendly chuckle can signal which answer you expect.
+
+**Working view.** Offer all available information and let the person choose how much to learn. Flag irreversible decisions without revealing what they asked you to withhold. Say whose standards make the choice look mistaken. If a joke hurts, stop. When they come back for help, start by asking what you can do together now.
+
+**Open question.** How can we tell whether someone had access to everything they considered important while retaining the option to leave something unknown?
 
