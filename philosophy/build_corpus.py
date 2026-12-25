@@ -427,6 +427,32 @@ add("OH-P32","2026-12-25","normative-model",["challenge","agency","play","choice
 "If a descent gives an expert several interesting lines but cuts a beginner off from the rest of the track, how can both riders choose their own game?"),
 "Dec 25 discussion of motorcycle trials and the pleasure of a difficult track. The timed gate is a hypothetical challenge.")
 
+add("OH-P33","2026-12-25","epistemic-method",["scope","agency","feedback","ideology"],
+("Шире игра",
+"Если в этой игре у меня закончились ходы, как я решил, где у неё границы? В шахматном клубе требуют сыграть минимум три партии, а у меня есть время только на одну. Я могу найти другой клуб, предложить изменить правило или позвать кого-нибудь сыграть в парке. А во что играет тот, кто придумал правило трёх партий?",
+"Я говорю тебе, что в нашем клубе новичкам негде сыграть одну партию. Ты отвечаешь, что в парке полно свободных досок. Допустим. Что ты теперь думаешь о нашем клубе?",
+"Сохрани исходный вопрос. Попробуй изменить срок, круг участников или правила. Уточни, ради чего каждый играет и у кого появился новый ход. Доска в парке поможет мне сегодня, а правило клуба осталось прежним. Расширив горизонт, я могу выбрать те же шахматы на тех же шестидесяти четырёх клетках. Если после наших улучшений мне или нам вместе стало меньше нравиться играть, стоит выяснить, что мы потеряли. В нашей трактовке признак идеологии — закрытость к внешним данным. Даже «шире игра» становится идеологией, если я каждый раз отодвигаю границы, пока возражение не исчезнет из виду.",
+"Мы придумали десяток новых фигур. Один из нас в восторге, а другой говорит, что хотел просто сыграть в шахматы. Как сохранить удовольствие от совместной игры?"),
+("Widen the game",
+"If I’ve run out of moves in this game, how did I decide where its boundaries lie? The chess club requires at least three games and I only have time for one. I could find another club, propose a rule change or invite someone to play in the park. And what game is the person who came up with the three-game rule playing?",
+"I tell you that beginners have nowhere to play a single game at our club. You reply that there are plenty of free boards in the park. Fair enough. What do you think about our club now?",
+"Keep the original question in view. Try changing the time frame, the participants or the rules. Ask what each person plays for and who has gained a move. A board in the park helps me today. The club rule still stands. Having widened my perspective, I may choose the same game of chess on the same sixty-four squares. If I enjoy playing less, or we enjoy playing together less, it’s worth asking what our improvements cost us. In our usage, the hallmark of ideology is being closed to evidence from outside one’s model. Even ‘widen the game’ becomes ideological if I keep moving the boundaries until the objection disappears from view.",
+"We’ve invented a dozen new pieces. One of us loves them and the other says they just wanted to play chess. How can we keep the pleasure of playing together?"),
+"Dec 25 discussion of scope, enjoyment and openness to outside evidence. The club rule came from Grok’s critique of OH-P29. The park and new pieces are editorial illustrations.")
+
+add("OH-P34","2026-12-25","metaphor-and-value",["dance","rivalry","agency","Faust"],
+("Танец Бога и Сатаны",
+"Сатана, пытаясь остановить танцующего, вынужден танцевать вместе с ним. В «Прологе на небе» у Гёте Мефистофель предлагает Господу пари о Фаусте. Позже сам Фауст заключает с Мефистофелем пари о мгновении, которое захочется остановить. В нашей метафоре Бог танцует. Чтобы остановить танец, Сатане приходится следить за движением другого, угадывать следующий шаг и изобретать свой. Как знать, какой шаг Бог придумает в ответ?",
+"А если я хочу остановиться сам, а ты всякий раз принимаешь моё сопротивление за очередную фигуру нашего танца? Как мне тогда дать тебе понять, что я ухожу?",
+"Соперник может искренне хотеть моей остановки. Пока я ищу ответ на его ход, у нас рождается движение, которого ни один из нас не задумал. Но у каждого здесь своя игра. Посмотри на пари и глазами Фауста. То, что Господу и Мефистофелю интересно продолжать, ещё ничего не говорит о желании Фауста участвовать в их споре. Если он уходит, им придётся придумывать, как танцевать дальше без него.",
+"Какой ход Фауста мог бы удивить обоих и изменить саму игру, в которой они спорят о его судьбе?"),
+("The dance of God and Satan",
+"In trying to stop the dancer, Satan has to dance along. In Goethe’s ‘Prologue in Heaven,’ Mephistopheles proposes a wager to the Lord over Faust. Later Faust himself makes a wager with Mephistopheles over a moment he might wish to hold still. In our metaphor, God dances. To stop the dance, Satan has to watch the other dancer move, anticipate the next step and invent one of his own. Who knows what step God might invent in reply?",
+"What if I want to stop and you keep interpreting my resistance as another figure in our dance? How can I tell you I’m leaving?",
+"My rival may genuinely want to bring me to a halt. As I search for a reply, the two of us can create a movement neither of us planned. Yet each of us has a game of our own. Look at the wager through Faust’s eyes, too. The Lord and Mephistopheles may want to keep going. That tells us little about Faust’s willingness to take part in their contest. If he leaves, they’ll have to figure out how to dance on without him.",
+"What move could Faust make that would surprise them both and change the very game they are playing over him?"),
+"Dec 25 discussion of Goethe’s Faust I, Prologue in Heaven and the second Study scene. The dance and Faust’s possible exit are our own interpretation and thought experiment. German text https://odysseetheater.org/ftp/odyssee/Faust/FAUST1_Volltext.pdf")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -447,7 +473,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.9.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.9.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.10.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.10.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -459,7 +485,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.9.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.10.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

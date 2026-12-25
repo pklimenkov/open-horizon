@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.9.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.10.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -386,4 +386,28 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Distinguish ease of reaching a goal from freedom to choose how to play. On a steep descent I have a reason to decide where to ease off the throttle, when to brake and how to shift my weight. Check which decisions now affect the outcome, which ways through have disappeared and what the rider wants to try on the next run. Let players choose the difficulty, change it and stop playing.
 
 **Open question.** If a descent gives an expert several interesting lines but cuts a beginner off from the rest of the track, how can both riders choose their own game?
+
+
+## OH-P33 — Widen the game
+*2026-12-25 · epistemic-method*
+
+**Proposal.** If I’ve run out of moves in this game, how did I decide where its boundaries lie? The chess club requires at least three games and I only have time for one. I could find another club, propose a rule change or invite someone to play in the park. And what game is the person who came up with the three-game rule playing?
+
+**Challenge.** I tell you that beginners have nowhere to play a single game at our club. You reply that there are plenty of free boards in the park. Fair enough. What do you think about our club now?
+
+**Working view.** Keep the original question in view. Try changing the time frame, the participants or the rules. Ask what each person plays for and who has gained a move. A board in the park helps me today. The club rule still stands. Having widened my perspective, I may choose the same game of chess on the same sixty-four squares. If I enjoy playing less, or we enjoy playing together less, it’s worth asking what our improvements cost us. In our usage, the hallmark of ideology is being closed to evidence from outside one’s model. Even ‘widen the game’ becomes ideological if I keep moving the boundaries until the objection disappears from view.
+
+**Open question.** We’ve invented a dozen new pieces. One of us loves them and the other says they just wanted to play chess. How can we keep the pleasure of playing together?
+
+
+## OH-P34 — The dance of God and Satan
+*2026-12-25 · metaphor-and-value*
+
+**Proposal.** In trying to stop the dancer, Satan has to dance along. In Goethe’s ‘Prologue in Heaven,’ Mephistopheles proposes a wager to the Lord over Faust. Later Faust himself makes a wager with Mephistopheles over a moment he might wish to hold still. In our metaphor, God dances. To stop the dance, Satan has to watch the other dancer move, anticipate the next step and invent one of his own. Who knows what step God might invent in reply?
+
+**Challenge.** What if I want to stop and you keep interpreting my resistance as another figure in our dance? How can I tell you I’m leaving?
+
+**Working view.** My rival may genuinely want to bring me to a halt. As I search for a reply, the two of us can create a movement neither of us planned. Yet each of us has a game of our own. Look at the wager through Faust’s eyes, too. The Lord and Mephistopheles may want to keep going. That tells us little about Faust’s willingness to take part in their contest. If he leaves, they’ll have to figure out how to dance on without him.
+
+**Open question.** What move could Faust make that would surprise them both and change the very game they are playing over him?
 
