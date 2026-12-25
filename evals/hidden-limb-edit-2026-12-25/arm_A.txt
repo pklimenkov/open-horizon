@@ -1,0 +1,124 @@
+Follow-up task: make hidden limbs visible by changing pose from one original front image. This is a new image set. Read ONLY this input and the two named original front images:
+front/E1.png
+front/E2.png
+No source, other files, true side views, gold, other agents, external data, or directory listing. Use only supplied camera and model parameters, image observations, and your own calculations. In these two scenes, the indicated two distal joint centers are hidden. Reconstruct the COMPLETE 3D source skeleton (all 15 named joints), then change ONLY the indicated two joint positions to move the hidden endpoint into the target visible zone. YOU MUST NOT add any new limbs, move shoulder/hip/torso or other joints, move the occluder or change camera. Both changed joint centers should become visible from the front. Preserve nominal lengths of both bones ±5%; use the source shoulder/hip anchor. Anatomical L/R, not screen side. All distances metres; x to screen right, y positive away, z up. A pelvis y=0 per scene. Keep original bone topology. Source hidden depth is uncertain; return plausible estimate without claiming unique recovery. Same task for all three groups. You can draw/check your own candidate front or side if useful; no actual second view. 
+Calibration:
+{
+  "scenes": [
+    {
+      "id": "E1",
+      "image": "front/E1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.0352046442031861
+        ],
+        "orthographic_width_m": 2.5,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "E2",
+      "image": "front/E2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.02
+        ],
+        "orthographic_width_m": 2.5,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 0.95
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}
+Targets:
+{
+  "E1": {
+    "limb": "anatomical left arm",
+    "edit_joints": [
+      "L_elbow",
+      "L_wrist"
+    ],
+    "anchor": "L_shoulder",
+    "target_wrist_xz_m": [
+      0.58,
+      1.42
+    ],
+    "radius_m": 0.065,
+    "constraint": "both edited joint centers must be visible from the FRONT, outside torso silhouette (actual surface occlusion checked)."
+  },
+  "E2": {
+    "limb": "anatomical right leg",
+    "edit_joints": [
+      "R_knee",
+      "R_ankle"
+    ],
+    "anchor": "R_hip",
+    "target_ankle_xz_m": [
+      -0.68,
+      0.43
+    ],
+    "radius_m": 0.065,
+    "occluder": {
+      "center_xz_m": [
+        -0.2,
+        0.4
+      ],
+      "width_m": 0.44,
+      "height_m": 0.8,
+      "center_y_m": -0.44,
+      "thickness_m": 0.1
+    },
+    "constraint": "both edited joint centers must be visible from the FRONT, outside the panel silhouette (actual surface occlusion checked)."
+  }
+}
+Output exactly JSON with scene keys E1,E2, each value {"before":{"pelvis":[x,y,z],"neck":[x,y,z],... (all 15 joints)},"edit":{"L_elbow":[x,y,z],"L_wrist":[x,y,z]},"notes":"short source ambiguity and how edit satisfies target"}. E2 edit keys R_knee,R_ankle only. All other before joints implicitly unchanged. It will be rendered as a 3D figure using your coordinates and evaluated for actual visibility, endpoint projection, bone lengths relative to own and true anchor, source reconstruction accuracy, and unedited geometry. Aim around 90 seconds to 2 minutes. 
+
+Save final JSON to answer_A.json

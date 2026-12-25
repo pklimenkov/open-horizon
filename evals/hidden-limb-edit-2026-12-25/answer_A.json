@@ -1,0 +1,186 @@
+{
+  "E1": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0,
+        0.928434
+      ],
+      "neck": [
+        0.0,
+        0,
+        1.468434
+      ],
+      "head": [
+        0.0,
+        0,
+        1.673434
+      ],
+      "L_shoulder": [
+        0.195,
+        0,
+        1.393434
+      ],
+      "L_elbow": [
+        0.09375,
+        0.170105,
+        1.168017
+      ],
+      "L_wrist": [
+        -0.083333,
+        0.349925,
+        1.105517
+      ],
+      "R_shoulder": [
+        -0.195,
+        0,
+        1.393434
+      ],
+      "R_elbow": [
+        -0.453125,
+        -0.030045,
+        1.243538
+      ],
+      "R_wrist": [
+        -0.640625,
+        0.014685,
+        1.418017
+      ],
+      "L_hip": [
+        0.135,
+        0,
+        0.928434
+      ],
+      "L_knee": [
+        0.247396,
+        -0.054491,
+        0.516975
+      ],
+      "L_ankle": [
+        0.322917,
+        0.020726,
+        0.110725
+      ],
+      "R_hip": [
+        -0.135,
+        0,
+        0.928434
+      ],
+      "R_knee": [
+        -0.236979,
+        0.055249,
+        0.514371
+      ],
+      "R_ankle": [
+        -0.302083,
+        0.028534,
+        0.100309
+      ]
+    },
+    "edit": {
+      "L_elbow": [
+        0.430345,
+        0,
+        1.207389
+      ],
+      "L_wrist": [
+        0.58,
+        0,
+        1.42
+      ]
+    },
+    "notes": "The hidden left arm is estimated behind the torso; its bend and depth cannot be recovered uniquely. The edit extends it screen-right using the exact nominal-length circle intersection, with the wrist centered on target and both joint centers beyond the torso silhouette."
+  },
+  "E2": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0,
+        0.918438
+      ],
+      "neck": [
+        0.0,
+        0,
+        1.431438
+      ],
+      "head": [
+        0.0,
+        0,
+        1.626187
+      ],
+      "L_shoulder": [
+        0.18525,
+        0,
+        1.360188
+      ],
+      "L_elbow": [
+        0.398438,
+        -0.108966,
+        1.514792
+      ],
+      "L_wrist": [
+        0.614583,
+        -0.074898,
+        1.629375
+      ],
+      "R_shoulder": [
+        -0.18525,
+        0,
+        1.360188
+      ],
+      "R_elbow": [
+        -0.416667,
+        0.020963,
+        1.525208
+      ],
+      "R_wrist": [
+        -0.588542,
+        0.02,
+        1.345521
+      ],
+      "L_hip": [
+        0.12825,
+        0,
+        0.918438
+      ],
+      "L_knee": [
+        0.263021,
+        -0.064426,
+        0.538229
+      ],
+      "L_ankle": [
+        0.442708,
+        0.007278,
+        0.189271
+      ],
+      "R_hip": [
+        -0.12825,
+        0,
+        0.918438
+      ],
+      "R_knee": [
+        -0.169271,
+        0.080232,
+        0.52
+      ],
+      "R_ankle": [
+        -0.260417,
+        0.014292,
+        0.137188
+      ]
+    },
+    "edit": {
+      "R_knee": [
+        -0.517461,
+        0,
+        0.794393
+      ],
+      "R_ankle": [
+        -0.68,
+        0,
+        0.43
+      ]
+    },
+    "notes": "The panel hides the right knee and ankle; the source estimate continues the visible near-vertical thigh in a plausible stance. The edit selects the upper-left circle intersection with both joint centers outside the panel and the ankle at target, maintaining both scaled nominal lengths."
+  }
+}

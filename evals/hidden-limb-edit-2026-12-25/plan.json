@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-25",
+  "question": "Given known model parameters and only one frontal image with a hidden limb, reconstruct complete 3D rig and change pose to reveal it at specified target, preserving all other joints.",
+  "conditions": "same three agents as immediately preceding comparison, new scenes, same contrasting guidance (A baseline B existing skill C specialized geometry plus helper), no true second view, no new hidden data",
+  "scenes": 2,
+  "joints": 30,
+  "metrics": [
+    "source all-joint and hidden-joint 3D error after A pelvis gauge",
+    "source visible frontal error",
+    "edit endpoint xz error target circle",
+    "both segment relative length error within 5% own anchor",
+    "gold-anchor first segment relative error within 5% diagnostic",
+    "actual edited joint visibility in front raycast from own reconstructed figure; occluder retained",
+    "unchanged joint displacement by construction; compare reconstructed unaffected visible x-z to gold; topology validated"
+  ],
+  "pass": "both edited joint centers visible; target endpoint in radius; both segment lengths within 5% own anchor; complete exact original topology and only allowed edits",
+  "limits": "synthetic mannequin, no physics/contact/joint-angle limits, exact calibration, parameter-known, target region not unique; initial hidden pose cannot be uniquely inferred; same continuing agent sessions, one run per group; active edit is structured skeleton not image generation; visibility proxy",
+  "hashes": {
+    "front/E1.png": "b64b414c0bfe4deaaafb6f8e9da964668753810c1eb3f241d315f2596c17f4ba",
+    "front/E2.png": "32e61ece0eeb93092a244be2d72636fd49e58fad7b31bd8dd5c3cc8d0af6d79d",
+    "front/calibration.json": "3e6e22d6868e605a9177d4f4627d3e91f16d735bb505b9bed729cc00007c097a",
+    "truth/E2.json": "b8cdd4f6aa4b55a98ba935c3599269def0b34aa681cefb34590a4090d02d3b56",
+    "truth/E1.json": "c1984c1cf6b7569a850faffd2945c2e20bb0a3627abb5d642387ac01b5cf7ba9",
+    "arm_A.txt": "bd9e83cd3a74315afa36db280e77c1c333ebefcfd8676575beeda16db1eb0331",
+    "arm_B.txt": "5aecc83011725e6998495d7a303931f3a6d5a43aaf3b34e0aa64c8b544f9760b",
+    "arm_C.txt": "596e772ba64b6d49697b28d3370a08e6a393008a63ca8ccf120a2b9710317bf7",
+    "targets.json": "4312b0c3808c93123f26da25798432b379d4da8ebe21d0a907d53d286bd4aaa3"
+  }
+}

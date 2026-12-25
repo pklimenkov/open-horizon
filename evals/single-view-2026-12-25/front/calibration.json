@@ -1,0 +1,108 @@
+{
+  "scenes": [
+    {
+      "id": "P1",
+      "image": "front/P1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.05
+        ],
+        "orthographic_width_m": 2.65,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "image": "front/P2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.1
+        ],
+        "orthographic_width_m": 3.05,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.96
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "image": "front/P3.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.4201436114311219
+        ],
+        "orthographic_width_m": 3.25,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1.06
+        },
+        "C": {
+          "head_color": "rose",
+          "scale": 1.0
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.86
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}

@@ -1,0 +1,186 @@
+{
+  "E1": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.93083
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.67583
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.47083
+      ],
+      "L_hip": [
+        0.135,
+        0.0,
+        0.93083
+      ],
+      "L_shoulder": [
+        0.195,
+        0.0,
+        1.39583
+      ],
+      "R_hip": [
+        -0.135,
+        0.0,
+        0.93083
+      ],
+      "R_shoulder": [
+        -0.195,
+        0.0,
+        1.39583
+      ],
+      "L_elbow": [
+        0.122396,
+        0.21469,
+        1.199267
+      ],
+      "L_wrist": [
+        -0.109375,
+        0.331791,
+        1.212288
+      ],
+      "R_elbow": [
+        -0.453125,
+        -0.041689,
+        1.248746
+      ],
+      "R_wrist": [
+        -0.640625,
+        -0.109997,
+        1.415413
+      ],
+      "L_knee": [
+        0.244616,
+        0.0,
+        0.515036
+      ],
+      "L_ankle": [
+        0.322917,
+        0.082474,
+        0.110725
+      ],
+      "R_knee": [
+        -0.236979,
+        -0.073305,
+        0.51958
+      ],
+      "R_ankle": [
+        -0.301424,
+        -0.073305,
+        0.104553
+      ]
+    },
+    "edit": {
+      "L_elbow": [
+        0.429126,
+        0.0,
+        1.208253
+      ],
+      "L_wrist": [
+        0.58,
+        0.0,
+        1.42
+      ]
+    },
+    "notes": "Upright frontal torso, hips and shoulders were reconstructed from visible joint centers. Hidden left elbow follows the small visible upper-arm segment behind the torso; forearm depth and wrist projection are ambiguous. Edit uses a planar outward bend, with both centers outside the torso silhouette and wrist at target center."
+  },
+  "E2": {
+    "before": {
+      "pelvis": [
+        0.0,
+        0.0,
+        0.926833
+      ],
+      "head": [
+        0.0,
+        0.0,
+        1.634583
+      ],
+      "neck": [
+        0.0,
+        0.0,
+        1.439833
+      ],
+      "L_hip": [
+        0.12825,
+        0.0,
+        0.926833
+      ],
+      "L_shoulder": [
+        0.18525,
+        0.0,
+        1.368583
+      ],
+      "R_hip": [
+        -0.12825,
+        0.0,
+        0.926833
+      ],
+      "R_shoulder": [
+        -0.18525,
+        0.0,
+        1.368583
+      ],
+      "L_elbow": [
+        0.40625,
+        -0.101187,
+        1.517396
+      ],
+      "L_wrist": [
+        0.617188,
+        -0.153927,
+        1.634583
+      ],
+      "R_elbow": [
+        -0.416667,
+        -0.056035,
+        1.525208
+      ],
+      "R_wrist": [
+        -0.578125,
+        -0.107539,
+        1.345521
+      ],
+      "L_knee": [
+        0.263021,
+        -0.060883,
+        0.546042
+      ],
+      "L_ankle": [
+        0.442499,
+        -0.060883,
+        0.189687
+      ],
+      "R_knee": [
+        -0.164062,
+        0.065476,
+        0.525208
+      ],
+      "R_ankle": [
+        -0.182292,
+        -0.036125,
+        0.139792
+      ]
+    },
+    "edit": {
+      "R_knee": [
+        -0.514173,
+        0.0,
+        0.792908
+      ],
+      "R_ankle": [
+        -0.68,
+        0.0,
+        0.43
+      ]
+    },
+    "notes": "The visible proximal right thigh descends almost vertically behind the panel; the knee and ankle are estimated as a continuing near-straight leg, with depth and exact bend unobservable. Edit selects the outward knee solution with sufficient leftward clearance beyond the panel and endpoint centered on target."
+  }
+}

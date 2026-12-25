@@ -1,0 +1,40 @@
+{
+  "E1": {
+    "limb": "anatomical left arm",
+    "edit_joints": [
+      "L_elbow",
+      "L_wrist"
+    ],
+    "anchor": "L_shoulder",
+    "target_wrist_xz_m": [
+      0.58,
+      1.42
+    ],
+    "radius_m": 0.065,
+    "constraint": "both edited joint centers must be visible from the FRONT, outside torso silhouette (actual surface occlusion checked)."
+  },
+  "E2": {
+    "limb": "anatomical right leg",
+    "edit_joints": [
+      "R_knee",
+      "R_ankle"
+    ],
+    "anchor": "R_hip",
+    "target_ankle_xz_m": [
+      -0.68,
+      0.43
+    ],
+    "radius_m": 0.065,
+    "occluder": {
+      "center_xz_m": [
+        -0.2,
+        0.4
+      ],
+      "width_m": 0.44,
+      "height_m": 0.8,
+      "center_y_m": -0.44,
+      "thickness_m": 0.1
+    },
+    "constraint": "both edited joint centers must be visible from the FRONT, outside the panel silhouette (actual surface occlusion checked)."
+  }
+}

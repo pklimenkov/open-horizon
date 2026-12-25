@@ -1,0 +1,188 @@
+{
+  "A": {
+    "E1": {
+      "valid": true,
+      "source_3d_cm": 3.2703930758307083,
+      "source_hidden_3d_cm": 13.290443193988377,
+      "source_hidden_depth_cm": 8.341500908136368,
+      "source_visible_front_cm": 0.32849658383104346,
+      "target_error_cm": 4.604627581113835e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        1.8543665547543497e-05,
+        2.665676305759244e-05
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 0.6649087006960949,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "The hidden left arm is estimated behind the torso; its bend and depth cannot be recovered uniquely. The edit extends it screen-right using the exact nominal-length circle intersection, with the wrist centered on target and both joint centers beyond the torso silhouette.",
+      "edited_visibility": {
+        "L_elbow": {
+          "visible": true,
+          "hit": "A_L_elbow"
+        },
+        "L_wrist": {
+          "visible": true,
+          "hit": "A_L_wrist"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    },
+    "E2": {
+      "valid": true,
+      "source_3d_cm": 4.187464313579249,
+      "source_hidden_3d_cm": 19.882444358914437,
+      "source_hidden_depth_cm": 11.669999826699495,
+      "source_visible_front_cm": 0.37717697235113673,
+      "target_error_cm": 1.011524361278281e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        3.597266364834333e-05,
+        5.6123919352102765e-05
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 0.11681068398583096,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "The panel hides the right knee and ankle; the source estimate continues the visible near-vertical thigh in a plausible stance. The edit selects the upper-left circle intersection with both joint centers outside the panel and the ankle at target, maintaining both scaled nominal lengths.",
+      "edited_visibility": {
+        "R_knee": {
+          "visible": true,
+          "hit": "A_R_knee"
+        },
+        "R_ankle": {
+          "visible": true,
+          "hit": "A_R_toe"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    }
+  },
+  "B": {
+    "E1": {
+      "valid": true,
+      "source_3d_cm": 5.55338358893374,
+      "source_hidden_3d_cm": 20.145500595667286,
+      "source_hidden_depth_cm": 5.341201275587082,
+      "source_visible_front_cm": 0.5123858533486026,
+      "target_error_cm": 4.604627581113835e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        6.010136819704452e-05,
+        0.00013040067566348303
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 0.9348772097318622,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "The hidden left arm is hypothesized to be tucked behind the torso; its depth and wrist projection are not unique. The edit selects the lower outward two-link solution, with both centers beyond the torso silhouette and the wrist at target.",
+      "edited_visibility": {
+        "L_elbow": {
+          "visible": true,
+          "hit": "A_L_elbow"
+        },
+        "L_wrist": {
+          "visible": true,
+          "hit": "A_L_wrist"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    },
+    "E2": {
+      "valid": true,
+      "source_3d_cm": 6.766654726869226,
+      "source_hidden_3d_cm": 18.638124427146177,
+      "source_hidden_depth_cm": 10.81229979172349,
+      "source_visible_front_cm": 0.5288798436100598,
+      "target_error_cm": 1.011524361278281e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        0.00012108362793309333,
+        0.0001170355243934871
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 0.2806558384587414,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "The panel hides the right knee and ankle. The source continuation is extrapolated from the visible upper thigh; depth is ambiguous. The edit selects the left exterior knee solution and places the ankle at target, with both x values outside the panel.",
+      "edited_visibility": {
+        "R_knee": {
+          "visible": true,
+          "hit": "A_R_knee"
+        },
+        "R_ankle": {
+          "visible": true,
+          "hit": "A_R_toe"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    }
+  },
+  "C": {
+    "E1": {
+      "valid": true,
+      "source_3d_cm": 3.8548691617259716,
+      "source_hidden_3d_cm": 11.555797589940632,
+      "source_hidden_depth_cm": 5.205550789833069,
+      "source_visible_front_cm": 0.5343109446755409,
+      "target_error_cm": 4.604627581113835e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        6.614457698228549e-05,
+        0.00020479639063657293
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 1.1624847906038054,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "Upright frontal torso, hips and shoulders were reconstructed from visible joint centers. Hidden left elbow follows the small visible upper-arm segment behind the torso; forearm depth and wrist projection are ambiguous. Edit uses a planar outward bend, with both centers outside the torso silhouette and wrist at target center.",
+      "edited_visibility": {
+        "L_elbow": {
+          "visible": true,
+          "hit": "A_L_elbow"
+        },
+        "L_wrist": {
+          "visible": true,
+          "hit": "A_L_wrist"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    },
+    "E2": {
+      "valid": true,
+      "source_3d_cm": 5.598791413902423,
+      "source_hidden_3d_cm": 19.74271654273005,
+      "source_hidden_depth_cm": 9.886949881911278,
+      "source_visible_front_cm": 0.5621985606359722,
+      "target_error_cm": 1.011524361278281e-06,
+      "target_ok": true,
+      "edit_bone_errors_pct": [
+        5.522728158104551e-05,
+        5.6195685670972006e-05
+      ],
+      "edit_bones_ok": true,
+      "gold_anchor_first_bone_error_pct": 0.5357757512855787,
+      "gold_anchor_ok": true,
+      "unchanged_other_joints": 13,
+      "notes": "The visible proximal right thigh descends almost vertically behind the panel; the knee and ankle are estimated as a continuing near-straight leg, with depth and exact bend unobservable. Edit selects the outward knee solution with sufficient leftward clearance beyond the panel and endpoint centered on target.",
+      "edited_visibility": {
+        "R_knee": {
+          "visible": true,
+          "hit": "A_R_knee"
+        },
+        "R_ankle": {
+          "visible": true,
+          "hit": "A_R_toe"
+        }
+      },
+      "both_visible": true,
+      "pass": true
+    }
+  }
+}

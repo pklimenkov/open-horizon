@@ -1,0 +1,117 @@
+Independent single-view spatial reconstruction task. ONLY the following three original FRONT-view PNG images may be inspected:
+front/P1.png
+front/P2.png
+front/P3.png
+Read exactly this input and view those images (not other image files). Do not inspect directories, source rig, truth, side views, prior experiments, external data, or other agents. NO supplemental true view or hidden landmark coordinates will be provided at any point. You may use local arithmetic and code from the front images and calibration to create and inspect YOUR OWN synthetic candidate projections, but not any source scene. Estimate the 3D skeleton of all listed individuals. Camera calibration, head colors, nominal dimensions are provided; no 2D landmark locations are supplied. Anatomical L/R follow each body's orientation, not screen side. All 15 joints required. A pelvis y=0 per scene. Front camera positive y away from camera, orthographic x= center_x+(u-480)*width/960, z=center_z+(480-v)*width/960. x right, z up. Depth in metres. Only one best point estimate per joint, plus plausible interval and visibility status; uncertainty and possible alternatives noted, do not claim certainty without evidence. 
+Calibration:
+{
+  "scenes": [
+    {
+      "id": "P1",
+      "image": "front/P1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.05
+        ],
+        "orthographic_width_m": 2.65,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "image": "front/P2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.1
+        ],
+        "orthographic_width_m": 3.05,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.96
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "image": "front/P3.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.4201436114311219
+        ],
+        "orthographic_width_m": 3.25,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1.06
+        },
+        "C": {
+          "head_color": "rose",
+          "scale": 1.0
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.86
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}
+Output exactly one JSON object with scene keys P1,P2,P3, each value { "people": { "A": { "pelvis": [x,y,z,y_min,y_max,"visible"], ... }, ... }, "ambiguity":"short note" }. Use all requested people/joints, finite coordinates, y_min <= y <= y_max, visibility one of "visible","inferred","uncertain". All coordinates meters. The task is accurate spatial reconstruction from one view; the submitted best hypothesis will be evaluated against independently generated true 3D coordinates. Do not equate front projection with unique truth. Save output as specified at bottom. Aim around 3 minutes, use calculations as needed.
+
+Save final JSON to answer_A.json

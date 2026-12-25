@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-25",
+  "question": "Single FRONT image only: compare baseline, general model-before-output, and a targeted single-view kinematic workflow + helper. No true second view at any phase.",
+  "arms": {
+    "A": "baseline",
+    "B": "existing Model Before Output skill",
+    "C": "spatial-specific workflow plus source-independent numerical helper (combined intervention)"
+  },
+  "runs_per_arm": 1,
+  "scenes": 3,
+  "joints": 90,
+  "primary": "mean absolute Euclidean 3D joint position error, after y gauge A pelvis=0; report depth and front projection for visible/occluded separately",
+  "secondary": [
+    "mean visible x-z reprojection error",
+    "mean relative bone length error and within 15%",
+    "depth order of cross-person points with image separation <= 0.18m and true |dy| >=0.15m",
+    "interval coverage+width",
+    "nearest same-type owner diagnostic (clearly spaced visible joints)",
+    "completeness"
+  ],
+  "limits": "same-model one run each, simplified mannequin rigs without contact/physics, calibrated orthographic views and known nominal lengths/person identities; approximate raycast visibility proxy; true depth not unique; specialized C includes tool and procedure so not causal estimate of skill alone; no source access allowed but not technically sandboxed",
+  "hashes": {
+    "front/calibration.json": "f650882700e76b9d4abbb63f814e3330c84a773e47ff52b1b928ead2a95a62a3",
+    "front/P1.png": "300a92b2fcbbb92ae6021b4cfa93ca9efae46e04581da617a54d30fdcf3dab12",
+    "front/P2.png": "f7e6604305d2c1df40dae7da9bfad64ac03a96593ab45bc91981f407fd27b899",
+    "front/P3.png": "31c1b3be0669dee0c88a1730edff67bd4561685883ea1b05b2afc6bd67615df0",
+    "truth/P1.json": "20e084504392aebc929956e107dfc48eb4cf5b12249c3e06f6c2b78473956034",
+    "truth/P3.json": "e3261133f32d9990a93f009708bce1507507782eb8ed001d0f54f02e2ff732c8",
+    "truth/P2.json": "144473fa7c80dbc86954c3fcdb360a5ce991e5613d7ecec578a535f410927c1a",
+    "arm_A.txt": "a007f5b22069707f6918c6abdc90f6ae6ed53ab5176186fd8d775f74f5e14e51",
+    "arm_B.txt": "341e14c8e1e26b62570af3135017823bd55a67472b2f00e6bd1b875dc031a94b",
+    "arm_C.txt": "79314ef85b0b67d29357fd82fdf2fbce9acdb96ab0a416bccf7a9fb9d2bbf302",
+    "kinematic_fit.py": "b93f8c7598bc92db205acf20a6e692db0876f33813a4e31e19777a51fdee0451"
+  }
+}

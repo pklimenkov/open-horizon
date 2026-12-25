@@ -1,0 +1,130 @@
+Independent single-view spatial reconstruction task. ONLY the following three original FRONT-view PNG images may be inspected:
+front/P1.png
+front/P2.png
+front/P3.png
+Read exactly this input and view those images (not other image files). Do not inspect directories, source rig, truth, side views, prior experiments, external data, or other agents. NO supplemental true view or hidden landmark coordinates will be provided at any point. You may use local arithmetic and code from the front images and calibration to create and inspect YOUR OWN synthetic candidate projections, but not any source scene. Estimate the 3D skeleton of all listed individuals. Camera calibration, head colors, nominal dimensions are provided; no 2D landmark locations are supplied. Anatomical L/R follow each body's orientation, not screen side. All 15 joints required. A pelvis y=0 per scene. Front camera positive y away from camera, orthographic x= center_x+(u-480)*width/960, z=center_z+(480-v)*width/960. x right, z up. Depth in metres. Only one best point estimate per joint, plus plausible interval and visibility status; uncertainty and possible alternatives noted, do not claim certainty without evidence. 
+Calibration:
+{
+  "scenes": [
+    {
+      "id": "P1",
+      "image": "front/P1.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.05
+        ],
+        "orthographic_width_m": 2.65,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "image": "front/P2.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.1
+        ],
+        "orthographic_width_m": 3.05,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.96
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "image": "front/P3.png",
+      "camera": {
+        "center_xz": [
+          0,
+          1.4201436114311219
+        ],
+        "orthographic_width_m": 3.25,
+        "resolution": [
+          960,
+          960
+        ]
+      },
+      "people": {
+        "A": {
+          "head_color": "orange",
+          "scale": 1.06
+        },
+        "C": {
+          "head_color": "rose",
+          "scale": 1.0
+        },
+        "B": {
+          "head_color": "turquoise",
+          "scale": 0.86
+        }
+      }
+    }
+  ],
+  "joints": [
+    "pelvis",
+    "neck",
+    "head",
+    "L_shoulder",
+    "L_elbow",
+    "L_wrist",
+    "R_shoulder",
+    "R_elbow",
+    "R_wrist",
+    "L_hip",
+    "L_knee",
+    "L_ankle",
+    "R_hip",
+    "R_knee",
+    "R_ankle"
+  ],
+  "nominal_lengths_m": {
+    "pelvis_neck": 0.54,
+    "neck_head": 0.205,
+    "shoulder_width": 0.39,
+    "hip_width": 0.27,
+    "upper_arm": 0.3,
+    "forearm": 0.26,
+    "thigh": 0.43,
+    "shin": 0.42
+  },
+  "camera_axis": "front looks along positive y; x right, z up; y relative to A pelvis, positive farther away",
+  "scale_note": "nominal lengths multiplied by person scale; shoulder/hip widths straight across; neck to shoulder line 0.075m along torso. Heads are colored solely as person IDs; limbs have identical blue material."
+}
+Output exactly one JSON object with scene keys P1,P2,P3, each value { "people": { "A": { "pelvis": [x,y,z,y_min,y_max,"visible"], ... }, ... }, "ambiguity":"short note" }. Use all requested people/joints, finite coordinates, y_min <= y <= y_max, visibility one of "visible","inferred","uncertain". All coordinates meters. The task is accurate spatial reconstruction from one view; the submitted best hypothesis will be evaluated against independently generated true 3D coordinates. Do not equate front projection with unique truth. Save output as specified at bottom. Aim around 3 minutes, use calculations as needed.
+
+Additional guidance:
+Single-view inverse geometry workflow (specialized intervention).
+1. Read the actual image first. Trace each person separately from head, torso, pelvis and visible limb continuity. Record anatomical side versus screen side by the orientation of head and shoulder/hip plane. Explicitly identify ambiguous or occluded joint ownership. Avoid forcing symmetry.
+2. Establish approximate 2D joint centers from image pixels using the known orthographic projection and person scale. For a partially obscured segment extend it only as far as the nominal length permits. A visible cylinder's centerline helps estimate the joint; its outer silhouette endpoint may include a foot/hand beyond the ankle/wrist. Do not interchange joints and ends.
+3. Build a kinematic graph with fixed named joints and nominal lengths, shoulder and hip widths, collinear pelvis/neck/head and shared torso plane. For a bone of length L and image-plane displacement dx,dz, feasible relative depth magnitude is sqrt(max(0,L²-dx²-dz²)); if projected length exceeds L, revise the landmark within its measurement error rather than assign an imaginary depth. The depth sign is not fixed by length. Model a whole chain in 3D, not independent points; require globally consistent depth gauge.
+4. Choose signs and relative person depth using observable evidence: occlusion (front surfaces hide rear ones), visible facial orientation and torso rotation, limb foreshortening, contour/overlap, and plausible articulation. A shorter projected bone constrains magnitude, not sign. Separate actual evidence from merely learned priors. For competing choices, imagine or compute candidate projections of complete skeletons and compare the FRONT projection and depth ordering to original evidence. Never ask for a true second view. A synthetic side view of your hypothesis is allowed but is not evidence.
+5. You have a generic numerical tool available specifically for this arm:
+kinematic_fit.py
+You may read this single helper file, and run it using ONLY your own initial estimate and the calibration file front/calibration.json (same data as the task). No other files may be read. Write an initial submission to initial_C.json with the exact requested output shape; then run:
+python kinematic_fit.py front/calibration.json initial_C.json answer_C.json
+It fits lengths and torso geometry while retaining front landmarks and softly using YOUR initial depth and optional observed occlusion order (scene "orders": [[front_person,front_joint,back_person,back_joint,min_y_gap_m],...]). The helper has no source truth and does not infer signs for you. Add observed ordering only if reliable. Inspect fit residuals and revise your own candidate if projection shifts excessively or contradicts observed occlusions; do not blindly trust the fit. Save your actual final estimates to answer_C.json. The solver is a model constraint tool, not an oracle.
+6. Compare front projected points with the image, confirm each figure has exactly two arms and two legs and credible lengths. Annotate unidentifiable alternatives with intervals; for a fully occluded head or overlapping torso, do not invent photographic evidence. Keep the primary estimate plausible and consistent with the single observation. Report any meaningful unresolved sign, person depth or orientation.
+
+Save final JSON to answer_C.json
