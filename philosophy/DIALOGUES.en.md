@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.1.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.2.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -242,4 +242,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Compare internal values with facts, real consequences, justified boundaries, and other perspectives. Criticizing norms does not license violating others' rights or applicable safeguards. Change rules in open and accountable ways.
 
 **Open question.** How can we distinguish fruitful dissent against an outdated norm from self-justification of a convenient violation?
+
+
+## OH-P21 — Expanding the space of play
+*2026-12-25 · normative-model*
+
+**Proposal.** When a conflict arises, investigate which constraints make the participants’ interests incompatible. Give priority to expanding the real opportunities of whoever has the fewest. If every known solution reduces someone’s freedom, work with the participants to change the conditions and create new options. Each person decides whether to use them. Prefer solutions where one person’s growth opens opportunities for others.
+
+**Challenge.** Imagine a village that introduces an accessible on-demand taxi. Residents switch voluntarily, and the empty bus route closes. How do people who cannot afford the taxi travel now? Even a useful change can take away someone else’s last way to participate.
+
+**Working view.** If one person seems free to paint while the other can only permit or forbid it, ask the second person what they would like to create and what they lack. While exploring alternatives, identify who bears the cost of waiting. Check whether people who decline the new option can still participate. Reconsider the decision if anyone loses their last viable way in.
+
+**Open question.** How can one person gain a new option while another remains free to decline it when both rely on a shared resource?
 

@@ -2,6 +2,7 @@
 This is reconstructed material, not verbatim chat history or a record of ground truth.
 """
 from pathlib import Path
+import hashlib
 import json
 ROOT=Path(__file__).resolve().parent
 cards=[]
@@ -270,6 +271,19 @@ add("OH-P20","2026-12-17 to 2026-12-22","normative-model",["conscience","moralit
 "How can we distinguish fruitful dissent against an outdated norm from self-justification of a convenient violation?"),
 "Dec 17 discussions of conscience and rules; Dec 21–22 agency, boundaries, and institutional correction.")
 
+add("OH-P21","2026-12-25","normative-model",["agency","opportunity","conflict","cooperation"],
+("Расширение пространства игры",
+"Обнаружив конфликт, исследуй, какие ограничения делают интересы участников несовместимыми. В первую очередь старайся расширить реальные возможности того, у кого их меньше всего. Если все известные решения сокращают чью-то свободу, попробуй вместе с участниками изменить условия задачи и создать новые варианты. Каждый сам решает, пользоваться ли ими. Предпочитай решения, при которых развитие одного открывает возможности и для других.",
+"Представим посёлок, где появилось доступное такси по заявке. Жители добровольно пересели в него, и пустующий автобусный маршрут закрыли. Как теперь ездят те, кому такси не по карману? Даже хорошее решение может лишить других последнего способа участвовать.",
+"Если кажется, что один волен рисовать, а другому остаётся лишь разрешать или запрещать ему это, спроси второго, что он сам хотел бы создать и чего ему для этого не хватает. Пока ищете решение, выясните, кто оплачивает ожидание. Проверьте, могут ли те, кто отказался от новшества, по-прежнему участвовать. Пересмотрите решение, если у кого-то исчез последний доступный путь.",
+"Как дать одному человеку новую возможность, сохранив за другим право отказаться от неё, когда оба зависят от общего ресурса?"),
+("Expanding the space of play",
+"When a conflict arises, investigate which constraints make the participants’ interests incompatible. Give priority to expanding the real opportunities of whoever has the fewest. If every known solution reduces someone’s freedom, work with the participants to change the conditions and create new options. Each person decides whether to use them. Prefer solutions where one person’s growth opens opportunities for others.",
+"Imagine a village that introduces an accessible on-demand taxi. Residents switch voluntarily, and the empty bus route closes. How do people who cannot afford the taxi travel now? Even a useful change can take away someone else’s last way to participate.",
+"If one person seems free to paint while the other can only permit or forbid it, ask the second person what they would like to create and what they lack. While exploring alternatives, identify who bears the cost of waiting. Check whether people who decline the new option can still participate. Reconsider the decision if anyone loses their last viable way in.",
+"How can one person gain a new option while another remains free to decline it when both rely on a shared resource?"),
+"Dec 25 discussion of the painter and unequal opportunities. The transport scenario is a thought experiment from an AI critique of the proposal.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -290,7 +304,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.1.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.1.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.2.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.2.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -299,3 +313,11 @@ for lang in ('ru','en'):
             out += [f'**{l}.** {d[k]}','']
     (ROOT/f'DIALOGUES.{lang}.md').write_text('\n'.join(out)+'\n',encoding='utf-8')
 print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
+
+manifest_path = ROOT / "manifest.json"
+manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+manifest.update(version="0.2.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+for entry in manifest["files"]:
+    data = (ROOT / entry["path"]).read_bytes()
+    entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
