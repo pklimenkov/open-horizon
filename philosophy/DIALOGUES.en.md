@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.5.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.6.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -302,4 +302,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Trying to draw a snowflake as a gift led us to ask why knowing the geometry did not guarantee an accurate drawing. Recall the question each person brought, which move by their partner changed their understanding of the problem, and what they can now test. For the snowflake, try rotating the finished drawing by 60 degrees and checking whether the arms line up where symmetry was intended. Give each other room to change the question itself.
 
 **Open question.** If neither of us planned the movement we made together, in what sense is it new to both of us, and what could it mean for it to be new to the dance itself?
+
+
+## OH-P26 — The forest, the trees and the model builder
+*2026-12-25 · epistemic-and-ethical-hypothesis*
+
+**Proposal.** We build our own models. Sometimes a single experiment suffices to refute a claim we made. The question then comes back to us. What will I do once I understand where my model diverges from reality? In our interpretation, sincerely acknowledging my mistake and revising my view is metanoia. Knowingly rejecting a truth I have already recognized to preserve my model is sin. Making a mistake alone implies neither.
+
+**Challenge.** Two researchers retain their earlier model. One is checking the instrument. The other is already convinced by the result and looking for a reason to dismiss it. Disagreement alone cannot tell us what either has understood or why they hesitate.
+
+**Working view.** One verified instance refutes ‘this never happens’ but tells us little about frequency. Check the observation and alternative causes. Identify which conclusion needs revision and where the old model remains useful. If your new hiring rule excludes everyone without a degree, how will you learn which of them would have succeeded? Keep the next possible refutation observable.
+
+**Open question.** How can I tell when I have started defending my own correctness if every new reason to doubt an inconvenient result feels like an honest check?
 

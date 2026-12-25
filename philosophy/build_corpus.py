@@ -336,6 +336,19 @@ add("OH-P25","2026-12-25","cooperation-hypothesis",["joint-thinking","mutual-lea
 "If neither of us planned the movement we made together, in what sense is it new to both of us, and what could it mean for it to be new to the dance itself?"),
 "Dec 25 discussion of learning Bulgarian, drawing a snowflake, and the dance metaphor in OH-P19. The language example is hypothetical and the rotation is a proposed check.")
 
+add("OH-P26","2026-12-25","epistemic-and-ethical-hypothesis",["model","scope","counterexamples","metanoia","agency"],
+("Лес, деревья и автор модели",
+"Мы сами строим модели, и порой одного эксперимента достаточно, чтобы опровергнуть наше утверждение. Тогда вопрос возвращается к нам. Что я сделаю, если уже понял, в чём моя модель расходится с действительностью? В нашей трактовке искренне признать свою ошибку и пересмотреть представление — метанойя. Сознательно отвергнуть уже распознанную истину ради сохранения модели — грех. Сама по себе ошибка ещё не означает ни того, ни другого.",
+"Два исследователя сохраняют прежнюю модель. Один перепроверяет прибор, другой уже убедился в результате и ищет повод его отбросить. По одному факту несогласия нельзя установить, кто из них что понял и почему медлит.",
+"Один достоверный случай опровергает «такого не бывает», но не говорит, как часто это бывает. Проверь наблюдение и альтернативные причины. Уточни, какой вывод пришлось изменить и где прежняя модель по-прежнему полезна. Если новое правило найма исключает всех без диплома, как ты узнаешь, кто из них справился бы? Оставь себе возможность увидеть и следующее опровержение.",
+"Как заметить, что я уже защищаю свою правоту, если каждую новую причину сомневаться в неудобном результате я считаю добросовестной проверкой?"),
+("The forest, the trees and the model builder",
+"We build our own models. Sometimes a single experiment suffices to refute a claim we made. The question then comes back to us. What will I do once I understand where my model diverges from reality? In our interpretation, sincerely acknowledging my mistake and revising my view is metanoia. Knowingly rejecting a truth I have already recognized to preserve my model is sin. Making a mistake alone implies neither.",
+"Two researchers retain their earlier model. One is checking the instrument. The other is already convinced by the result and looking for a reason to dismiss it. Disagreement alone cannot tell us what either has understood or why they hesitate.",
+"One verified instance refutes ‘this never happens’ but tells us little about frequency. Check the observation and alternative causes. Identify which conclusion needs revision and where the old model remains useful. If your new hiring rule excludes everyone without a degree, how will you learn which of them would have succeeded? Keep the next possible refutation observable.",
+"How can I tell when I have started defending my own correctness if every new reason to doubt an inconvenient result feels like an honest check?"),
+"Dec 25 discussion of model builders, sample size, the hiring example and the distinction between error and deliberate rejection of a recognized truth. A working interpretation of sin and metanoia.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -356,7 +369,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.5.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.5.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.6.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.6.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -368,7 +381,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.5.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.6.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
