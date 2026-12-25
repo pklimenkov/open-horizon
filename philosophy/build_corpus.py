@@ -362,6 +362,45 @@ add("OH-P27","2026-12-25","epistemic-and-ethical-hypothesis",["freedom-of-inquir
 "If we swapped hypotheses, would I still consider the same rules for access to the instrument and assessment of the result fair?"),
 "Dec 25 discussion of independent inquiry, changes of mind before observable action and task-specific chemical representations. The shared instrument is a thought experiment.")
 
+add("OH-P28","2026-12-25","cooperation-hypothesis",["rivalry","feedback","fair-play","agency"],
+("Созидательное соперничество",
+"Соперник может искренне хотеть меня победить и именно поэтому находить слабые места в моей игре, которых я сам годами не замечал. Ему даже не обязательно желать мне добра. Сегодня я хочу его переиграть, а завтра мне интересно, чем он меня удивит.",
+"Соперник заинтересован обнаружить мою ошибку. Заинтересован ли он рассказать мне о ней правду? И если я чему-то научился, защищаясь от обмана, оправдывает ли это сам обман?",
+"Различай преимущество по правилам и подмену правил. В игре с известным преимуществом казино отдельную партию всё ещё можно выиграть. В подстроенной игре напёрсточник может тайно убрать шарик и лишить игрока обещанного шанса. Проверь, соответствует ли реальная игра объявленной, можно ли оспорить результат и свободно уйти. Сам по себе шанс выиграть ещё не гарантирует честности.",
+"Как отличить победу, которая заставляет соперника искать новый ход, от победы, после которой ему уже негде учиться и играть?"),
+("Constructive rivalry",
+"A rival may genuinely want to beat me and for that very reason spot weaknesses in my play that I have missed for years. They need not wish me well. Today I want to outplay them. Tomorrow I want to see how they surprise me.",
+"My rival has a reason to find my mistake. Do they have a reason to tell me the truth about it? If I learned something by defending myself against deception, does that justify the deception?",
+"Distinguish an advantage within the rules from a hidden change of rules. In a game with a known house edge, a player can still win a round. In a rigged shell game, the operator can secretly remove the ball, eliminating the promised chance. Check whether the actual game matches the one advertised, whether players can challenge the result and whether they can leave freely. A chance of winning alone does not guarantee fairness.",
+"How can we tell a victory that challenges a rival to find a new move from one that leaves them nowhere to learn and play?"),
+"Dec 25 discussion of honest rivalry and the difference between an unfavorable game and a rigged one.")
+
+add("OH-P29","2026-12-25","normative-model",["anti-game","freedom","equilibrium","exit"],
+("Парадокс устранения антиигры",
+"Одно дело, когда все могут сорвать игру и каждый добровольно от этого воздерживается. Другое — когда ради гарантии, что никто никогда её не сорвёт, у всех отнимают право самостоятельно ходить. В такой гарантии мы и видим антиигру.",
+"Если доска закреплена на столе, её труднее опрокинуть. При этом оба по-прежнему свободны выбирать ходы. Какие ограничения защищают возможность играть, а какие присваивают себе выбор игрока?",
+"Проверь, кто после введения правила может сделать следующий ход, оспорить правило, отказаться от партии или начать другую. Отдельно спроси, выгодно ли кому-то в одиночку изменить стратегию при неизменных стратегиях остальных. Если никому это невыгодно, перед нами равновесие Нэша. Оно возможно и при взаимном отказе от сотрудничества. Добровольность участия требует отдельной проверки.",
+"Как игрокам сохранить возможность менять сами правила защиты, если однажды эти правила начнут мешать игре?"),
+("The paradox of eliminating anti-game",
+"There is a difference between players who could disrupt the game and freely refrain, and a guarantee that nobody can ever disrupt it because nobody gets to choose a move. We see anti-game in that very guarantee.",
+"Bolting the board to the table makes it harder to knock over. Both players can still choose their moves. Which constraints protect the opportunity to play and which take the choice away from the player?",
+"After a rule change, check who can make another move, challenge the rule, leave the round or start a different game. Separately, ask whether anyone could gain by changing strategy alone while everyone else kept theirs. If nobody could, this is a Nash equilibrium. Mutual refusal to cooperate can also be an equilibrium. Voluntary participation needs a separate check.",
+"How can players retain the ability to change the safeguards themselves if those rules start getting in the way of play?"),
+"Dec 25 discussion of voluntary restraint and control. For the equilibrium distinction see https://plato.stanford.edu/entries/prisoner-dilemma/.")
+
+add("OH-P30","2026-12-25","epistemic-method",["zero-sum","scope","experience","creativity"],
+("Нулевая сумма и горизонт рассмотрения",
+"Я мог проигрывать в Dota, ругаться с командой и всё равно получать от партии удовольствие. Игра осталась любимой, а интересы со временем сместились. Если записать победу как +1, а поражение как −1, сумма для двух команд будет нулевой. Что эта запись расскажет о том, ради чего мы играли?",
+"Расширив горизонт, можно обнаружить и потери для обоих. Если мы с удовольствием провели вечер за игрой, а кто-то в это время один делал нашу общую работу, кого мы забыли включить в оценку?",
+"Назови участников, срок и то, что именно складываешь. Учитывай отдельно опыт, удовольствие, затраты и будущие возможности. Когда делите пирог, спросите, чего хочет каждый. Одному хочется угостить друзей, другому — научиться печь. Тогда вместо торга за последний кусок можно предложить вместе приготовить угощение. Проверьте, остался ли кто-то голодным.",
+"Что изменилось, когда мы иначе поставили вопрос о пироге? Мы заметили уже существующую ценность, создали новую возможность или просто перестали считать чью-то потерю?"),
+("Zero sum and the horizon of analysis",
+"I could lose a game of Dota, argue with my teammates and still enjoy the match. It remained a favorite even as my interests shifted. Score a win as +1 and a loss as −1 and the two teams’ scores sum to zero. What does that record tell us about why we played?",
+"A wider view can also reveal losses on both sides. If we enjoyed an evening playing while someone else did all our shared work, whose experience did we leave out?",
+"Name the participants, the time frame and what you are adding up. Track learning, enjoyment, costs and future opportunities separately. When dividing a pie, ask what each person wants. One wants to treat friends and another wants to learn to bake. Instead of bargaining over the last slice, they could make a treat together. Check whether anyone is still hungry.",
+"What changed when we reframed the question about the pie? Did we notice existing value, create a new opportunity or simply stop counting someone’s loss?"),
+"Dec 25 discussion of the enjoyment of losing a match, shifting interests and reframing the pie. The first-person account is an editorial paraphrase.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -382,7 +421,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.7.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.7.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.8.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.8.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -394,7 +433,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.7.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.8.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

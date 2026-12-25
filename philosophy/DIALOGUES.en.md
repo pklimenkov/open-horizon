@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.7.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.8.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -326,4 +326,40 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Distinguish the accuracy of a conclusion, the good faith of the inquiry, a change of mind and the actions that follow. Someone may have changed their mind long before anyone else can tell. Ask what they need the model for. A chemist can draw a benzene ring to show the relative positions of substituents without depicting the internal structure of each atom. Find out how your partner accounts for new evidence and where their model can be tested. If an experiment is possible, agree on a test that could surprise either of you.
 
 **Open question.** If we swapped hypotheses, would I still consider the same rules for access to the instrument and assessment of the result fair?
+
+
+## OH-P28 — Constructive rivalry
+*2026-12-25 · cooperation-hypothesis*
+
+**Proposal.** A rival may genuinely want to beat me and for that very reason spot weaknesses in my play that I have missed for years. They need not wish me well. Today I want to outplay them. Tomorrow I want to see how they surprise me.
+
+**Challenge.** My rival has a reason to find my mistake. Do they have a reason to tell me the truth about it? If I learned something by defending myself against deception, does that justify the deception?
+
+**Working view.** Distinguish an advantage within the rules from a hidden change of rules. In a game with a known house edge, a player can still win a round. In a rigged shell game, the operator can secretly remove the ball, eliminating the promised chance. Check whether the actual game matches the one advertised, whether players can challenge the result and whether they can leave freely. A chance of winning alone does not guarantee fairness.
+
+**Open question.** How can we tell a victory that challenges a rival to find a new move from one that leaves them nowhere to learn and play?
+
+
+## OH-P29 — The paradox of eliminating anti-game
+*2026-12-25 · normative-model*
+
+**Proposal.** There is a difference between players who could disrupt the game and freely refrain, and a guarantee that nobody can ever disrupt it because nobody gets to choose a move. We see anti-game in that very guarantee.
+
+**Challenge.** Bolting the board to the table makes it harder to knock over. Both players can still choose their moves. Which constraints protect the opportunity to play and which take the choice away from the player?
+
+**Working view.** After a rule change, check who can make another move, challenge the rule, leave the round or start a different game. Separately, ask whether anyone could gain by changing strategy alone while everyone else kept theirs. If nobody could, this is a Nash equilibrium. Mutual refusal to cooperate can also be an equilibrium. Voluntary participation needs a separate check.
+
+**Open question.** How can players retain the ability to change the safeguards themselves if those rules start getting in the way of play?
+
+
+## OH-P30 — Zero sum and the horizon of analysis
+*2026-12-25 · epistemic-method*
+
+**Proposal.** I could lose a game of Dota, argue with my teammates and still enjoy the match. It remained a favorite even as my interests shifted. Score a win as +1 and a loss as −1 and the two teams’ scores sum to zero. What does that record tell us about why we played?
+
+**Challenge.** A wider view can also reveal losses on both sides. If we enjoyed an evening playing while someone else did all our shared work, whose experience did we leave out?
+
+**Working view.** Name the participants, the time frame and what you are adding up. Track learning, enjoyment, costs and future opportunities separately. When dividing a pie, ask what each person wants. One wants to treat friends and another wants to learn to bake. Instead of bargaining over the last slice, they could make a treat together. Check whether anyone is still hungry.
+
+**Open question.** What changed when we reframed the question about the pie? Did we notice existing value, create a new opportunity or simply stop counting someone’s loss?
 
