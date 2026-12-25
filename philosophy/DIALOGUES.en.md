@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.8.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.9.0 · 2026-12-25
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -362,4 +362,28 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Name the participants, the time frame and what you are adding up. Track learning, enjoyment, costs and future opportunities separately. When dividing a pie, ask what each person wants. One wants to treat friends and another wants to learn to bake. Instead of bargaining over the last slice, they could make a treat together. Check whether anyone is still hungry.
 
 **Open question.** What changed when we reframed the question about the pie? Did we notice existing value, create a new opportunity or simply stop counting someone’s loss?
+
+
+## OH-P31 — Changing the field and the value of a player
+*2026-12-25 · cooperation-hypothesis*
+
+**Proposal.** As long as I alone know how to do it, I look smarter and better-looking by comparison. Why publish my work? I want to change the very field I’m being compared with. Once you’ve learned my move, you might come up with a reply that never occurred to me. That’s when the game gets interesting for me.
+
+**Challenge.** I taught a colleague to do my job. Now they can manage without me, and the invitation to tackle the next problem never came. Whose opportunities grew?
+
+**Working view.** Distinguish your lead over others from the value you bring to what you can now do together. Ask which problems each person can tackle, who gets to propose them and who wants to keep playing. I can pay for a conversation with a strong partner and hope to earn money from my own ideas. I welcome the payoff. I play for the game itself.
+
+**Open question.** What would tell me that helping others become stronger also made my own participation more valuable?
+
+
+## OH-P32 — The value of resistance
+*2026-12-25 · normative-model*
+
+**Proposal.** I asked for a harder track. I could fly through almost everything at full throttle. I wanted steep climbs and drops where I’d have to ride slowly and carefully. I once spent hours struggling with my favorite track in another game.
+
+**Challenge.** Put a gate just before the finish line that opens for a split second. The track is harder now, but everyone has to repeat the same maneuver. What has the rider gained besides another reason to start over?
+
+**Working view.** Distinguish ease of reaching a goal from freedom to choose how to play. On a steep descent I have a reason to decide where to ease off the throttle, when to brake and how to shift my weight. Check which decisions now affect the outcome, which ways through have disappeared and what the rider wants to try on the next run. Let players choose the difficulty, change it and stop playing.
+
+**Open question.** If a descent gives an expert several interesting lines but cuts a beginner off from the rest of the track, how can both riders choose their own game?
 

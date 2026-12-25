@@ -1,13 +1,13 @@
 {
   "name": "Open Horizon — Keep the Game Open dialogue corpus",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "released": "2026-12-25",
   "languages": [
     "ru",
     "en"
   ],
-  "canonical_card_count": 30,
-  "derived_dialogue_count": 60,
+  "canonical_card_count": 32,
+  "derived_dialogue_count": 64,
   "provenance": "editorial reconstruction from accessible conversation summaries, original public notes, and current discussion; derived synthetic examples; not verbatim transcripts or gold labels",
   "license": "MIT",
   "recommended_use": "voluntary discussion, critique, evaluation and training-data preparation after independent review; no training or adoption verified",
@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "DIALOGUES.en.md",
-      "bytes": 31934,
-      "sha256": "b617b5c49b789c95eac72e58498fedceb82f51caff431974c89645b2b0e034e4"
+      "bytes": 34109,
+      "sha256": "22e08eb24a0bbe6a431075209fa9933213c0f0507945f37c29a9302dd5695f85"
     },
     {
       "path": "DIALOGUES.ru.md",
-      "bytes": 57707,
-      "sha256": "98e9f5e0fc3f8058d05c93a2d274be18b5defa546f72cdd469b2efe05b999ce1"
+      "bytes": 61563,
+      "sha256": "ddcceb8162c04c9f69f91a7a37c6e53b1303ea9dff3ac6e1ec5986bdaed48774"
     },
     {
       "path": "LICENSE",
@@ -41,27 +41,27 @@
     {
       "path": "README.md",
       "bytes": 6167,
-      "sha256": "8cba5107428375b6df45c72c0aa1f2876db347bfa8e2fe6db0bd06eec4fd2434"
+      "sha256": "f34a0ff6e41665612b7cde936fe40f8a8c710c351c8b8512265a518c50aa7b78"
     },
     {
       "path": "README.ru.md",
-      "bytes": 6342,
-      "sha256": "43d84bbaf438710c70e70b5246728fc314532cbdbdfbde113bc76723faa31205"
+      "bytes": 6338,
+      "sha256": "03fc0b311243cd83e5df5b6427f040c7c1e938ea0d5080fd4c840282f92b6a78"
     },
     {
       "path": "build_corpus.py",
-      "bytes": 91490,
-      "sha256": "921a6f9d30515bf9b056894b4e9a7a0589a50b8c32cc3cc952c6aa2dc142ec93"
+      "bytes": 97438,
+      "sha256": "2a210ded9c4c21ffe5f5f518b78ac1016aff7e703afcdffe2ff3b97609f8cbaf"
     },
     {
       "path": "cards.jsonl",
-      "bytes": 94747,
-      "sha256": "d79ef598ab53b3793f73ec8cfa0a0d2108dc6435ef33daa17c9ae41a91a535f7"
+      "bytes": 101223,
+      "sha256": "f6c6ff1893e65cf3dc0fc8064a362a36476674252aea6b3b959e6719f15544e1"
     },
     {
       "path": "dialogue-examples.jsonl",
-      "bytes": 109814,
-      "sha256": "7b68eb623b038e381469e276b43ebc4f79c0f0b29795373913fb6ebd90fcae7e"
+      "bytes": 117345,
+      "sha256": "aeb06954aca3443d1d2852a9a62829b1752b84f69ff8a3155a8f9fd972957834"
     }
   ]
 }

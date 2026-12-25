@@ -401,6 +401,32 @@ add("OH-P30","2026-12-25","epistemic-method",["zero-sum","scope","experience","c
 "What changed when we reframed the question about the pie? Did we notice existing value, create a new opportunity or simply stop counting someone’s loss?"),
 "Dec 25 discussion of the enjoyment of losing a match, shifting interests and reframing the pie. The first-person account is an editorial paraphrase.")
 
+add("OH-P31","2026-12-25","cooperation-hypothesis",["learning","incentives","cooperation","agency"],
+("Изменение фона и ценность игрока",
+"Пока я один знаю, как это делается, на общем фоне я выгляжу умнее и красивее. Зачем же я публикую наработки? Хочу изменить сам фон. Когда ты освоишь мой приём, ты сможешь сделать ход, который мне и в голову не приходил. Вот тогда мне самому станет интереснее играть.",
+"Я научил коллегу решать мою задачу. Теперь он справляется без меня, а приглашения к следующей задаче я так и не получил. У кого в этой истории стало больше возможностей?",
+"Различай преимущество перед другими и ценность своего участия в том, что вы теперь можете делать вместе. Спроси, какие задачи стали доступны каждому, кто может их предлагать и кому интересно продолжать. Я могу платить за разговор с сильным собеседником и сам рассчитывать на заработок от своих идей. Гешефту я рад. Цель для меня — сама игра.",
+"По каким признакам я пойму, что, помогая другим стать сильнее, я повысил и ценность собственного участия?"),
+("Changing the field and the value of a player",
+"As long as I alone know how to do it, I look smarter and better-looking by comparison. Why publish my work? I want to change the very field I’m being compared with. Once you’ve learned my move, you might come up with a reply that never occurred to me. That’s when the game gets interesting for me.",
+"I taught a colleague to do my job. Now they can manage without me, and the invitation to tackle the next problem never came. Whose opportunities grew?",
+"Distinguish your lead over others from the value you bring to what you can now do together. Ask which problems each person can tackle, who gets to propose them and who wants to keep playing. I can pay for a conversation with a strong partner and hope to earn money from my own ideas. I welcome the payoff. I play for the game itself.",
+"What would tell me that helping others become stronger also made my own participation more valuable?"),
+"Dec 25 discussion of publishing work, paying for dialogue and the value of a stronger field. The colleague is a hypothetical challenge.")
+
+add("OH-P32","2026-12-25","normative-model",["challenge","agency","play","choice"],
+("Ценность сопротивления",
+"Я попросил сделать трассу труднее. Почти всё удавалось пролететь на полном газу, а мне хотелось отвесных подъёмов и спусков, где надо ехать медленно и аккуратно. На любимой трассе другой игры я когда-то мучился часами.",
+"Поставим перед финишем ворота, которые открываются на долю секунды. Теперь пройти трассу труднее, но все вынуждены повторять один и тот же манёвр. Что приобрёл игрок, кроме лишнего повода начать сначала?",
+"Различай лёгкость достижения цели и свободу выбирать, как играть. На крутом спуске у меня появился повод решать, где сбросить газ, когда тормозить и как перенести вес. Проверь, какие решения стали влиять на результат, какие способы прохождения исчезли и что сам игрок хочет попробовать в следующем заезде. Оставь ему выбор сложности, возможность её изменить и право закончить игру.",
+"Если для опытного игрока спуск открыл несколько интересных способов проехать, а новичок теперь не добирается до остальной трассы, как дать обоим возможность выбирать свою игру?"),
+("The value of resistance",
+"I asked for a harder track. I could fly through almost everything at full throttle. I wanted steep climbs and drops where I’d have to ride slowly and carefully. I once spent hours struggling with my favorite track in another game.",
+"Put a gate just before the finish line that opens for a split second. The track is harder now, but everyone has to repeat the same maneuver. What has the rider gained besides another reason to start over?",
+"Distinguish ease of reaching a goal from freedom to choose how to play. On a steep descent I have a reason to decide where to ease off the throttle, when to brake and how to shift my weight. Check which decisions now affect the outcome, which ways through have disappeared and what the rider wants to try on the next run. Let players choose the difficulty, change it and stop playing.",
+"If a descent gives an expert several interesting lines but cuts a beginner off from the rest of the track, how can both riders choose their own game?"),
+"Dec 25 discussion of motorcycle trials and the pleasure of a difficult track. The timed gate is a hypothetical challenge.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -421,7 +447,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.8.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.8.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.9.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.9.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -433,7 +459,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.8.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(version="0.9.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
