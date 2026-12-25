@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-25
+- Updated Model Before Output with task-dependent identifiability, coherent alternative states, absolute versus relative operations, tool-transfer fidelity, independent structural/functional/metric checks and stop conditions.
+- Synthesized the spatial, hidden-state, relative-edit and dial pilots, retaining negative results.
+- Added three non-image forward checks (ledger, software, causal analysis) and executable test artifacts; no new comparative efficacy claim.
+- Other five skills and previous reports unchanged.
+
 ## 0.3.1 — 2026-12-25
 - Evaluation-only release; unchanged six v0.3.0 skill texts.
 - Published repeat-failure stress pilot: 12 candidates, 24 screening responses, 36 exploratory responses, zero eligible repeated failures; primary effect not estimable.

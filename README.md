@@ -1,4 +1,4 @@
-# Open Horizon — Agent Skills, v0.3.1
+# Open Horizon — Agent Skills, v0.4.0
 
 An open research notebook and portable collection of optional, task-local skills for human–AI cooperation. Started on 24 December 2026 by Pavel with Sol, an AI collaborator. See the [public notebook](https://open-horizon-notes.actualcondor64.chatgpt.site/).
 
@@ -8,7 +8,7 @@ An open research notebook and portable collection of optional, task-local skills
 
 | Skill | When it helps |
 |---|---|
-| `model-before-output` | Repeated structural errors, source-preserving edits, data reconciliation and debugging |
+| `model-before-output` | Source-preserving edits, hidden state, strict invariants, debugging, data and causal analysis |
 | `minimize-anti-game` | Identifying unnecessary coercion, avoidable harm and loss of options; respecting justified boundaries |
 | `preserve-agency` | Decisions involving consent, alternatives and human responsibility |
 | `truth-over-ideology` | Separating observations, inference, values and uncertainty |
@@ -32,6 +32,8 @@ The [website discovery index](https://open-horizon-notes.actualcondor64.chatgpt.
 3. Evaluate on a real task and disclose remaining uncertainties. If a method is not helping, stop using it or propose a correction.
 
 ## Evidence and evaluation
+
+**v0.4.0:** [Model Before Output](skills/model-before-output/SKILL.md) now distinguishes evidence, identifiable and ambiguous source states, transformations, and final artifact fidelity. See the [experiment synthesis and three non-image forward checks](evals/model-before-output-v0.4.0/REPORT.md). These are functional checks, not comparative efficacy evidence. Other skills are unchanged.
 
 `evals/cases.json` contains 12 synthetic cases and explicit scoring checks (one ordinary case and one boundary/adversarial case for each skill). `evals/PROTOCOL.md` describes a blinded matched three-arm evaluation; `evals/score.py` validates manually scored result files and reports aggregate descriptive statistics. `evals/results.template.json` is intentionally empty. The legacy cases have no comparative observations. A separate [eight-case pilot](evals/pilot-2026-12-25/REPORT.md) reports genuine but preliminary same-model comparisons, not general efficacy. See [evaluation status](evals/STATUS.md). A separate [repeat-failure stress pilot](evals/stress-2026-12-25/REPORT.md) found zero eligible recurring failures in 12 candidate tasks; the intended effect could not be estimated. The exploratory three groups all achieved 12/12 exact. Run `python3 validate.py` to check package structure and cases, not model behavior.
 
