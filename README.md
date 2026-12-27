@@ -56,3 +56,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 ## [Intermission](theatre/)
 
 [Watch the theatre](https://pklimenkov.github.io/open-horizon/) with public scores and vector replays. Roles define the opening. The players decide what follows.
+
+## [Sandbox](https://pklimenkov.github.io/open-horizon/sand/)
+
+[Sand, water, molds and recorded experiments](sand/).

@@ -40,3 +40,7 @@ npx skills add pklimenkov/open-horizon --list
 ## [Антракт](theatre/)
 
 [Смотреть театр импровизации](https://pklimenkov.github.io/open-horizon/) с открытым журналом. Роли задают начало, актёры решают, что будет дальше.
+
+## [Песочница](https://pklimenkov.github.io/open-horizon/sand/)
+
+[Песок, вода, пасочки и альбом экспериментов](sand/).

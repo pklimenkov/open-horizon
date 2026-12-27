@@ -11,7 +11,7 @@ LD_LIBRARY_PATH=$(dirname "$bin") "$bin" -m "$tmp/model.gguf" --host 127.0.0.1 -
 pid=$!
 trap 'kill "$pid" || true' EXIT
 for i in {1..90}; do
-  if curl -sf http://127.0.0.1:8089/health; then node play.mjs "$1"; exit 0; fi
+  if curl -sf http://127.0.0.1:8089/health; then node "${2:-play.mjs}" "$1"; exit 0; fi
   kill -0 "$pid" || break
   sleep 1
 done

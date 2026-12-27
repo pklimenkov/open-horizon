@@ -1,0 +1,42 @@
+name: Песочница
+on:
+  schedule:
+    - cron: '47 3,9,15,21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sand-log
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Load public journal
+        run: |
+          git init -b sand-log log
+          git -C log remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git -C log ls-remote --exit-code origin refs/heads/sand-log; then
+            git -C log fetch --depth=1 origin sand-log
+            git -C log merge --ff-only FETCH_HEAD
+          fi
+      - name: Verify the physics and build a public replay
+        working-directory: sand
+        run: |
+          node test.mjs
+          bash ../theatre/rehearse.sh ../log build.mjs
+      - name: Publish album
+        working-directory: log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md album.json photos/
+          git commit -m "Publish sand studies from run $GITHUB_RUN_ID"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/sand-log
