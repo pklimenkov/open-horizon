@@ -51,7 +51,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## Philosophical dialogue corpus
 
-[Keep the Game Open — v0.11.0](philosophy/README.md): 35 bilingual discussion cards and 70 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
+[Keep the Game Open — v0.12.0](philosophy/README.md): 36 bilingual discussion cards and 72 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
 
 ## [Intermission](theatre/)
 
@@ -61,4 +61,4 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 [Sand, water, molds and recorded experiments](sand/).
 
-[OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[OH-P36 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)

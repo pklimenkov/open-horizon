@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.11.0 · 2026-12-27
+Pavel and Sol · Open Horizon · v0.12.0 · 2026-12-27
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -422,4 +422,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** A butterfly leaves pollen on a flower. I can leave behind a bridge and make sure others know how to repair it. Whether they know my name is a separate question. For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. I can go for a swim while you and your daughter add another tower to the castle. If the wave gets there first, you might be sad you never got to show her the arch. That might give you a reason to build another one. Or it might not.
 
 **Open question.** The tide will wash the castle away this evening. The bridge will stand for a hundred years. By tomorrow everyone will have forgotten who built either one. What would you enjoy building today?
+
+
+## OH-P36 — Ontological maturity
+*2026-12-27 · metaphor-and-value*
+
+**Proposal.** I see a path to wholeness in play. In first grade I wasn’t a seventh grader yet. Now I’m in seventh grade and I can calculate how much weight a bridge will bear. What became of the first grader who wanted to send an army of ants across it? For me, growing up means remembering the child in me and leaving that child free to play.
+
+**Challenge.** The engineer in me gladly lets the child into the sandbox. Yesterday the child figured out how to reinforce an arch with a twig. Today the child wants to spend the whole day floating a wood chip in a puddle. The engineer asks what we’re testing. What if we’re testing nothing? Does the child still get to play?
+
+**Working view.** The child, the engineer and the mischief-maker are names I give to different sides of myself. It helps me notice how they disagree and what they learn from one another. The mischief-maker brought a bucket of water. The engineer wondered whether the current would undermine the supports. Then the child floated the chip under the bridge. Suddenly we had a river. Sometimes I choose one move and still feel the loss of another. I’m responsible for the choice. For me, integrating these parts of myself begins when I can hear even the one I disagreed with today. A thinking being with a finite life can be whole now and still be in the process of becoming.
+
+**Open question.** When did you last let yourself do something just for the joy of playing? And when did you last let yourself stop even though the game was going wonderfully well?
 

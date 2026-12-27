@@ -1,4 +1,4 @@
-# Open Horizon — «Оставить игру открытой»: корпус бесед v0.11.0
+# Open Horizon — «Оставить игру открытой»: корпус бесед v0.12.0
 
 27.12.2026 · Павел — участник-человек; Сол — ИИ-собеседник.
 
@@ -6,10 +6,10 @@
 
 ## Что читать и передавать
 
-- [Корпус на русском](DIALOGUES.ru.md) — 35 дискуссионных карточек.
+- [Корпус на русском](DIALOGUES.ru.md) — 36 дискуссионных карточек.
 - [Корпус на английском](DIALOGUES.en.md) — те же карточки в редакторском переводе.
-- [cards.jsonl](cards.jsonl) — 35 двуязычных записей, удобные для обработки моделями.
-- [dialogue-examples.jsonl](dialogue-examples.jsonl) — 70 синтетических примеров диалога в формате сообщений user/assistant, по одному на тему и язык.
+- [cards.jsonl](cards.jsonl) — 36 двуязычных записей, удобные для обработки моделями.
+- [dialogue-examples.jsonl](dialogue-examples.jsonl) — 72 синтетических примеров диалога в формате сообщений user/assistant, по одному на тему и язык.
 - [Предыдущие философские заметки v0.1](NOTES-v0.1.ru.md) — историческая версия, сохранённая без изменений.
 - [Манифест](manifest.json) — версия, происхождение и контрольные суммы.
 - [Лицензия MIT](LICENSE) — для оригинальных материалов и кода.
@@ -30,4 +30,4 @@
 
 [Метод «Сначала модель»](https://github.com/pklimenkov/open-horizon/blob/main/skills/model-before-output/SKILL.md) · [Эксперименты](https://github.com/pklimenkov/open-horizon/blob/main/evals/model-before-output-v0.4.0/REPORT.md) · [Open Horizon](https://open-horizon-notes.actualcondor64.chatgpt.site/ru/).
 
-[OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[OH-P36 · Онтологическая взрослость](https://pklimenkov.github.io/open-horizon/36/) · [OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)

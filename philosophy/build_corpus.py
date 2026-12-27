@@ -466,6 +466,19 @@ add("OH-P35","2026-12-27","metaphor-and-value",["butterfly","impermanence","play
 "The tide will wash the castle away this evening. The bridge will stand for a hundred years. By tomorrow everyone will have forgotten who built either one. What would you enjoy building today?"),
 "Dec 27 discussion of finite play, the butterfly and the sandcastle. The contrast between two ways of greeting a moment is our reading of the Faust motif in OH-P34. The arch and bridge are thought experiments. The pollen image comes from Claude’s critique. Pavel clarified that the freedom concerns recognition and remembrance.")
 
+add("OH-P36","2026-12-27","metaphor-and-value",["play","maturity","integration","agency","finitude"],
+("Онтологическая взрослость",
+"Я вижу свой путь к целостности так — играя. В первом классе я еще не был семиклассником. Теперь я в седьмом и умею рассчитать, какую нагрузку выдержит мост. А тот, кому в первом классе хотелось пустить по нему целую армию муравьев, куда он делся? Для меня взрослеть — значит помнить в себе ребенка и оставлять ему свободу играть.",
+"Инженер во мне охотно пускает ребенка в песочницу. Вчера тот придумал, как укрепить арку веточкой. Сегодня он хочет весь день пускать по луже щепку. Инженер спрашивает, что мы этим проверяем. А если ничего? Его все еще пустят играть?",
+"Ребенком, инженером и хулиганом я называю разные стороны себя. Так мне легче заметить, как они спорят и чему учат друг друга. Хулиган притащил ведро воды, инженер задумался о подмыве опор, а ребенок вдруг пустил щепку под мост. У нас появилась река. Бывает и так, что я выбираю один ход и все еще жалею о другом. За выбор отвечаю я. Для меня интеграция подличностей начинается там, где я могу услышать даже того, с кем сегодня не согласился. Мыслящее существо в конечном бытии может быть целостным сейчас и оставаться незавершенным в своем становлении.",
+"Какой ход ты в последний раз позволил себе просто ради игры? А когда ты в последний раз позволил себе перестать играть, хотя игра отлично получалась?"),
+("Ontological maturity",
+"I see a path to wholeness in play. In first grade I wasn’t a seventh grader yet. Now I’m in seventh grade and I can calculate how much weight a bridge will bear. What became of the first grader who wanted to send an army of ants across it? For me, growing up means remembering the child in me and leaving that child free to play.",
+"The engineer in me gladly lets the child into the sandbox. Yesterday the child figured out how to reinforce an arch with a twig. Today the child wants to spend the whole day floating a wood chip in a puddle. The engineer asks what we’re testing. What if we’re testing nothing? Does the child still get to play?",
+"The child, the engineer and the mischief-maker are names I give to different sides of myself. It helps me notice how they disagree and what they learn from one another. The mischief-maker brought a bucket of water. The engineer wondered whether the current would undermine the supports. Then the child floated the chip under the bridge. Suddenly we had a river. Sometimes I choose one move and still feel the loss of another. I’m responsible for the choice. For me, integrating these parts of myself begins when I can hear even the one I disagreed with today. A thinking being with a finite life can be whole now and still be in the process of becoming.",
+"When did you last let yourself do something just for the joy of playing? And when did you last let yourself stop even though the game was going wonderfully well?"),
+"Dec 27 discussion of Pavel’s first-grader metaphor, play and the integration of subpersonalities. The voices and the river are a thought experiment. This is a philosophical proposal, not a clinical model or a claim about AI experience.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -486,7 +499,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.11.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.11.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.12.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.12.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -498,7 +511,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-27", version="0.11.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-27", version="0.12.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

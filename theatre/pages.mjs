@@ -31,7 +31,7 @@ $('sample').onclick=()=>{history.replaceState(null,'',location.pathname);openPla
 await openPlay()
 `
 const html=read('index.html').split('<dialog')[0]
- .replace(/<select id="records".*?<\/header>/,'<select id="records" aria-label="Архив пьес"></select><button id="sample">Обновить</button><a style="color:#eeb665" href="https://github.com/pklimenkov/open-horizon/tree/main/theatre">Как сыграть</a><a style="color:#9ad5c9" href="./sand/">Песочница ↗</a><a style="color:#9ad5c9" href="./sand/volume.html">Остров 3D</a><a style="color:#eeb665" href="./35/">OH-P35 🦋</a></div></header>')
+ .replace(/<select id="records".*?<\/header>/,'<select id="records" aria-label="Архив пьес"></select><button id="sample">Обновить</button><a style="color:#eeb665" href="https://github.com/pklimenkov/open-horizon/tree/main/theatre">Как сыграть</a><a style="color:#9ad5c9" href="./sand/">Песочница ↗</a><a style="color:#9ad5c9" href="./sand/volume.html">Остров 3D</a><a style="color:#eeb665" href="./35/">OH-P35 🦋</a><a style="color:#9ad5c9" href="./36/">OH-P36</a></div></header>')
  .replace('<button id="fork"','<button hidden id="fork"')
  .replace('<div class="row" id="again">','<div style="display:none" id="again">')
  .replace('id="status">','id="status">Читаю журнал…')
