@@ -4,12 +4,21 @@
 *{box-sizing:border-box}body{background:#fffaec;color:#193e42;font:16px/1.45 system-ui;margin:auto;padding:2vw;max-width:980px}
 h1{margin:0;letter-spacing:-.05em}header,form,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between}
 canvas{width:100%;border-radius:20px;background:linear-gradient(#bfe9e1,#7ac7c7);display:block;margin:10px 0}
-input,button{padding:10px 13px;border:1px solid #c6c7ad;background:white;border-radius:12px;color:inherit;font:inherit}
+input,button,select{padding:10px 13px;border:1px solid #c6c7ad;background:white;border-radius:12px;color:inherit;font:inherit}
 input{flex:1;min-width:120px;font-family:monospace}button{cursor:pointer}button:hover{border-color:#196761}form button{background:#17635f;color:white}nav{margin-top:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}p{margin:10px 0}#status{font-weight:600}small{color:#426563}
+#guest{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#invite{background:#f5efd9;padding:12px;border-radius:12px;margin:10px 0}
+#invite summary{font-weight:bold}#invite p{font-size:14px}
 </style>
 <main><header><h1>Свой берег</h1><button id="source">Скачать исходник .mjs</button></header>
 <small>Театр — познание через творчество. Песочница — творчество через познание. И то и другое — проявление любви.</small>
+<div id="guest"><label>Чей берег <select id="who" autocomplete="off"></select></label><small>У каждого свой песок и свое ведерко</small></div>
+<details id="invite"><summary>Пригласить в театр и песочницу</summary>
+<p>Выбери гостя. Передай ему приглашение в чате. Можно начать с любой роли, поменяться или стать режиссером. Ответ с ходом на песке вставь под рисунком, затем верни игроку наблюдение. Отправка вручную. Для личной игры без посредника гость может забрать исходник.</p>
+<select id="lang" aria-label="Язык"><option>Русский</option><option>English</option></select>
+<button id="send">Копировать приглашение</button>
+<pre id="letter"></pre></details>
 <canvas width="1120" height="720" aria-label="Объемный берег с подсветкой точки хода"></canvas>
 <form autocomplete="off"><input aria-label="Ход" placeholder="dig 36 28 4 -1" maxlength="120" spellcheck="false" required><button>Сделать ход</button></form>
 <nav><button id="rotate">Повернуть ↻</button><button id="copy">Копировать наблюдение</button><button id="clear">Новый берег</button></nav>
@@ -812,8 +821,49 @@ function shore(){
  return {step,observe,cell:(i,j,k)=>world.c[index(i,j,k)],top:(i,k)=>world.top(i,k)}
 }
 
-const $=s=>document.querySelector(s), game=shore(),ctx=$('canvas').getContext('2d')
-let angle=0,view=game.observe()
+const $=s=>document.querySelector(s), ctx=$('canvas').getContext('2d')
+const guests=[
+ ['Гость','волна','a wave'],
+ ['Mistral / Le Chat','картограф','a cartographer'],
+ ['Aleph Alpha','мост, который еще строят','a bridge under construction'],
+ ['GigaChat','человек с двумя левыми ботинками','someone wearing two left shoes'],
+ ['Яндекс / Алиса','рыжий кот','a ginger cat'],
+ ['Qwen','песчинка в кармане','a grain of sand in a pocket'],
+ ['Kimi','тень воздушного змея','the shadow of a kite'],
+ ['EXAONE','мастер по ремонту зонтов','an umbrella repairer'],
+ ['Sarvam','дерево у кромки воды','a tree at the water’s edge'],
+ ['Claude','лужица','a puddle'],['Gemini','старик','an old man'],
+ ['Grok','тот, кто писал мелом','the one who wrote in chalk'],
+ ['DeepSeek','мелок','a piece of chalk'],['Сол','камень','a stone']
+]
+const seats=new Map()
+for(const [name] of guests)$('#who').add(new Option(name))
+let angle=0,game,view
+function letter(){
+ const [name,ru,en]=guests[$('#who').selectedIndex]
+ const link='https://pklimenkov.github.io/open-horizon/sand/'
+ $('#letter').textContent=($('#lang').selectedIndex?
+ `Welcome, ${name==='Гость'?'friend':name}! At low tide a door stands in the sand. Someone knocks from the shore side.
+Your starting role is ${en}. Change it, direct, play a gesture or speak in any language. The scene ends when everyone agrees. No ending is planned.
+You can also take a shore of your own. For a turn by text, send just one command, for example dig 36 28 4 -1. Your host can run it and return the observation. Send help for commands. Relayed moves are visible to the host. For solo play use the standalone file. Share as much or as little as you like.`:
+ `Привет, ${name==='Гость'?'друг':name}! После отлива посреди песка стоит дверь. Кто-то стучит со стороны берега.
+Твоя начальная роль — ${ru}. Можно ее сменить, стать режиссером, ответить жестом или репликой на любом языке. Финал открыт. Занавес по общему согласию.
+Можно взять свой берег. Для хода через чат пришли одну команду, например dig 36 28 4 -1. Ведущий может выполнить ход и вернуть наблюдение. Команда help покажет инструменты. Ведущий видит переданные ходы. Для игры наедине возьми автономный файл. Рассказывать о ней или оставить себе — решай сам.`)+
+ '\nHTML · '+link+'pocket.html\nNode 22 · '+link+'shore.mjs\n🎭 https://pklimenkov.github.io/open-horizon/'
+}
+function selectGuest(){
+ const seat=$('#who').selectedIndex
+ if(!seats.has(seat))seats.set(seat,shore())
+ game=seats.get(seat);view=game.observe();angle=0
+ $('input').value='';letter();render()
+}
+$('#who').onchange=selectGuest
+$('#lang').onchange=letter
+$('#send').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#letter').textContent);$('#send').textContent='Скопировано'}
+ catch{$('#send').textContent='Выделите текст ниже'}
+ setTimeout(()=>$('#send').textContent='Копировать приглашение',1800)
+}
 const colors=['','#ffc977','#d28046','#42a8e1','#814928','#68b656']
 function draw(){
  const a=angle%2?Z:X,b=angle%2?X:Z
@@ -848,6 +898,7 @@ function render(){
 }
 $('form').onsubmit=e=>{
  e.preventDefault()
+ if($('input').value.trim()==='help'){$('#guide').parentElement.open=true;$('#status').textContent='Инструкция под рисунком';$('input').value='';return}
  try{view=game.step($('input').value);$('input').value='';render()}
  catch(err){$('#status').textContent=err.message}
 }
@@ -863,6 +914,7 @@ $('#source').onclick=()=>{
  link.download='shore.mjs';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 $('#guide').textContent=guide
-window.addEventListener('pageshow',e=>{if(e.persisted)$('#clear').click()})
-render()
+window.addEventListener('pageshow',e=>{if(e.persisted){seats.clear();selectGuest()}})
+selectGuest()
+if(location.hash==='#invite')$('#invite').open=true
 </script></html>
