@@ -1,3 +1,4 @@
+import {cast} from './bucket.mjs'
 export const X=72,Z=56,Y=44,L=X*Z,N=L*Y
 export const index=(x,y,z)=>x+z*X+y*L
 export const inBox=(x,y,z)=>x>=0&&x<X&&y>=0&&y<Y&&z>=0&&z<Z
@@ -5,7 +6,7 @@ export const shapes=['tower','arch','dome','star','spire','wall']
 export const names={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',dome:'Куличик',star:'Звезда',spire:'Шпиль',wall:'Стена'}
 export class Sand {
  constructor(data){
-  this.c=new Uint8Array(N);this.s=new Uint8Array(N);this.seed=17
+  this.c=new Uint8Array(N);this.s=new Uint8Array(N);this.seed=17;this.seen=new Uint8Array(L);this.queue=new Int32Array(L)
   if(data)this.load(data)
   else this.c.fill(1,0,L*8)
  }
@@ -30,7 +31,9 @@ export class Sand {
  }
  rng(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
  top(x,z){let y=Y;while(y&&!this.c[index(x,y-1,z)])y--;return y}
- apply({x,y,z,tool,r,turn=0}){
+ capacity(tool,r,turn=0){return this.apply({tool,x:36,y:0,z:28,r,turn},true)}
+ apply({x,y,z,tool,r,turn=0,load},measure=false){
+  const sites=[]
   if(![x,y,z,r,turn].every(Number.isInteger)||!inBox(x,y,z)||r<1||r>7||!Object.hasOwn(names,tool))throw Error('Bad tool')
   const mold=shapes.includes(tool),a=mold?r*3:r
   for(let j=Math.max(0,y-(mold?0:r));j<=Math.min(Y-1,y+a);j++)
@@ -46,12 +49,50 @@ export class Sand {
      if(tool==='star')yes=b<=2&&d<=r*(1.1+.44*Math.cos(Math.atan2(u,v)*5))
      if(!yes)continue
      const k=index(i,j,h),t=this.c[k]
-     if(mold)this.c[k]=2
+     if(mold)sites.push(k)
      else if(tool==='dig')this.c[k]=0
      else if(tool==='break'||tool==='sun'){if(t===2)this.c[k]=1;else if(tool==='sun'&&t===3)this.c[k]=0}
      else if(tool==='water'){if(t===1)this.c[k]=2;else if(!t)this.c[k]=3}
      else if(!t||t===3)this.c[k]=tool==='wet'||t===3?2:1
     }
+  if(measure)return sites.length
+  if(mold)return cast(this.c,sites,[1,X],load)
+ }
+ // Check each connected horizontal layer before transmitting its weight.
+ // A thin ledge cannot carry an arbitrarily wide wall. Test the centroid
+ // against support spans in four directions, then check contact area.
+ fracture(base){
+  const {c,s,seen,queue}=this
+  seen.fill(0)
+  let cracked=false
+  for(let i=0;i<L;i++){
+   if(seen[i]||c[base+i]!==2)continue
+   let length=1,sx=0,sz=0,contacts=0
+   let xmin=X,xmax=-1,zmin=Z,zmax=-1,umin=X+Z,umax=-1,vmin=X,vmax=-Z
+   queue[0]=i;seen[i]=1
+   for(let j=0;j<length;j++){
+    const p=queue[j],x=p%X,z=Math.floor(p/X)
+    sx+=x;sz+=z
+    if(s[base+p]){
+     contacts++
+     xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);zmin=Math.min(zmin,z);zmax=Math.max(zmax,z)
+     umin=Math.min(umin,x+z);umax=Math.max(umax,x+z);vmin=Math.min(vmin,x-z);vmax=Math.max(vmax,x-z)
+    }
+    for(const d of [-1,1,-X,X]){
+     if(d===-1&&!x||d===1&&x===X-1)continue
+     const q=p+d
+     if(q<0||q>=L||seen[q]||c[base+q]!==2)continue
+     queue[length++]=q;seen[q]=1
+    }
+   }
+   const x=sx/length,z=sz/length
+   if(contacts*5>=length&&x>=xmin-.5&&x<=xmax+.5&&z>=zmin-.5&&z<=zmax+.5&&x+z>=umin-1&&x+z<=umax+1&&x-z>=vmin-1&&x-z<=vmax+1)continue
+   for(let j=0;j<length;j++){
+    const k=base+queue[j]
+    if(!s[k]){c[k]=1;cracked=true}
+   }
+  }
+  return cracked
  }
  tick(){
   const c=this.c,s=this.s
@@ -64,6 +105,7 @@ export class Sand {
     if(c[i]===2)damp=true
     if(c[i]===1||c[i]===2)s[i]=!y?10:s[i-L]?(c[i-L]===1?10:s[i-L]):0
    }
+   if(damp&&y&&this.fracture(start))change=true
    if(damp)for(const dir of [1,-1]){
     for(let a=0;a<L;a++){
      const k=start+(dir===1?a:L-1-a)

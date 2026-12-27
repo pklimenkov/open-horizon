@@ -1,3 +1,4 @@
+import {bucket} from './bucket-ui.js'
 import {World,W,H,tools,molds,beach,weather,duration} from './world.mjs'
 import {paint} from './paint.js'
 import {icon} from './art.js'
@@ -7,27 +8,29 @@ const hints={dry:'Зажмите, чтобы насыпать горку. Сух
 let own=beach(),w=own,tool='dry',hover,held,paused=false,frame=0,dirty=true,ticks=0,version=0,cloud=false
 let album,selected,storm=null,age=0,automatic=true,nextRain=9800
 const undo=[]
+const pail=bucket('oh-2d-pail',()=>own.capacity(tool,+$('radius').value),msg=>$('note').textContent=msg)
 const storage='open-horizon-sand-v1'
 try{const data=localStorage.getItem(storage);if(data)own.restore(JSON.parse(data))}catch{}
 function save(){try{localStorage.setItem(storage,JSON.stringify(own.save()))}catch{$('note').textContent='Браузер не смог сохранить берег.'}}
 window.addEventListener('pagehide',save)
-function remember(){undo.push(own.save());if(undo.length>24)undo.shift();$('undo').disabled=false}
+function remember(){undo.push([own.save(),pail.read()]);if(undo.length>24)undo.shift();$('undo').disabled=false}
 function note(){$('note').textContent=hints[tool]||'Поставьте формочку одним касанием. На весу пасочка упадёт.'}
 for(const [id,name] of Object.entries(tools)){
  const b=document.createElement('button')
  b.innerHTML=icon(id)+name
- b.onclick=()=>{tool=id;for(const btn of $('tools').children)btn.classList.toggle('on',b===btn);note()}
+ b.onclick=()=>{tool=id;for(const btn of $('tools').children)btn.classList.toggle('on',b===btn);note();pail.select(molds.includes(tool))}
  $('tools').append(b)
 }
 $('tools').firstChild.click();$('undo').disabled=true
-$('radius').oninput=()=>$('size').value=$('radius').value
+$('radius').oninput=()=>{$('size').value=$('radius').value;pail.show()}
 function point(e){
  const b=canvas.getBoundingClientRect()
  return {tool,x:Math.max(0,Math.min(W-1,Math.floor((e.clientX-b.left)*W/b.width))),y:Math.max(0,Math.min(H-1,Math.floor((e.clientY-b.top)*H/b.height))),r:+$('radius').value}
 }
-function splash(a){w.apply(a);ticks=250;dirty=true}
+function splash(a){if(molds.includes(a.tool))pail.result(w.apply({...a,load:pail.read()}));else w.apply(a);ticks=250;dirty=true}
 canvas.onpointerdown=e=>{
  if(cloud||held||e.button!==0)return
+ if(molds.includes(tool)&&!pail.ready())return
  remember();canvas.setPointerCapture(e.pointerId);held=e.pointerId
  hover=point(e);splash(hover)
 }
@@ -60,7 +63,7 @@ $('weather').onchange=e=>{
  e.target.selectedIndex=0
 }
 function replace(world){storm=null;remember();w=own=world;dirty=true;ticks=120;save()}
-$('undo').onclick=()=>{storm=null;own.restore(undo.pop());dirty=true;ticks=0;save();$('undo').disabled=!undo.length}
+$('undo').onclick=()=>{storm=null;const [data,b]=undo.pop();own.restore(data);pail.restore(b);dirty=true;ticks=0;save();$('undo').disabled=!undo.length}
 $('flat').onclick=()=>replace(new World())
 $('start').onclick=()=>replace(beach())
 $('save').onclick=()=>{paint(ctx,w,null,frame);const a=document.createElement('a');a.href=canvas.toDataURL();a.download='Берег-'+(cloud?selected:'мой')+'.png';a.click();dirty=true}
@@ -78,7 +81,7 @@ function draw(time){
    const {kind}=storm
    for(let j=0;j<2;j++)weather(w,kind,storm.i++)
    dirty=true;ticks=160
-   if(storm.i>=duration[kind]){storm=null;note()}
+   if(storm.i>=duration[kind]){storm=null;note();pail.select(molds.includes(tool))}
   }else if(ticks>0){
    for(let j=0;j<2;j++)if(!w.tick()){ticks=0;break}
    dirty=true;ticks=Math.max(0,ticks-1)
@@ -91,10 +94,10 @@ requestAnimationFrame(draw)
 function mode(v){
  version++;cloud=v;hover=null;dirty=true
  for(const id of ['tools','actions'])$(id).hidden=v
- $('cloud').hidden=!v;$('mine').classList.toggle('on',!v);$('watch').classList.toggle('on',v)
+ pail.select(!v&&molds.includes(tool));$('cloud').hidden=!v;$('mine').classList.toggle('on',!v);$('watch').classList.toggle('on',v)
  $('fork').disabled=$('replay').disabled=true
 }
-$('mine').onclick=()=>{mode(false);w=own;note()}
+$('mine').onclick=()=>{mode(false);w=own;note();pail.select(molds.includes(tool))}
 $('fork').onclick=()=>{const copy=new World(w.save());$('mine').click();replace(copy)}
 function photo(i){
  version++;hover=null;const item=album.photos[i];selected=item.number

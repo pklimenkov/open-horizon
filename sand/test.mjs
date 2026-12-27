@@ -2,7 +2,7 @@ import {World,W,H,beach} from '../docs/sand/world.mjs'
 import assert from 'node:assert/strict'
 const w=new World(),count=(w,t)=>w.cells.filter(x=>x===t).length
 const stroke=(tool,x,y,r=6)=>w.apply({tool,x,y,r})
-stroke('tower',160,60)
+w.cells.fill(0);w.cells.fill(1,120*W);stroke('tower',160,119)
 const initial=count(w,2);w.settle()
 assert.equal(count(w,2),initial)
 assert(w.surface(160)>62&&w.surface(160)<90)
@@ -57,3 +57,40 @@ for(let k=84;k<bytes.byteLength;k+=50){
 }
 for(const v of edges.values())assert.deepEqual(v,[2,0])
 console.log('STL paired edges',edges.size)
+import {batch} from '../docs/sand/bucket.mjs'
+const wall={tool:'wall',x:36,y:8,z:28,r:5}
+const tower=new Sand(),cap3=tower.capacity('wall',5)
+function pour(s,fill=100,sticky=false,moist=true){
+ const load=batch(cap3,fill,moist,sticky)
+ const result=s.apply({...wall,load})
+ assert.equal(result.placed+result.wet+result.dry,load.wet+load.dry)
+ s.settle()
+ return result
+}
+const filled=pour(tower)
+assert.equal(filled.stuck,0)
+assert(filled.sticky)
+assert.equal(filled.placed,cap3)
+assert.equal(tower.c.filter(t=>t===2).length,cap3)
+const narrow=new Sand()
+for(let z=18;z<39;z++)for(let x=14;x<59;x++)if(x!==36)
+ for(let y=0;y<8;y++)narrow.c[index(x,y,z)]=0
+pour(narrow)
+assert(narrow.c.filter(t=>t===2).length<cap3/2)
+const half=new Sand(),damaged=new Sand(),loose=new Sand()
+const partial=pour(half,50),stuck=pour(damaged,100,true)
+pour(loose,100,false,false)
+assert(half.top(36,28)<tower.top(36,28))
+assert(stuck.stuck>0&&stuck.stuck===stuck.wet)
+assert(loose.top(36,28)<tower.top(36,28))
+const good=tower.c.filter(t=>t===2).length
+tower.apply({tool:'dig',r:7,x:32,y:7,z:28});tower.settle()
+assert(tower.c.filter(t=>t===2).length<good*.65)
+console.log({cap3,partial,stuck,afterDig:tower.c.filter(t=>t===2).length})
+for(const sticky of [true,false]){
+ const z=new World();z.cells.fill(0);z.cells.fill(1,120*W)
+ const capacity=z.capacity('dome',6)
+ const r=z.apply({tool:'dome',x:100,y:119,r:6,load:batch(capacity,100,true,sticky)})
+ assert.equal(r.wet+r.placed,capacity)
+ assert.equal(r.stuck>0,sticky)
+}

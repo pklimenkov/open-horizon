@@ -1,3 +1,4 @@
+import {bucket} from './bucket-ui.js'
 import * as T from './three.js'
 import {X,Y,Z,L,Sand,school,names,shapes,inBox} from './volume.mjs'
 import {stl,faces} from './mesh.mjs'
@@ -26,9 +27,10 @@ let w=school()
 try{if(localStorage.getItem(key))w=new Sand(JSON.parse(localStorage.getItem(key)))}catch{}
 let own=w,watch=false,angle=.56,tilt=.56,zoom=1,tool='wet',turn=0,orbit=false,held,dirty=true,steps=0,cloud=null,age=0,auto=true
 const history=[]
+const pail=bucket('oh-3d-pail',()=>own.capacity(tool,+$('size').value,turn),say)
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(own.save()))}catch{say('Не удалось сохранить остров в браузере.')}}
 window.addEventListener('pagehide',save)
-function remember(){history.push(w.save());if(history.length>18)history.shift();$('undo').disabled=false}
+function remember(){history.push([w.save(),pail.read()]);if(history.length>18)history.shift();$('undo').disabled=false}
 function reset(v){remember();w=own=v;dirty=true;steps=0;cloud=null;save()}
 function draw(){renderer.render(scene,camera)}
 function look(){
@@ -69,7 +71,7 @@ function pick(e){
  if(!inBox(x,y,z))return
  return {tool,x,y,z,r:+$('size').value,turn}
 }
-function act(m){w.apply(m);dirty=true;steps=95}
+function act(m){if(shapes.includes(m.tool))pail.result(w.apply({...m,load:pail.read()}));else w.apply(m);dirty=true;steps=95}
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointerdown=e=>{
  if(held)return
@@ -77,7 +79,7 @@ canvas.onpointerdown=e=>{
  const spin=orbit||watch||e.button===2||e.shiftKey
  held={spin,x:e.clientX,y:e.clientY,id:e.pointerId}
  marker.visible=false
- if(!spin){remember();const m=pick(e);if(m)act(m)}
+ if(!spin){const m=pick(e);if(m&&(!shapes.includes(tool)||pail.ready())){remember();act(m)}}
 }
 canvas.onpointermove=e=>{
  if(held){
@@ -100,14 +102,14 @@ $('right').onclick=()=>{angle+=Math.PI/4;look()}
 $('above').onclick=()=>{tilt=1.569;angle=0;look()}
 $('home').onclick=()=>{angle=.56;tilt=.56;zoom=1;look()}
 $('undo').disabled=true
-$('undo').onclick=()=>{w.load(history.pop());$('undo').disabled=!history.length;dirty=true;steps=0;cloud=null;save()}
+$('undo').onclick=()=>{const [data,b]=history.pop();w.load(data);pail.restore(b);$('undo').disabled=!history.length;dirty=true;steps=0;cloud=null;save()}
 $('flat').onclick=()=>reset(new Sand())
 $('school').onclick=()=>reset(school())
 $('turn').onclick=()=>{turn=1-turn;$('turn').textContent='Форма '+(turn?'↕':'↔')}
-$('size').oninput=()=>$('r').value=$('size').value
+$('size').oninput=()=>{$('r').value=$('size').value;pail.show()}
 function mode(spin){
  watch=false;marker.visible=false;w=own;dirty=true;orbit=spin
- $('album').hidden=true;$('tools').hidden=$('actions').hidden=false
+ pail.select(!spin&&shapes.includes(tool));$('album').hidden=true;$('tools').hidden=$('actions').hidden=false
  for(const name of ['build','rotate','agents'])$(name).classList.toggle('on',name===(spin?'rotate':'build'))
  say(spin?'Потяните остров, чтобы осмотреть его со всех сторон.':'Правая кнопка вращает остров. Колесо приближает. Левой кнопкой можно строить и копать.')
 }
@@ -115,7 +117,7 @@ $('rotate').onclick=()=>mode(true);$('build').onclick=()=>mode(false)
 for(const [id,name] of Object.entries(names)){
  const b=document.createElement('button')
  b.innerHTML=icon(id==='wall'?'arch':id==='spire'?'tower':id)+name
- b.onclick=()=>{mode(false);tool=id;for(const btn of $('tools').children)btn.classList.toggle('on',b===btn)}
+ b.onclick=()=>{tool=id;mode(false);pail.select(shapes.includes(tool));for(const btn of $('tools').children)btn.classList.toggle('on',b===btn)}
  $('tools').append(b)
 }
 $('tools').children[1].click()
@@ -145,7 +147,7 @@ $('photos').onchange=$('after').onclick=()=>photo('after')
 $('before').onclick=()=>photo('before')
 $('fork').onclick=()=>{const v=new Sand(w.save());mode(false);reset(v)}
 $('agents').onclick=async()=>{
- watch=true;marker.visible=false;say('Загрузка…')
+ pail.select(false);watch=true;marker.visible=false;say('Загрузка…')
  $('tools').hidden=$('actions').hidden=true
  for(const name of ['build','rotate','agents'])$(name).classList.toggle('on',name==='agents')
  try{

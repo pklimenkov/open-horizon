@@ -1,3 +1,4 @@
+import {cast} from './bucket.mjs'
 // The browser, the replay and the headless players share this simulation.
 export const W=320,H=144,N=W*H
 export const tools={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',star:'Звезда',dome:'Куличик'}
@@ -38,14 +39,19 @@ export class World{
     if(inside)visit(i+j*W,i,j)
    }
  }
+ capacity(tool,r){let n=0;this.mask({tool,r,x:160,y:H-1},()=>n++);return n}
  apply(a){
   if(!valid(a))throw Error('Недопустимый ход')
   const c=this.cells
+  if(molds.includes(a.tool)){
+   const sites=[]
+   this.mask(a,k=>sites.push(k))
+   return cast(c,sites.reverse(),[1],a.load)
+  }
   this.mask(a,(k,x,y)=>{
    if(a.tool==='dig')c[k]=0
    else if(a.tool==='break'){if(c[k]===2)c[k]=1}
    else if(a.tool==='sun'){if(c[k]===2)c[k]=1;else if(c[k]===3)c[k]=0}
-   else if(molds.includes(a.tool))c[k]=2
    else if(a.tool==='water'){if(c[k]===1)c[k]=2;else if(!c[k])c[k]=3}
    else if(!c[k]||c[k]===3)c[k]=a.tool==='wet'||c[k]===3?2:1
   })
@@ -54,6 +60,7 @@ export class World{
   const c=this.cells,s=this.support
   // Damp grains carry vertical loads and bridge at most 20 grains laterally.
   // Compute from the floor up. Unsupported chunks fall together.
+  let changed=false
   s.fill(0)
   for(let y=H-1;y>=0;y--){
    const row=y*W
@@ -63,11 +70,22 @@ export class World{
     if(c[k]!==2)continue
     wet=true
     if(y===H-1||s[k+W])s[k]=c[k+W]===2?s[k+W]:21
-    if(k>row&&s[k-1]>1)s[k]=Math.max(s[k],s[k-1]-1)
+
+   }
+   if(wet){
+    for(let k=row;k<row+W;){
+     if(c[k]!==2){k++;continue}
+     const first=k
+     let left=Infinity,right=-1,n=0
+     while(k<row+W&&c[k]===2){if(s[k]){left=Math.min(left,k);right=k;n++}k++}
+     const center=(first+k-1)/2
+     if(center<left-.5||center>right+.5||n*5<k-first)
+      for(let j=first;j<k;j++)if(!s[j]){c[j]=1;changed=true}
+    }
+    for(let k=row+1;k<row+W;k++)if(c[k]===2&&s[k-1]>1)s[k]=Math.max(s[k],s[k-1]-1)
    }
    if(wet)for(let k=row+W-2;k>=row;k--)if(c[k]===2&&s[k+1]>1)s[k]=Math.max(s[k],s[k+1]-1)
   }
-  let changed=false
   for(let y=H-1;y>=0;y--){
    const step=this.random()<.5?1:-1
    for(let x=step===1?0:W-1;x>=0&&x<W;x+=step){
