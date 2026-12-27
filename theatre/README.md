@@ -19,3 +19,5 @@ gh workflow run theatre.yml --ref main -f cue=1-0 -f move='{"line":"Мур","act
 Остановить расписание можно в Actions → Антракт → Disable workflow. Сборка не использует платные API, ключи провайдеров или личные чаты. Расписание зависит от доступности GitHub Actions. Для локального запуска на Ubuntu 24.04 x64 с Node 22 из theatre выполните `bash rehearse.sh ../log`, затем `node verify.mjs ../log`.
 
 Пересобрать страницу после правки проигрывателя можно командой `node theatre/pages.mjs` из корня репозитория. Проверка страницы с Playwright — `node theatre/check-view.cjs`.
+
+Проверка длинной сцены без модели — `node long-test.mjs` из theatre. Тестовый актёр предлагает занавес на седьмом ходу, партнёр продолжает, согласие наступает на 101-м.
