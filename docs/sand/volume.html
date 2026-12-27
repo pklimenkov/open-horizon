@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Остров 3D · Open Horizon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e8;color:#193e42;font:16px/1.4 system-ui,sans-serif}
+main{width:min(1120px,95vw);margin:auto;padding:20px 0}
+header,nav,.row,.foot,.brush{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.foot{justify-content:space-between}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1.3px;margin:0;font-weight:850}h1 span{color:#df613d}
+a{color:inherit;text-underline-offset:4px}small,.foot{font-size:14px}
+button,input,select{font:inherit;color:inherit}button,select{border:1px solid #d5d4bd;background:#fffcf4;cursor:pointer;padding:9px 13px;border-radius:12px;font-weight:650;transition:background .15s}
+button:hover{background:#ffedc8}button.on{color:white;background:#17635f;border-color:#17635f}
+button:disabled{opacity:.42;cursor:default}
+.scene{position:relative;margin:15px 0 12px;border-radius:20px;overflow:hidden;background:#85d7df;box-shadow:0 3px 0 #492b101f}
+canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+nav{gap:5px;background:#ece9d9;padding:4px;border-radius:15px}nav button{border:0;background:none;font-size:14px}
+#tools{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+#tools button{padding:9px 1px 7px;font-size:14px;box-shadow:0 2px 0 #0001}
+svg{display:block;margin:auto auto 4px;width:36px;height:34px;overflow:visible}
+.foot{margin:13px 0}#note{flex:1;min-width:200px}#tools .on svg{filter:drop-shadow(0 2px 2px #0003)}
+input{accent-color:#17635f;max-width:22vw}.brush{font-weight:600;gap:8px}#actions{justify-content:space-between;font-size:14px}
+#log{margin-top:16px;max-height:210px;overflow:auto;line-height:1.75}#log p{margin:0;border-bottom:1px solid #ddd6bf;padding:6px}
+[hidden]{display:none!important}
+@media(max-width:750px){#tools{grid-template-columns:repeat(5,1fr)}main{padding:12px 0}header,.row,.foot,nav{gap:6px}button,nav button{padding:8px;font-size:13px}.scene{border-radius:11px}#tools button{font-size:12px}svg{height:27px}.foot{font-size:13px}}
+</style>
+<style>
+#tools{grid-template-columns:repeat(6,1fr)}#tools button{display:flex;align-items:center;justify-content:center;gap:8px}#tools svg{margin:0;width:29px;height:29px}
+#view{height:clamp(360px,55vh,630px);background:linear-gradient(#8adadf,#60c9d0);image-rendering:auto}
+#compass{position:absolute;right:10px;bottom:10px;display:flex;gap:5px}
+#compass button{background:#fffcf4e3}
+@media(max-width:700px){#tools{grid-template-columns:repeat(3,1fr)}#tools button{gap:4px}#tools svg{width:24px}}
+</style>
+<main><header><h1>Остров<span> 3D</span></h1>
+<nav><button class="on" id="build">Строить</button><button id="rotate">Вращать</button><button id="agents">Альбом</button></nav>
+<a href="./">К разрезу ↗</a></header>
+<div class="scene"><canvas id="view"></canvas><div id="compass"><button id="left">↶ 45°</button><button id="right">↷ 45°</button><button id="above">Сверху</button><button id="home">Домой</button></div></div>
+<div class="row" id="actions"><label class="brush">Размер <input type="range" id="size" min="1" max="7" value="4"><output id="r">4</output></label>
+<div class="row"><button id="turn">Форма ↻</button><button id="undo">Назад</button><button id="flat">Ровный берег</button><button id="school">Школа</button>
+<select id="weather" aria-label="Погода"><option value="">Погода</option><option value="rain">Дождик</option><option value="storm">Ливень</option><option value="off">Без осадков</option><option value="auto">По воле случая</option></select></div></div>
+<div id="tools"></div>
+<div id="album" hidden class="row"><select id="photos" aria-label="Ход"></select><button id="before">До</button><button id="after">После</button><button id="fork">Продолжить у себя</button></div>
+<div class="foot"><span id="note">Загружаем остров…</span><button id="export">Скачать STL</button></div>
+</main><script type="module" src="island.js"></script></html>

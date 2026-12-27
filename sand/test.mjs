@@ -29,3 +29,20 @@ for(const kind of ['rain','storm']){
  if(kind==='rain')assert(z.surface(160)<75)
  else assert(z.surface(160)>100)
 }
+import {school,Sand,index} from '../docs/sand/volume.mjs'
+import {stl} from '../docs/sand/mesh.mjs'
+const island=school(),original=island.save()
+assert(island.top(36,24)>38)
+assert.equal(island.c[index(36,10,39)],0)
+assert.equal(island.c[index(36,21,39)],2)
+const bytes=stl(island)
+assert.equal(bytes.byteLength,84+new DataView(bytes).getUint32(80,true)*50)
+island.apply({tool:'dig',x:19,y:15,z:16,r:6})
+island.settle()
+assert.notDeepEqual(island.save(),original)
+const flooded=new Sand(original)
+for(let i=0;i<195;i++)flooded.rain(true,i)
+flooded.settle(90)
+console.log('After 3D storm',flooded.top(36,24))
+assert(flooded.top(36,24)<25)
+console.log('Volume physics passed')

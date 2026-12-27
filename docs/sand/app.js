@@ -115,7 +115,7 @@ async function loadAlbum(){
    const item=data.photos[i],p=document.createElement('p'),b=document.createElement('button')
    b.textContent='№ '+item.number+' · '+(item.weather==='rain'?'Дождик':item.weather?'Ливень':tools[item.move.tool])
    b.onclick=()=>photo(i)
-   p.append(b,'  '+item.idea+' · '+item.model+' · '+new Date(item.at).toLocaleString('ru'))
+   p.append(b,'  '+item.idea+' · '+(item.changed==null?'':item.changed+' ячеек · ')+item.model+' · '+new Date(item.at).toLocaleString('ru'))
    $('log').append(p)
   }
   photo(data.photos.length-1)
