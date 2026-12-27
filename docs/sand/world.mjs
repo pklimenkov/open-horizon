@@ -1,7 +1,8 @@
+import {Loads} from './load.mjs'
 import {cast} from './bucket.mjs'
 // The browser, the replay and the headless players share this simulation.
 export const W=320,H=144,N=W*H
-export const tools={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',star:'Звезда',dome:'Куличик'}
+export const tools={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',star:'Звезда',dome:'Куличик',twig:'Ветка',leaf:'Лист'}
 export const molds=['tower','arch','star','dome']
 export function valid(a){
  return a&&Object.hasOwn(tools,a.tool)&&Number.isInteger(a.x)&&a.x>=0&&a.x<W&&Number.isInteger(a.y)&&a.y>=0&&a.y<H&&Number.isInteger(a.r)&&a.r>=2&&a.r<=12
@@ -9,7 +10,7 @@ export function valid(a){
 const heights=y=>Math.round(119+2*Math.cos(y/16)+3*Math.sin(y/38))
 export class World{
  constructor(data){
-  this.cells=new Uint8Array(N)
+  this.loads=new Loads(W,1,H,true);this.cells=new Uint8Array(N)
   this.support=new Uint8Array(N)
   this.seed=143
   if(data)this.restore(data)
@@ -17,19 +18,21 @@ export class World{
  }
  save(){return {seed:this.seed,rows:Array.from({length:H},(_,y)=>this.cells.subarray(y*W,y*W+W).join(''))}}
  restore({seed,rows}){
-  if(!Number.isInteger(seed)||!Array.isArray(rows)||rows.length!==H||rows.some(r=>typeof r!=='string'||!/^[0123]{320}$/.test(r)))throw Error('Повреждённая запись')
-  this.seed=seed;this.cells.set(rows.join('').split(''))
+  if(!Number.isInteger(seed)||!Array.isArray(rows)||rows.length!==H||rows.some(r=>typeof r!=='string'||!/^[012345]{320}$/.test(r)))throw Error('Повреждённая запись')
+  this.stats=null;this.seed=seed;this.cells.set(rows.join('').split(''))
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
- surface(x){let y=0;while(y<H&&![1,2].includes(this.cells[x+W*y]))y++;return y}
+ surface(x){let y=0;while(y<H&&![1,2,4,5].includes(this.cells[x+W*y]))y++;return y}
  mask({tool,x,y,r},visit){
   const mold=molds.includes(tool),s=r/6
-  const area=mold?Math.ceil(43*s):r
+  const area=mold?Math.ceil(43*s):tool==="twig"||tool==="leaf"?r*4:r
   for(let j=Math.max(0,y-area);j<=Math.min(H-1,y+(mold?0:r));j++)
    for(let i=Math.max(0,x-area);i<=Math.min(W-1,x+area);i++){
     const u=(i-x)/s,v=(y-j)/s,d=Math.abs(u)
     let inside
-    if(tool==='tower')inside=v<42&&d<=(v>32?15:11+(32-v)*.12)&&(v<=37||Math.floor((u+15)/4)%2===0)&&!(v>=20&&v<27&&d<2.1)
+    if(tool==='twig')inside=d<=24&&(Math.abs(v)<.6||u>7&&u<14&&Math.abs(v-(u-7)*.48)<.6)
+    else if(tool==='leaf')inside=u*u/324+v*v/4<=1
+    else if(tool==='tower')inside=v<42&&d<=(v>32?15:11+(32-v)*.12)&&(v<=37||Math.floor((u+15)/4)%2===0)&&!(v>=20&&v<27&&d<2.1)
     else if(tool==='arch')inside=d<=24&&v<=27&&!(d<12&&v<8+Math.sqrt(144-d*d))
     else if(tool==='dome')inside=v<=23&&d<=(v<4?21:18-v*.22)
     else if(tool==='star'){
@@ -49,7 +52,8 @@ export class World{
    return cast(c,sites.reverse(),[1],a.load)
   }
   this.mask(a,(k,x,y)=>{
-   if(a.tool==='dig')c[k]=0
+   if(a.tool==='twig'||a.tool==='leaf'){if(!c[k]||c[k]===3)c[k]=a.tool==='twig'?4:5}
+   else if(a.tool==='dig')c[k]=0
    else if(a.tool==='break'){if(c[k]===2)c[k]=1}
    else if(a.tool==='sun'){if(c[k]===2)c[k]=1;else if(c[k]===3)c[k]=0}
    else if(a.tool==='water'){if(c[k]===1)c[k]=2;else if(!c[k])c[k]=3}
@@ -60,12 +64,14 @@ export class World{
   const c=this.cells,s=this.support
   // Damp grains carry vertical loads and bridge at most 20 grains laterally.
   // Compute from the floor up. Unsupported chunks fall together.
-  let changed=false
+  this.stats=this.loads.measure(c)
+  let changed=this.stats.failed>0
   s.fill(0)
   for(let y=H-1;y>=0;y--){
    const row=y*W
    let wet=false
    for(let k=row;k<row+W;k++){
+    if(c[k]>=4&&(y===H-1||this.loads.braced[k]))s[k]=21
     if(c[k]===1)s[k]=y===H-1||s[k+W]?1:0
     if(c[k]!==2)continue
     wet=true
@@ -90,7 +96,7 @@ export class World{
    const step=this.random()<.5?1:-1
    for(let x=step===1?0:W-1;x>=0&&x<W;x+=step){
     const k=x+y*W,t=c[k]
-    if(!t||t===2&&s[k])continue
+    if(!t||(t===2||t>=4)&&s[k])continue
     let dest=k
     const down=k+W
     if(y<H-1&&(!c[down]||t!==3&&c[down]===3))dest=down
@@ -100,7 +106,7 @@ export class World{
      for(const dx of [step,-step]){
       for(let d=1;d<=10&&x+dx*d>=0&&x+dx*d<W;d++){
        const q=k+dx*d
-       if(c[q]===1||c[q]===2)break
+       if(c[q]&&c[q]!==3)break
        if(!c[q]&&y<H-1&&!c[q+W]){dest=q+W;break}
       }
       if(dest!==k)break
@@ -142,8 +148,12 @@ export class World{
 }
 export function beach(){
  const w=new World()
+ for(let x=91;x<230;x++){
+  if(Math.abs(x-160)<14)continue
+  for(let y=116;y<127;y++)w.cells[x+y*W]=2
+ }
  for(const [tool,x,r] of [['tower',116,7],['tower',204,7],['arch',160,7],['tower',160,5],['dome',66,5],['star',254,5]]){
-  w.apply({tool,x,y:w.surface(x)+(x===160&&tool==='tower'?0:2),r});w.settle()
+  w.apply({tool,x,y:x===160&&tool==='arch'?115:w.surface(x)+(x===160&&tool==='tower'?0:2),r});w.settle()
  }
  return w
 }

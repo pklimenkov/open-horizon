@@ -94,3 +94,31 @@ for(const sticky of [true,false]){
  assert.equal(r.wet+r.placed,capacity)
  assert.equal(r.stuck>0,sticky)
 }
+function tall(footprint){
+ const s=new Sand()
+ for(let y=8;y<38;y++){
+  const r=y===8?footprint:2
+  for(let x=36-r;x<=36+r;x++)for(let z=28-r;z<=28+r;z++)s.c[index(x,y,z)]=2
+ }
+ s.tick()
+ const first=s.stats
+ s.settle()
+ return {height:s.top(36,28),load:first.peak,failed:first.failed}
+}
+const thin=tall(2),broad=tall(5)
+console.log({thin,broad})
+assert(thin.failed>0&&thin.height<broad.height)
+assert.equal(broad.failed,0)
+function bridge(t){
+ const s=new Sand()
+ for(const x of [26,27,28,44,45,46])for(let y=8;y<14;y++)s.c[index(x,y,28)]=2
+ for(let x=26;x<=46;x++){
+  s.c[index(x,14,28)]=t
+  for(let y=15;y<19;y++)s.c[index(x,y,28)]=2
+ }
+ s.settle()
+ return s.top(36,28)
+}
+const span=[2,4,5].map(bridge)
+console.log('sand, twig, leaf',span)
+assert(span[1]===19&&span[1]>span[0]&&span[1]>span[2])

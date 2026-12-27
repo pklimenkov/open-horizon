@@ -10,7 +10,7 @@ export function cast(c,sites,axes,load){
  let stuck=0,placed=0,usedWet=0,usedDry=0
  for(let j=0;j<count;j++){
   const k=sites[j]
-  if(c[k]===1||c[k]===2)continue
+  if(c[k]&&c[k]!==3)continue
   const side=axes.some(a=>!full.has(k+a)||!full.has(k-a))
   const patch=Math.sin(k*.31)+Math.cos(k*.014)
   if(sticky&&side&&patch>-.35){stuck++;continue}

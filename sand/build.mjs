@@ -18,9 +18,9 @@ function observe(){
  for(let y=0;y<H;y+=6){
   let row=''
   for(let x=0;x<W;x+=8){
-   const counts=[0,0,0,0]
+   const counts=[0,0,0,0,0,0]
    for(let j=0;j<6;j++)for(let i=0;i<8;i++)counts[w.cells[x+i+(y+j)*W]]++
-   row+='.:#~'[counts.indexOf(Math.max(...counts))]
+   row+='.:#~TG'[counts.indexOf(Math.max(...counts))]
   }
   map.push(row)
  }
@@ -54,7 +54,7 @@ async function choose(view,volume=false){
   format.properties.turn={enum:[0,1]}
   format.required.push('z','turn','offset')
  }
- const r=await fetch('http://127.0.0.1:8089/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'stage',messages:[{role:'user',content:prompt+' Для формочек bucket — остаток песка и влажность стенок, wipe — протереть стенки, fill — сколько процентов досыпать, moist — влажный песок или сухой. Для свободных инструментов эти поля не используются.'}],temperature:.98,max_tokens:340,response_format:{type:'json_object',schema:format}}),signal:AbortSignal.timeout(120000)})
+ const r=await fetch('http://127.0.0.1:8089/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'stage',messages:[{role:'user',content:prompt+' T ветка, G лист. Для формочек bucket — остаток песка и влажность стенок, wipe — протереть стенки, fill — сколько процентов досыпать, moist — влажный песок или сухой. Для свободных инструментов эти поля не используются.'}],temperature:.98,max_tokens:340,response_format:{type:'json_object',schema:format}}),signal:AbortSignal.timeout(120000)})
  assert(r.ok)
  return JSON.parse((await r.json()).choices[0].message.content)
 }
@@ -102,7 +102,7 @@ for(let i=0;i<4;i++){
  const section=[]
  for(let y=Y-1;y>=0;y-=2){
   let row=''
-  for(let x=0;x<X;x+=2)row+='.##~'[land.c[x+X*(28+Z*y)]]
+  for(let x=0;x<X;x+=2)row+='.##~TG'[land.c[x+X*(28+Z*y)]]
   section.push(row)
  }
  const view={bucket:island.photos.at(-1)?.bucket||empty,heights,section,recent:island.photos.slice(-4).map(p=>[p.move,p.changed])}

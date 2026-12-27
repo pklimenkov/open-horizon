@@ -1,3 +1,4 @@
+import {report} from './meter.js'
 import {bucket} from './bucket-ui.js'
 import * as T from './three.js'
 import {X,Y,Z,L,Sand,school,names,shapes,inBox} from './volume.mjs'
@@ -41,8 +42,9 @@ function look(){
  camera.lookAt(36,13,28);camera.updateProjectionMatrix();draw()
 }
 new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);look()}).observe(canvas)
-const colors=[null,new T.Color(0xf0b95c),new T.Color(0xcd8042),new T.Color(0x439ae7)]
+const colors=[null,new T.Color(0xf0b95c),new T.Color(0xcd8042),new T.Color(0x439ae7),new T.Color(0x733829),new T.Color(0x44a44b)]
 function mesh(){
+ report(w)
  const data=[[],[]],tints=[]
  faces(w,(t,k,n,a,b,c,d)=>{
   const arr=data[+(t===3)]
@@ -116,7 +118,7 @@ function mode(spin){
 $('rotate').onclick=()=>mode(true);$('build').onclick=()=>mode(false)
 for(const [id,name] of Object.entries(names)){
  const b=document.createElement('button')
- b.innerHTML=icon(id==='wall'?'arch':id==='spire'?'tower':id)+name
+ b.innerHTML=icon(id)+name
  b.onclick=()=>{tool=id;mode(false);pail.select(shapes.includes(tool));for(const btn of $('tools').children)btn.classList.toggle('on',b===btn)}
  $('tools').append(b)
 }

@@ -1,10 +1,11 @@
+import {report} from './meter.js'
 import {bucket} from './bucket-ui.js'
 import {World,W,H,tools,molds,beach,weather,duration} from './world.mjs'
 import {paint} from './paint.js'
 import {icon} from './art.js'
 const $=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-const hints={dry:'Зажмите, чтобы насыпать горку. Сухой песок осыпается.',wet:'Влажный песок держится за соседей. Попробуйте построить выступ.',water:'Выкопайте ямку лопаткой и налейте воды. Струя размывает берега.',dig:'Ведите лопаткой, чтобы вырыть озеро, тоннель или канал.',break:'Разрыхлите влажный песок. Под собственной тяжестью он осыплется.',sun:'Солнце сушит песок и испаряет воду.'}
+const hints={twig:'Перекиньте ветку между опорами и насыпьте сверху песок.',leaf:'Лист держит лёгкий груз. Под тяжестью он рвётся.',dry:'Зажмите, чтобы насыпать горку. Сухой песок осыпается.',wet:'Влажный песок держится за соседей. Попробуйте построить выступ.',water:'Выкопайте ямку лопаткой и налейте воды. Струя размывает берега.',dig:'Ведите лопаткой, чтобы вырыть озеро, тоннель или канал.',break:'Разрыхлите влажный песок. Под собственной тяжестью он осыплется.',sun:'Солнце сушит песок и испаряет воду.'}
 let own=beach(),w=own,tool='dry',hover,held,paused=false,frame=0,dirty=true,ticks=0,version=0,cloud=false
 let album,selected,storm=null,age=0,automatic=true,nextRain=9800
 const undo=[]
@@ -88,7 +89,7 @@ function draw(time){
    if(!ticks)save()
   }
  }
- if(dirty){paint(ctx,w,held?null:hover,frame++,cloud?null:storm?.kind);dirty=false}
+ if(dirty){report(w);paint(ctx,w,held?null:hover,frame++,cloud?null:storm?.kind);dirty=false}
 }
 requestAnimationFrame(draw)
 function mode(v){

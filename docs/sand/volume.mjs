@@ -1,12 +1,13 @@
+import {Loads} from './load.mjs'
 import {cast} from './bucket.mjs'
 export const X=72,Z=56,Y=44,L=X*Z,N=L*Y
 export const index=(x,y,z)=>x+z*X+y*L
 export const inBox=(x,y,z)=>x>=0&&x<X&&y>=0&&y<Y&&z>=0&&z<Z
 export const shapes=['tower','arch','dome','star','spire','wall']
-export const names={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',dome:'Куличик',star:'Звезда',spire:'Шпиль',wall:'Стена'}
+export const names={dry:'Песок',wet:'Влажный',water:'Вода',dig:'Лопатка',break:'Разбить',sun:'Сушить',tower:'Башня',arch:'Арка',dome:'Куличик',star:'Звезда',spire:'Шпиль',wall:'Стена',twig:'Ветка',leaf:'Лист'}
 export class Sand {
  constructor(data){
-  this.c=new Uint8Array(N);this.s=new Uint8Array(N);this.seed=17;this.seen=new Uint8Array(L);this.queue=new Int32Array(L)
+  this.loads=new Loads(X,Z,Y);this.c=new Uint8Array(N);this.s=new Uint8Array(N);this.seed=17;this.seen=new Uint8Array(L);this.queue=new Int32Array(L)
   if(data)this.load(data)
   else this.c.fill(1,0,L*8)
  }
@@ -15,19 +16,20 @@ export class Sand {
   for(let i=0;i<N;){
    const t=this.c[i];let j=i+1
    while(this.c[j]===t)j++
-   runs.push((j-i)*4+t);i=j
+   runs.push((j-i)*8+t);i=j
   }
-  return {runs,seed:this.seed}
+  return {runs,seed:this.seed,bits:3}
  }
- load({runs,seed}){
+ load({runs,seed,bits=2}){
+  const unit=bits===3?8:4
   let k=0
   for(const n of runs){
-   if(!Number.isInteger(n)||n<4||n>4*N+3)throw Error('Bad voxel run')
-   const j=k+(n>>2)
-   this.c.fill(n%4,k,j);k=j
+   if(!Number.isInteger(n)||n<unit||n>unit*N+5||n%unit>5)throw Error('Bad voxel run')
+   const j=k+Math.floor(n/unit)
+   this.c.fill(n%unit,k,j);k=j
   }
   if(k!==N||!Number.isInteger(seed))throw Error('Bad voxel data')
-  this.seed=seed
+  this.stats=null;this.seed=seed
  }
  rng(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
  top(x,z){let y=Y;while(y&&!this.c[index(x,y-1,z)])y--;return y}
@@ -35,7 +37,7 @@ export class Sand {
  apply({x,y,z,tool,r,turn=0,load},measure=false){
   const sites=[]
   if(![x,y,z,r,turn].every(Number.isInteger)||!inBox(x,y,z)||r<1||r>7||!Object.hasOwn(names,tool))throw Error('Bad tool')
-  const mold=shapes.includes(tool),a=mold?r*3:r
+  const mold=shapes.includes(tool),a=mold||tool==="twig"||tool==="leaf"?r*3:r
   for(let j=Math.max(0,y-(mold?0:r));j<=Math.min(Y-1,y+a);j++)
    for(let h=Math.max(0,z-a);h<=Math.min(Z-1,z+a);h++)
     for(let i=Math.max(0,x-a);i<=Math.min(X-1,x+a);i++){
@@ -47,9 +49,12 @@ export class Sand {
      if(tool==='dome')yes=d<=r*1.35-b*.3&&b<=r*1.4
      if(tool==='spire')yes=d<=r*(1-b/(3*r))
      if(tool==='star')yes=b<=2&&d<=r*(1.1+.44*Math.cos(Math.atan2(u,v)*5))
+     if(tool==='twig')yes=b===0&&Math.abs(u)<=3*r&&(v===0||(u>r&&u<2*r&&v===Math.round((u-r)/2)))
+     if(tool==='leaf')yes=b===0&&(u*u/4+v*v<=r*r)
      if(!yes)continue
      const k=index(i,j,h),t=this.c[k]
-     if(mold)sites.push(k)
+     if(tool==='twig'||tool==='leaf'){if(!t||t===3)this.c[k]=tool==='twig'?4:5}
+     else if(mold)sites.push(k)
      else if(tool==='dig')this.c[k]=0
      else if(tool==='break'||tool==='sun'){if(t===2)this.c[k]=1;else if(tool==='sun'&&t===3)this.c[k]=0}
      else if(tool==='water'){if(t===1)this.c[k]=2;else if(!t)this.c[k]=3}
@@ -97,12 +102,14 @@ export class Sand {
  tick(){
   const c=this.c,s=this.s
   s.fill(0)
-  let change=false
+  this.stats=this.loads.measure(c)
+  let change=this.stats.failed>0
   for(let y=0;y<Y;y++){
    const start=y*L
    let damp=false
    for(let i=start;i<start+L;i++){
     if(c[i]===2)damp=true
+    if(c[i]>=4&&(!y||this.loads.braced[i]))s[i]=10
     if(c[i]===1||c[i]===2)s[i]=!y?10:s[i-L]?(c[i-L]===1?10:s[i-L]):0
    }
    if(damp&&y&&this.fracture(start))change=true
@@ -118,7 +125,7 @@ export class Sand {
    const reverse=this.rng()<.5
    for(let i=0;i<L;i++){
     const k=start+(reverse?L-1-i:i),t=c[k]
-    if(!t||t===2&&s[k])continue
+    if(!t||(t===2||t>=4)&&s[k])continue
     let dest=k
     if(y&&(!c[k-L]||t!==3&&c[k-L]===3))dest=k-L
     else if(t===3||t===1&&y){

@@ -47,7 +47,7 @@ export function paint(ctx,w,hover,frame,weather){
   if(!t)continue
   const wet=t===2,top=c[k-W]!==t,left=c[k-1]!==t,right=c[k+1]!==t
   const f=hash(k)
-  const color=t===3?(top?'#d8fbff':f<.1?'#55b6ed':'#308fda'):top?(wet?'#ffcf80':'#fff0b0'):left?'#ffd789':right?'#964b30':wet?(f<.12?'#b46737':f<.5?'#cd8144':'#dc9550'):(f<.10?'#d69d56':f<.45?'#ffc972':'#f5b961')
+  const color=t===4?'#753b26':t===5?'#439349':t===3?(top?'#d8fbff':f<.1?'#55b6ed':'#308fda'):top?(wet?'#ffcf80':'#fff0b0'):left?'#ffd789':right?'#964b30':wet?(f<.12?'#b46737':f<.5?'#cd8144':'#dc9550'):(f<.10?'#d69d56':f<.45?'#ffc972':'#f5b961')
   box(x*2,y*2,2,2,color)
   if(t===3&&top&&((x+frame)%17)<4)box(x*2,y*2+1,2,1,'#fff')
   if(t!==3&&f>.92)box(x*2,y*2,1,1,'#ffe5a0')
