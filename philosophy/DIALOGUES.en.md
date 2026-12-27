@@ -419,7 +419,7 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 
 **Challenge.** We built a sandcastle together. I’m ready to let a wave wash over it. You’ve gone to fetch your daughter to show her how the arch turned out. Whose game am I letting go of?
 
-**Working view.** For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. Freedom from the need to leave a trace includes the freedom to leave one. I can wait by the castle for you both. Or I can go for a swim while you and your daughter add another tower.
+**Working view.** For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. Freedom from the need to leave a trace includes the freedom to leave one. I can wait by the castle for you both. Or I can go for a swim while you and your daughter add another tower. If the wave gets there first, you might be sad you never got to show her the arch. That might give you a reason to build another one. Or it might not.
 
 **Open question.** If you knew the evening tide would erase the castle, nobody would see it and even you would forget it, what would you build today?
 
