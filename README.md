@@ -52,3 +52,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 ## Philosophical dialogue corpus
 
 [Keep the Game Open — v0.10.0](philosophy/README.md): 34 bilingual discussion cards and 68 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
+
+## [Intermission](theatre/)
+
+An improvisational theatre with public scores and vector replays. Roles define the opening. The players decide what follows.

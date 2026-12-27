@@ -1,0 +1,53 @@
+name: Антракт
+on:
+  schedule:
+    - cron: '23 2,8,14,20 * * *'
+  workflow_dispatch:
+    inputs:
+      cue:
+        description: 'Cue from theatre-log/cue.json (only for a guest move)'
+        type: string
+      move:
+        description: 'Optional guest JSON. Leave blank for an automatic rehearsal.'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: theatre-log
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Load public journal
+        run: |
+          git init -b theatre-log log
+          git -C log remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git -C log ls-remote --exit-code origin refs/heads/theatre-log; then
+            git -C log fetch --depth=1 origin theatre-log
+            git -C log merge --ff-only FETCH_HEAD
+          fi
+      - name: Build and verify the next performance
+        working-directory: theatre
+        env:
+          MOVE: ${{ inputs.move }}
+          CUE: ${{ inputs.cue }}
+        run: |
+          node --version
+          if [[ -n "$MOVE" ]]; then node play.mjs ../log; else bash rehearse.sh ../log; fi
+          node verify.mjs ../log
+      - name: Publish new score and standalone player
+        working-directory: log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md cue.json latest.html latest.json plays/
+          git commit -m "Publish performance from run $GITHUB_RUN_ID"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/theatre-log
