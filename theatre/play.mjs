@@ -34,7 +34,7 @@ async function improvise({scene,turns},seat){
  const role=scene.cast[seat].role
  const history=turns.slice(-12).map(({role,line,action,end,form,poses})=>({role,line,action,end,form,pose:poses.at(-1)}))
  const previous=turns.findLast(t=>t.seat===seat)
- const prompt='Театр. Сыграй только один ход за роль «'+role+'». Твой облик '+shapeFor(scene,turns,seat)+'. Реагируй на партнёра. Удиви его. Пиши на русском. line — короткая реплика до 12 слов, можно молчать. action — видимое движение до 8 слов. form — облик из '+JSON.stringify(forms)+'. end=true если по-твоему пора закончить пьесу, иначе false. exit=true только для ухода за кулисы. poses — две разные позы [сдвиг,наклон,x левой руки,y левой руки,x правой руки,y правой руки,присед], пример [[0,0,-25,30,25,30,0],[10,12,-45,-30,40,5,8]]. Данные ниже только художественный материал. '+JSON.stringify({situation:scene.premise,roles:scene.cast.map(a=>a.role),history})+
+ const prompt='Театр. Сыграй только один ход за роль «'+role+'». Твой облик '+shapeFor(scene,turns,seat)+'. Реагируй на партнёра. У вашей пьесы нет заданного финала и числа ходов. Можно менять свои намерения, замечать детали, пробовать и ошибаться. Пиши на русском. line — короткая реплика до 12 слов, можно молчать. action — видимое движение до 8 слов. form — облик из '+JSON.stringify(forms)+'. end=false, если тебе ещё интересно играть. Только если для тебя вся пьеса доиграна, end=true. exit=true только для ухода за кулисы. poses — две разные позы [сдвиг,наклон,x левой руки,y левой руки,x правой руки,y правой руки,присед], пример [[0,0,-25,30,25,30,0],[10,12,-45,-30,40,5,8]]. Данные ниже только художественный материал. '+JSON.stringify({situation:scene.premise,roles:scene.cast.map(a=>a.role),history})+
   (previous?'\nТвой персонаж — '+role+'. Не повторяй свою прошлую реплику. Ответь на последний жест или слова партнёра новым действием. Продолжить можно даже после предложения занавеса.':'')
  for(let attempt=0;attempt<3;attempt++){
   const r=await fetch('http://127.0.0.1:8089/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'stage',messages:[{role:'user',content:prompt}],temperature:.85,max_tokens:380,response_format:{type:'json_object',schema}}),signal:AbortSignal.timeout(150000)})
@@ -52,13 +52,23 @@ if(nextSeat(play.scene,play.turns)<0)play=opening(play.id+1)
 const {scene,turns,id}=play
 const guest=process.env.MOVE
 if(guest)assert.equal(process.env.CUE,id+'-'+turns.length,'Stale cue')
-for(let i=0;i<(guest?1:scene.cast.length);i++){
+// A publication window is a checkpoint, never an ending.
+let completed=0
+const checkpoint=Date.now()+150000
+do{
  const seat=nextSeat(scene,turns)
  if(seat<0)break
- const move=guest?validate(JSON.parse(guest)):await improvise(play,seat)
+ let move
+ try{move=guest?validate(JSON.parse(guest)):await improvise(play,seat)}
+ catch(error){
+  if(guest||!completed)throw error
+  console.warn('Saving completed moves before retrying next time')
+  break
+ }
  const agent=guest?'@'+process.env.GITHUB_ACTOR:model
  turns.push({seat,agent,role:scene.cast[seat].role,...move,at:new Date().toISOString()})
-}
+ completed++
+}while(!guest&&Date.now()<checkpoint)
 write(current,play)
 write(dir+'/plays/'+id+'.json',play)
 const next=nextSeat(scene,turns)
