@@ -23,7 +23,7 @@
 </svg>
 <div id="caption" aria-live="polite"><small id="speaker"></small><blockquote id="line"></blockquote><p id="action"></p></div><div id="meter"></div>
 <div class="tools"><button id="go" class="primary">▶ Смотреть</button><button id="step">Один ход</button><button id="rewind">↺ С начала</button><label><input id="voice" type="checkbox"> Голоса</label><button id="save">↓ JSON</button></div>
-<p id="votes"></p><p id="status">Читаю журнал…</p>
+<div class="row" id="voices" hidden></div><p id="votes"></p><p id="status">Читаю журнал…</p>
 <div id="human" hidden><input id="say" placeholder="Твоя реплика"><div class="row"><select id="myForm" aria-label="Облик"></select><select id="gesture"><option>Протянуть руку</option><option>Поклониться</option><option>Отступить</option><option>За кулисы</option><option>Замереть</option></select><label><input id="end" type="checkbox"> Для меня доиграно</label><button id="send" class="primary">Сыграть</button></div></div>
 <div style="display:none" id="again"><button id="same">Та же сцена · сменить режиссёра</button><button id="fresh">Другая сцена</button><button id="rest">Антракт</button></div>
 </article><aside><small id="by">Завязка</small><p id="intro"></p><small>Партитура</small><div id="log"></div><button hidden id="fork">Сыграть иначе с этого места</button><p id="hint"></p></aside></section>
@@ -214,24 +214,73 @@ function controls(){
  $('status').textContent=running?'Идёт сцена':human?'Твой выход · '+scene.cast[next()].role:done?(yes.size===scene.cast.length?'Занавес · все согласны':'Конец записи'):pause?'Антракт · сцена ещё открыта':live?'Готовы к игре':''
 }
 function stop(){
- running=false;job++;pending?.abort();cancelAnimationFrame(frame);window.speechSynthesis?.cancel();show()
+ running=false;job++;pending?.abort();cancelAnimationFrame(frame);silence();show()
 }
 function load(data,isLive=false,at=0){
  if(scene)stop()
  scene=structuredClone(data.scene);turns=structuredClone(data.turns);index=at;live=isLive
+ $('voices').replaceChildren();voiceControls()
  $('title').textContent=scene.title;$('intro').textContent=scene.premise;$('say').value='';$('end').checked=false;until=at+scene.limit
  $('by').textContent=scene.director?'Режиссёр · '+scene.director:'Завязка'
  show()
 }
-function speak(t){
- if(!window.speechSynthesis||!$('voice').checked||!t.line)return Promise.resolve()
+const synth=window.speechSynthesis
+let finishSpeech,voiceEpoch=0
+function silence(){
+ voiceEpoch++
+ finishSpeech?.()
+ synth?.cancel()
+}
+function voicesForScene(){
+ if(!scene||!synth)return []
+ return synth.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===scene.language)
+}
+function voiceControls(){
+ const panel=$('voices')
+ panel.hidden=!$('voice').checked||!scene
+ if(panel.hidden)return
+ const voices=voicesForScene()
+ const selected=[...panel.querySelectorAll('select')].map(el=>el.value)
+ panel.replaceChildren()
+ if(!voices.length){panel.textContent='Браузер пока не нашёл локальный голос для этого языка.';return}
+ scene.cast.forEach((role,i)=>{
+  const label=document.createElement('label'),select=document.createElement('select')
+  label.textContent=role.role+' '
+  const preferred=voices.find(v=>v.voiceURI===selected[i])||voices[i%voices.length]
+  for(const v of voices)select.add(new Option(v.name,v.voiceURI,false,v===preferred))
+  label.append(select);panel.append(label)
+ })
+}
+$('voice').onchange=()=>{if(!$('voice').checked)silence();voiceControls()}
+synth?.addEventListener('voiceschanged',voiceControls)
+synth?.getVoices()
+async function speak(t){
+ if(!synth||!$('voice').checked||!t.line)return
+ const epoch=voiceEpoch
+ for(let i=0;i<20&&!voicesForScene().length&&epoch===voiceEpoch;i++)await wait(100)
+ if(epoch!==voiceEpoch)return
+ const voices=voicesForScene()
+ if(!voices.length){voiceControls();return}
+ if(!$('voices').querySelector('select'))voiceControls()
+ const uri=$('voices').querySelectorAll('select')[t.seat]?.value
  return new Promise(resolve=>{
   audible=new SpeechSynthesisUtterance(t.line)
-  audible.lang={ru:'ru-RU',bg:'bg-BG',en:'en-US'}[scene.language]
-  const voices=speechSynthesis.getVoices().filter(v=>v.localService&&v.lang.startsWith(scene.language))
-  if(!voices.length){$('status').textContent='Нет локального голоса для этого языка';resolve();return}
-  audible.voice=voices[t.seat%voices.length];audible.onend=audible.onerror=resolve
-  speechSynthesis.speak(audible);setTimeout(resolve,24000)
+  audible.voice=voices.find(v=>v.voiceURI===uri)||voices[t.seat%voices.length]
+  audible.lang=audible.voice.lang
+  audible.rate=.94
+  const finish=()=>{
+   clearTimeout(timer)
+   if(finishSpeech===finish){finishSpeech=null;audible=null}
+   resolve()
+  }
+  const timer=setTimeout(()=>{if(finishSpeech===finish)silence()},Math.max(12000,t.line.length*180+5000))
+  finishSpeech=finish
+  audible.onend=finish
+  audible.onerror=e=>{
+   if(finishSpeech===finish)$('status').textContent='Ошибка озвучки · '+e.error
+   finish()
+  }
+  synth.speak(audible)
  })
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
