@@ -22,6 +22,21 @@ function object(g,form,c,side,pose,active){
  const path=(p,d,fill='none',stroke='none',width=2)=>svg(p,'path',{d,fill,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'})
  const ink='#192134',gold='#ffd585',cream='#fff0cc'
  const body=svg(g,'g',{transform:'rotate('+lean*.55+') scale(1 '+(1-bend/200)+')'})
+ if(form==='prop'&&scene.title==='Гамлет и занавес'){
+  path(body,'M-63 -185H63','none',gold,7)
+  for(let i=-2;i<=2;i++){
+   const fold=svg(body,'g',{transform:'translate('+(i*21)+' 0)'})
+   path(fold,'M-10 -182H10L15 -12Q0 3 -15 -12Z',i%2?'#8f3451':'#bb495c','#622841',2)
+   path(fold,'M-13 -21Q0 -7 13 -21','none',gold,3)
+  }
+  return
+ }
+ if(form==='prop'&&scene.title==='Фауст и подпись'){
+  path(body,'M-75 -100L58 -116 76 -16 -58 -4Z',cream,gold,2)
+  path(body,'M-49 -76L35 -87M-46 -65L15 -73','none','#ac8965')
+  path(body,'M-50 -29Q-14 -96 -29 -34T6 -48Q-12 -20 10 -41T21 -38Q38 -42 52 -53M-38 -19L49 -36','none','#7a263e',3)
+  return
+ }
  if(form==='cat'){
   const fur='#ef9849',lift=side>0?ry:ly,reach=side>0?rx:-lx
   const cat=svg(body,'g',{transform:'scale('+side+' 1) translate(0 -5)'})
