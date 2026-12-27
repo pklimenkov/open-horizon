@@ -17,3 +17,20 @@ for(const invalid of ['wet 75 4 2','arch 9 10 5 0 0 200','look -1 0','dig 2 0','
 }
 assert.deepEqual(a.step('reset'),other.observe())
 console.log('Portable shore OK')
+for(const create of [shore,packed]){
+ const game=create(),first=game.step('sift 14 02 1 0')
+ assert.equal(first.sieve.dry,5)
+ assert.equal(first.changed,0)
+ assert.equal(first.sieve.found.length,1)
+ assert.equal(game.step('sift 14 02 1 0').sieve.found.length,0)
+ assert.equal(game.step('reset').finds.length,0)
+ game.step('bury 0 0 2 3')
+ assert.equal(game.step('sift 0 0 1').sieve.found.length,0)
+ assert.match(game.step('sift 0 0 1 -1').sieve.found[0],/Ракушка/)
+ game.step('wet 21 21 3')
+ const wet=game.step('sift 21 21 2')
+ assert(wet.sieve.wet>0&&wet.retained===wet.sieve.wet)
+ assert.equal(game.step('tip 44 44').retained,0)
+ for(const line of ['sift 1 2 1 1','sift 1 2','bury 2 1 44 1','tip 9 2 1'])assert.throws(()=>game.step(line))
+}
+console.log('Sieve OK')

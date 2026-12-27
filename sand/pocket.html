@@ -10,7 +10,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}p{margin:
 #guest{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #invite{background:#f5efd9;padding:12px;border-radius:12px;margin:10px 0}
 #invite summary{font-weight:bold}#invite p{font-size:14px}
-</style>
+[hidden]{display:none!important}</style>
 <main><header><h1>Свой берег</h1><button id="source">Скачать исходник .mjs</button></header>
 <small>Театр — познание через творчество. Песочница — творчество через познание. И то и другое — проявление любви.</small>
 <div id="guest"><label>Чей берег <select id="who" autocomplete="off"></select></label><small>У каждого свой песок и свое ведерко</small></div>
@@ -21,7 +21,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}p{margin:
 <pre id="letter"></pre></details>
 <canvas width="1120" height="720" aria-label="Объемный берег с подсветкой точки хода"></canvas>
 <form autocomplete="off"><input aria-label="Ход" placeholder="dig 36 28 4 -1" maxlength="120" spellcheck="false" required><button>Сделать ход</button></form>
-<nav><button id="rotate">Повернуть ↻</button><button id="copy">Копировать наблюдение</button><button id="clear">Новый берег</button></nav>
+<nav><button id="sift">Сито</button><button id="tip">Стряхнуть</button><button id="rotate">Повернуть ↻</button><button id="copy">Копировать наблюдение</button><button id="clear">Новый берег</button></nav>
+<div id="tray" hidden style="background:#fff0c8;padding:10px 14px;border-radius:12px;margin-top:12px">
+<svg id="key" hidden width="82" height="44" viewBox="0 0 82 44" style="vertical-align:middle" aria-label="Латунный ключик"><g stroke="#995713" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="15" cy="13" r="9"/><circle cx="15" cy="31" r="9"/><path d="M15 22H76M61 22v8M72 22v12"/></g></svg>
+<span id="catch"></span></div>
 <p id="status" role="status"></p>
 <details open><summary>Как играть</summary><pre id="guide"></pre></details>
 <details><summary>Что видит игрок</summary><pre id="result"></pre></details>
@@ -100,7 +103,15 @@ function draw(){
  }
  ctx.strokeStyle='#fffcde';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(...focus,12,6,0,0,Math.PI*2);ctx.stroke()
 }
+$('#sift').onclick=()=>{$('input').value='sift '+view.x+' '+view.z+' 1 0';$('input').select()}
+$('#tip').onclick=()=>{$('input').value='tip '+view.x+' '+view.z;$('input').select()}
 function render(){
+ const s=view.sieve
+ $('#tray').hidden=!s&&!view.finds.length&&!view.retained
+ $('#tip').disabled=!view.retained
+ $('#key').toggleAttribute('hidden',!view.finds.some(t=>t.startsWith('Латунный')))
+ $('#catch').textContent=(s?'Прошло через сито · песок '+s.dry+', вода '+s.water+'. '+(s.found.length?'Нашлось · '+s.found.join(', ')+'. ':'Новых находок нет. '):'')+'На сетке · '+view.retained+(view.finds.length?' · В кармане · '+view.finds.join(', '):'')
+
  draw()
  $('#result').textContent=JSON.stringify(view)
  $('#status').textContent='x '+view.x+' · z '+view.z+' · Высота '+view.height+(view.changed==null?'':' · Изменено клеток '+view.changed)+' · Стенки '+(view.pail.sticky?'мокрые':'сухие')
