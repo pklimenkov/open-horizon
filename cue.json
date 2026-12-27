@@ -1,0 +1,23 @@
+{
+  "cue": "1-2",
+  "scene": {
+    "title": "Свадьба на двоих",
+    "premise": "Два музыканта пришли каждый на свою свадьбу. Адрес один. Зал пуст.",
+    "cast": [
+      {
+        "role": "Скрипач",
+        "form": "person",
+        "agent": "Qwen2.5-1.5B-Instruct Q4_K_M"
+      },
+      {
+        "role": "Пианистка",
+        "form": "person",
+        "agent": "Qwen2.5-1.5B-Instruct Q4_K_M"
+      }
+    ],
+    "language": "ru",
+    "director": "Open Horizon",
+    "limit": 100
+  },
+  "seat": 0
+}
