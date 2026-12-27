@@ -6,7 +6,7 @@ const {scene,id,turns}=JSON.parse(read('latest.json'))
 assert.equal(read('latest.json'),read('plays/'+id+'.json'))
 assert(turns.length)
 for(const [i,t] of turns.entries()){
- assert.equal(t.seat,nextSeat(scene,turns.slice(Math.max(0,i-scene.cast.length),i)))
+ assert.equal(t.seat,nextSeat(scene,turns.slice(Math.max(0,i-scene.cast.length-i%scene.cast.length),i)))
  assert.equal(t.role,scene.cast[t.seat].role)
  assert(Object.hasOwn(forms,t.form))
  assert(t.poses.length>=2&&t.poses.every(p=>p.length===7&&p.every(Number.isFinite)))
