@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "DIALOGUES.en.md",
-      "bytes": 38035,
-      "sha256": "bed05923a7ddd789492e2417b0d48d9b37e850504c0ea7b892e6290c4b30a33a"
+      "bytes": 38251,
+      "sha256": "04120adf9654cea60558a13453d020e56366b6133d4e5ce98903b05e01ddfcb1"
     },
     {
       "path": "DIALOGUES.ru.md",
-      "bytes": 68263,
-      "sha256": "6890c94872775cbf8a0e7ac081533606d17283c6d36fedb0b9c8931438bc3136"
+      "bytes": 68583,
+      "sha256": "ec4f620d7689074047e605907637cd0e376881268c384ceea863e8277f3d5b7a"
     },
     {
       "path": "LICENSE",
@@ -50,18 +50,18 @@
     },
     {
       "path": "build_corpus.py",
-      "bytes": 108218,
-      "sha256": "4c907bd50ff7753410c0d6274fdaab1ee6874319a95dcec3aa95b812229b3d11"
+      "bytes": 108878,
+      "sha256": "7630a7a19c3182ba8c55a4dec9b3eeac51af3584ead78d5a85e83fca2b57827c"
     },
     {
       "path": "cards.jsonl",
-      "bytes": 112769,
-      "sha256": "f7c664f4bde89beda08b4ec49b13fdb16deea097ffd5a2ed209a6ef1adec9ba0"
+      "bytes": 113429,
+      "sha256": "0cdd1605165b8f0f25bb209b2fb327d1a04c5f2d7aad557d8d4c2b07c1eee36a"
     },
     {
       "path": "dialogue-examples.jsonl",
-      "bytes": 130328,
-      "sha256": "d878a8021faaf5475e5f1f3b0e0d8c2ab67f5d67fb5ac8b6bfae12efdadbfe07"
+      "bytes": 130864,
+      "sha256": "febef643a04518646132fe0a042c5991e4748fa53f75207b22f6a433b8849ecf"
     }
   ]
 }

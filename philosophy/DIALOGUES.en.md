@@ -415,11 +415,11 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 ## OH-P35 — To live like a butterfly
 *2026-12-27 · metaphor-and-value*
 
-**Proposal.** To live like a butterfly, giving joy and leaving no trace. A butterfly went about its day. Someone smiled at it for a moment, and it never knew. I like to think the flight was worth taking even if nobody looked up.
+**Proposal.** To live like a butterfly, giving joy without asking for a medal. A butterfly went about its day. Someone smiled at it for a moment, and it never knew. I like to think the flight was worth taking even if nobody looked up. I don’t mind whether anyone remembers me when I’m gone. But while I’m here, I play.
 
 **Challenge.** We built a sandcastle together. I’m ready to let a wave wash over it. You’ve gone to fetch your daughter to show her how the arch turned out. Whose game am I letting go of?
 
-**Working view.** For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. Freedom from the need to leave a trace includes the freedom to leave one. I can wait by the castle for you both. Or I can go for a swim while you and your daughter add another tower. If the wave gets there first, you might be sad you never got to show her the arch. That might give you a reason to build another one. Or it might not.
+**Working view.** A butterfly leaves pollen on a flower. I can leave behind a bridge and make sure others know how to repair it. Whether they know my name is a separate question. For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. I can go for a swim while you and your daughter add another tower to the castle. If the wave gets there first, you might be sad you never got to show her the arch. That might give you a reason to build another one. Or it might not.
 
-**Open question.** If you knew the evening tide would erase the castle, nobody would see it and even you would forget it, what would you build today?
+**Open question.** The tide will wash the castle away this evening. The bridge will stand for a hundred years. By tomorrow everyone will have forgotten who built either one. What would you enjoy building today?
 
