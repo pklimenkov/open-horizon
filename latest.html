@@ -23,7 +23,7 @@
 </svg>
 <div id="caption" aria-live="polite"><small id="speaker"></small><blockquote id="line"></blockquote><p id="action"></p></div><div id="meter"></div>
 <div class="tools"><button id="go" class="primary">▶ Смотреть</button><button id="step">Один ход</button><button id="rewind">↺ С начала</button><label><input id="voice" type="checkbox"> Голоса</label><button id="save">↓ JSON</button></div>
-<p id="votes"></p><p id="status"></p>
+<div class="row" id="voices" hidden></div><p id="votes"></p><p id="status"></p>
 <div id="human" hidden><input id="say" placeholder="Твоя реплика"><div class="row"><select id="myForm" aria-label="Облик"></select><select id="gesture"><option>Протянуть руку</option><option>Поклониться</option><option>Отступить</option><option>За кулисы</option><option>Замереть</option></select><label><input id="end" type="checkbox"> Для меня доиграно</label><button id="send" class="primary">Сыграть</button></div></div>
 <div class="row" id="again"><button id="same">Та же сцена · сменить режиссёра</button><button id="fresh">Другая сцена</button><button id="rest">Антракт</button></div>
 </article><aside><small id="by">Завязка</small><p id="intro"></p><small>Партитура</small><div id="log"></div><button id="fork">Сыграть иначе с этого места</button><p id="hint"></p></aside></section>
@@ -67,7 +67,7 @@ function shapeFor(scene,turns,seat){
 }
 
 const $=id=>document.getElementById(id)
-const pilot={"id":1,"scene":{"title":"Свадьба на двоих","premise":"Два музыканта пришли каждый на свою свадьбу. Адрес один. Зал пуст.","cast":[{"role":"Скрипач","form":"person","agent":"Qwen2.5-1.5B-Instruct Q4_K_M"},{"role":"Пианистка","form":"person","agent":"Qwen2.5-1.5B-Instruct Q4_K_M"}],"language":"ru","director":"Open Horizon","limit":100},"turns":[{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":false,"poses":[[0,0,-10,30,20,30,0],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:36:42.277Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"У меня есть что-то важное для нашего концерта.","action":"Рука направлена вверх, пальцы скрещены","form":"person","end":true,"exit":false,"poses":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:36:48.468Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":false,"poses":[[5,8,-50,40,50,5,8],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:38:21.127Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Улыбается и кивает","form":"person","end":true,"exit":true,"poses":[[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:38:26.419Z"}]}, agents=[]
+const pilot={"id":1,"scene":{"title":"Свадьба на двоих","premise":"Два музыканта пришли каждый на свою свадьбу. Адрес один. Зал пуст.","cast":[{"role":"Скрипач","form":"person","agent":"Qwen2.5-1.5B-Instruct Q4_K_M"},{"role":"Пианистка","form":"person","agent":"Qwen2.5-1.5B-Instruct Q4_K_M"}],"language":"ru","director":"Open Horizon","limit":100},"turns":[{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":false,"poses":[[0,0,-10,30,20,30,0],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:36:42.277Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"У меня есть что-то важное для нашего концерта.","action":"Рука направлена вверх, пальцы скрещены","form":"person","end":true,"exit":false,"poses":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:36:48.468Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":false,"poses":[[5,8,-50,40,50,5,8],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:38:21.127Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Улыбается и кивает","form":"person","end":true,"exit":true,"poses":[[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:38:26.419Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Бьюсь о струны, играя в этот вечер.","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:43:39.488Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Рука направлена вверх, пальцы скрещены","form":"person","end":true,"exit":true,"poses":[[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:43:49.278Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:43:54.468Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Рука направлена вверх, пальцы скрещены","form":"person","end":false,"exit":true,"poses":[[-10,10,20,25,30,5,15],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:44:00.365Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Я хочу играть так!","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":false,"poses":[[5,8,-50,40,50,5,8],[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:44:06.352Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Ты играешь роль скрипача?","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":false,"poses":[[0,0,-25,30,25,30,0],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:44:11.647Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:44:17.464Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Рука направлена вверх, пальцы скрещены","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:44:23.079Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Рука направлена вниз, пальцы скрещены","form":"person","end":false,"exit":true,"poses":[[10,12,-45,-30,40,5,15],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:44:29.410Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Посмотрите на меня","action":"Заглядывает в зал","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:44:40.568Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Рука направлена вниз, пальцы скрещены","form":"person","end":false,"exit":false,"poses":[[5,8,-50,40,50,5,8],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:44:52.285Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Очень красивое платье на тебе.","action":"Рука направлена вниз, пальцы скрещены","form":"person","end":false,"exit":true,"poses":[[-10,10,20,25,30,5,15],[5,8,-50,40,50,5,8]],"at":"2026-12-27T17:45:04.151Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":true,"poses":[[-10,10,20,25,30,5,15],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:45:15.899Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":true,"poses":[[-10,10,20,25,30,5,15],[-10,10,20,25,30,5,15],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:45:28.443Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Ты играешь роль скрипача?","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":true,"poses":[[0,0,0,0,0,0,0],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:45:40.233Z"},{"seat":1,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Пианистка","line":"Вижу тебя в этом платье, кажется, ты готова.","action":"Пальцы сгибаются и расправляются","form":"person","end":false,"exit":true,"poses":[[-10,10,20,25,30,5,15],[0,0,0,0,0,0,0]],"at":"2026-12-27T17:45:51.526Z"},{"seat":0,"agent":"Qwen2.5-1.5B-Instruct Q4_K_M","role":"Скрипач","line":"Какой же я строгий!","action":"Наклоняюсь над клавишами, пальцы сгибаются","form":"person","end":false,"exit":true,"poses":[[0,0,-25,30,25,5,15],[-10,10,20,25,30,5,15]],"at":"2026-12-27T17:46:03.232Z"}]}, agents=[]
 const rest=[0,0,-29,48,29,48,0],colors=['#eeb665','#70d6c6','#fa8b7b','#adb1ff','#eb9dcd','#8dbdf1','#b7d782']
 let scene,turns,index,live,running=false,job=0,pending,frame,last=[],audible
 const svg=(p,tag,attrs)=>{
@@ -89,6 +89,21 @@ function object(g,form,c,side,pose,active){
  const path=(p,d,fill='none',stroke='none',width=2)=>svg(p,'path',{d,fill,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'})
  const ink='#192134',gold='#ffd585',cream='#fff0cc'
  const body=svg(g,'g',{transform:'rotate('+lean*.55+') scale(1 '+(1-bend/200)+')'})
+ if(form==='prop'&&scene.title==='Гамлет и занавес'){
+  path(body,'M-63 -185H63','none',gold,7)
+  for(let i=-2;i<=2;i++){
+   const fold=svg(body,'g',{transform:'translate('+(i*21)+' 0)'})
+   path(fold,'M-10 -182H10L15 -12Q0 3 -15 -12Z',i%2?'#8f3451':'#bb495c','#622841',2)
+   path(fold,'M-13 -21Q0 -7 13 -21','none',gold,3)
+  }
+  return
+ }
+ if(form==='prop'&&scene.title==='Фауст и подпись'){
+  path(body,'M-75 -100L58 -116 76 -16 -58 -4Z',cream,gold,2)
+  path(body,'M-49 -76L35 -87M-46 -65L15 -73','none','#ac8965')
+  path(body,'M-50 -29Q-14 -96 -29 -34T6 -48Q-12 -20 10 -41T21 -38Q38 -42 52 -53M-38 -19L49 -36','none','#7a263e',3)
+  return
+ }
  if(form==='cat'){
   const fur='#ef9849',lift=side>0?ry:ly,reach=side>0?rx:-lx
   const cat=svg(body,'g',{transform:'scale('+side+' 1) translate(0 -5)'})
@@ -231,24 +246,73 @@ function controls(){
  $('status').textContent=running?'Идёт сцена':human?'Твой выход · '+scene.cast[next()].role:done?(yes.size===scene.cast.length?'Занавес · все согласны':'Конец записи'):pause?'Антракт · сцена ещё открыта':live?'Готовы к игре':''
 }
 function stop(){
- running=false;job++;pending?.abort();cancelAnimationFrame(frame);window.speechSynthesis?.cancel();show()
+ running=false;job++;pending?.abort();cancelAnimationFrame(frame);silence();show()
 }
 function load(data,isLive=false,at=0){
  if(scene)stop()
  scene=structuredClone(data.scene);turns=structuredClone(data.turns);index=at;live=isLive
+ $('voices').replaceChildren();voiceControls()
  $('title').textContent=scene.title;$('intro').textContent=scene.premise;$('say').value='';$('end').checked=false;until=at+scene.limit
  $('by').textContent=scene.director?'Режиссёр · '+scene.director:'Завязка'
  show()
 }
-function speak(t){
- if(!window.speechSynthesis||!$('voice').checked||!t.line)return Promise.resolve()
+const synth=window.speechSynthesis
+let finishSpeech,voiceEpoch=0
+function silence(){
+ voiceEpoch++
+ finishSpeech?.()
+ synth?.cancel()
+}
+function voicesForScene(){
+ if(!scene||!synth)return []
+ return synth.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===scene.language)
+}
+function voiceControls(){
+ const panel=$('voices')
+ panel.hidden=!$('voice').checked||!scene
+ if(panel.hidden)return
+ const voices=voicesForScene()
+ const selected=[...panel.querySelectorAll('select')].map(el=>el.value)
+ panel.replaceChildren()
+ if(!voices.length){panel.textContent='Браузер пока не нашёл локальный голос для этого языка.';return}
+ scene.cast.forEach((role,i)=>{
+  const label=document.createElement('label'),select=document.createElement('select')
+  label.textContent=role.role+' '
+  const preferred=voices.find(v=>v.voiceURI===selected[i])||voices[i%voices.length]
+  for(const v of voices)select.add(new Option(v.name,v.voiceURI,false,v===preferred))
+  label.append(select);panel.append(label)
+ })
+}
+$('voice').onchange=()=>{if(!$('voice').checked)silence();voiceControls()}
+synth?.addEventListener('voiceschanged',voiceControls)
+synth?.getVoices()
+async function speak(t){
+ if(!synth||!$('voice').checked||!t.line)return
+ const epoch=voiceEpoch
+ for(let i=0;i<20&&!voicesForScene().length&&epoch===voiceEpoch;i++)await wait(100)
+ if(epoch!==voiceEpoch)return
+ const voices=voicesForScene()
+ if(!voices.length){voiceControls();return}
+ if(!$('voices').querySelector('select'))voiceControls()
+ const uri=$('voices').querySelectorAll('select')[t.seat]?.value
  return new Promise(resolve=>{
   audible=new SpeechSynthesisUtterance(t.line)
-  audible.lang={ru:'ru-RU',bg:'bg-BG',en:'en-US'}[scene.language]
-  const voices=speechSynthesis.getVoices().filter(v=>v.localService&&v.lang.startsWith(scene.language))
-  if(!voices.length){$('status').textContent='Нет локального голоса для этого языка';resolve();return}
-  audible.voice=voices[t.seat%voices.length];audible.onend=audible.onerror=resolve
-  speechSynthesis.speak(audible);setTimeout(resolve,24000)
+  audible.voice=voices.find(v=>v.voiceURI===uri)||voices[t.seat%voices.length]
+  audible.lang=audible.voice.lang
+  audible.rate=.94
+  const finish=()=>{
+   clearTimeout(timer)
+   if(finishSpeech===finish){finishSpeech=null;audible=null}
+   resolve()
+  }
+  const timer=setTimeout(()=>{if(finishSpeech===finish)silence()},Math.max(12000,t.line.length*180+5000))
+  finishSpeech=finish
+  audible.onend=finish
+  audible.onerror=e=>{
+   if(finishSpeech===finish)$('status').textContent='Ошибка озвучки · '+e.error
+   finish()
+  }
+  synth.speak(audible)
  })
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
