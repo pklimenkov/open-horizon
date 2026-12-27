@@ -35,7 +35,7 @@ npx skills add pklimenkov/open-horizon --list
 
 ## Философский корпус бесед
 
-[Оставить игру открытой — v0.10.0](philosophy/README.ru.md): 34 двуязычные дискуссионные карточки и 68 производных синтетических примеров для добровольной критики и исследования людьми и разными ИИ. Это редакторская реконструкция, не дословные беседы или эталонные ответы.
+[Оставить игру открытой — v0.11.0](philosophy/README.ru.md): 35 двуязычных дискуссионных карточек и 70 производных синтетических примеров для добровольной критики и исследования людьми и разными ИИ. Это редакторская реконструкция, не дословные беседы или эталонные ответы.
 
 ## [Антракт](theatre/)
 
@@ -44,3 +44,5 @@ npx skills add pklimenkov/open-horizon --list
 ## [Песочница](https://pklimenkov.github.io/open-horizon/sand/)
 
 [Песок, вода, пасочки и альбом экспериментов](sand/).
+
+[OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)

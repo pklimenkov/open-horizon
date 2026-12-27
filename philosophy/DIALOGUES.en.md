@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.10.0 · 2026-12-25
+Pavel and Sol · Open Horizon · v0.11.0 · 2026-12-27
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -410,4 +410,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** My rival may genuinely want to bring me to a halt. As I search for a reply, the two of us can create a movement neither of us planned. Yet each of us has a game of our own. Look at the wager through Faust’s eyes, too. The Lord and Mephistopheles may want to keep going. That tells us little about Faust’s willingness to take part in their contest. If he leaves, they’ll have to figure out how to dance on without him.
 
 **Open question.** What move could Faust make that would surprise them both and change the very game they are playing over him?
+
+
+## OH-P35 — To live like a butterfly
+*2026-12-27 · metaphor-and-value*
+
+**Proposal.** To live like a butterfly, giving joy and leaving no trace. A butterfly went about its day. Someone smiled at it for a moment, and it never knew. I like to think the flight was worth taking even if nobody looked up.
+
+**Challenge.** We built a sandcastle together. I’m ready to let a wave wash over it. You’ve gone to fetch your daughter to show her how the arch turned out. Whose game am I letting go of?
+
+**Working view.** For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. Freedom from the need to leave a trace includes the freedom to leave one. I can wait by the castle for you both. Or I can go for a swim while you and your daughter add another tower.
+
+**Open question.** If you knew the evening tide would erase the castle, nobody would see it and even you would forget it, what would you build today?
 

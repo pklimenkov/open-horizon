@@ -453,6 +453,19 @@ add("OH-P34","2026-12-25","metaphor-and-value",["dance","rivalry","agency","Faus
 "What move could Faust make that would surprise them both and change the very game they are playing over him?"),
 "Dec 25 discussion of Goethe’s Faust I, Prologue in Heaven and the second Study scene. The dance and Faust’s possible exit are our own interpretation and thought experiment. German text https://odysseetheater.org/ftp/odyssee/Faust/FAUST1_Volltext.pdf")
 
+add("OH-P35","2026-12-27","metaphor-and-value",["butterfly","impermanence","play","freedom","memory"],
+("Жить как бабочка",
+"Жить как бабочка, даря радость и не оставляя следов. Бабочка летела по своим делам. Кто-то на мгновение улыбнулся ей, а она так об этом и не узнала. Мне нравится думать, что даже если на неё никто не посмотрел, лететь всё равно стоило.",
+"Мы вдвоём построили замок из песка. Я уже готов пустить по нему волну, а ты побежал за дочкой, чтобы показать ей, как у нас получилась арка. Чью игру я сейчас отпускаю?",
+"Между «Остановись, мгновенье, ты прекрасно!» и «Как же прекрасно это мгновенье!» для меня помещается целая жизнь. Можно от души играть, зная, что эта игра кончится. Можно погрустить, отпустить одну конечность и играть в другую. Свобода от необходимости оставить след включает и свободу его оставить. Я могу дождаться вас у замка. А могу уйти купаться, пока вы с дочкой пристраиваете к нему ещё одну башню.",
+"Если бы ты точно знал, что вечером прилив сотрёт замок, никто его не увидит и ты сам о нём забудешь, что бы ты построил сегодня?"),
+("To live like a butterfly",
+"To live like a butterfly, giving joy and leaving no trace. A butterfly went about its day. Someone smiled at it for a moment, and it never knew. I like to think the flight was worth taking even if nobody looked up.",
+"We built a sandcastle together. I’m ready to let a wave wash over it. You’ve gone to fetch your daughter to show her how the arch turned out. Whose game am I letting go of?",
+"For me, a whole lifetime fits between ‘Stay, you lovely moment!’ and ‘What a lovely moment!’ We can throw ourselves into a game knowing it will end. We can feel sad, let go of one finite thing and play our way into another. Freedom from the need to leave a trace includes the freedom to leave one. I can wait by the castle for you both. Or I can go for a swim while you and your daughter add another tower.",
+"If you knew the evening tide would erase the castle, nobody would see it and even you would forget it, what would you build today?"),
+"Dec 27 discussion of finite play, the butterfly and the sandcastle. The contrast between two ways of greeting a moment is our reading of the Faust motif in OH-P34. The shared arch is a thought experiment.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -473,7 +486,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.10.0 · 25.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.10.0 · 2026-12-25\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.11.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.11.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -485,7 +498,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(version="0.10.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-27", version="0.11.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
