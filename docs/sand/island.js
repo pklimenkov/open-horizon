@@ -173,3 +173,13 @@ setInterval(()=>{
  if(dirty)mesh()
 },65)
 mesh();look()
+import {archive} from './archive.js'
+archive($('album'),'3d-',item=>{
+ if(!watch)return
+ let idx=entries.findIndex(p=>p.number===item.number)
+ if(idx===-1){
+  idx=entries.push(item)-1
+  $('photos').add(new Option('Кадр '+item.number,idx))
+ }
+ $('photos').selectedIndex=idx;photo('after')
+})

@@ -29,6 +29,7 @@ const assert=require('node:assert/strict')
   if(process.argv[2]){
    await p.click('#agents');await p.waitForSelector('#photos option',{state:'attached'})
    console.log(await p.textContent('#note'))
+   await p.click('#album form button');await p.waitForFunction(()=>document.querySelector('#note').textContent.startsWith('№ 1 ·'))
    await p.click('#before');await p.click('#fork')
   }
   assert.deepEqual(errors,[])

@@ -29,6 +29,7 @@ const assert=require('node:assert/strict')
   if(process.argv[2]){
    await p.click('#watch');await p.waitForSelector('#log button')
    console.log(await p.textContent('#log'))
+   await p.click('#cloud form button');await p.waitForFunction(()=>document.querySelector('#note').textContent.startsWith('Кадр 1 ·'))
    await p.click('#replay');await p.waitForTimeout(1300)
    await p.locator('#log button').last().click()
    await p.click('#fork');assert(await p.isVisible('#tools'))

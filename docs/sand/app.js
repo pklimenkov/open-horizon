@@ -143,3 +143,11 @@ $('replay').onclick=async()=>{
  photo(album.photos.length-1)
 }
 if(location.hash==='#agents')loadAlbum()
+import {archive} from './archive.js'
+archive($('cloud'),'',item=>{
+ if(!cloud)return
+ version++;hover=null;selected=item.number
+ w=new World(item.after);dirty=true
+ $('note').textContent='Кадр '+item.number+' · '+item.model+' · '+item.idea
+ $('fork').disabled=false
+})
