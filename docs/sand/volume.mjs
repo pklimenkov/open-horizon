@@ -124,7 +124,7 @@ export function school(){
   const r=z===16?6:5
   put('tower',x,z,r);put('spire',x,z,r,8+Math.floor(2.3*r))
  }
- put('tower',36,24,7);put('spire',36,24,6,24)
+ put('tower',36,27,5);put('spire',36,27,7,20)
  w.settle()
  return w
 }

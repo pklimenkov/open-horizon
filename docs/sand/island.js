@@ -106,7 +106,7 @@ $('school').onclick=()=>reset(school())
 $('turn').onclick=()=>{turn=1-turn;$('turn').textContent='Форма '+(turn?'↕':'↔')}
 $('size').oninput=()=>$('r').value=$('size').value
 function mode(spin){
- watch=false;w=own;dirty=true;orbit=spin
+ watch=false;marker.visible=false;w=own;dirty=true;orbit=spin
  $('album').hidden=true;$('tools').hidden=$('actions').hidden=false
  for(const name of ['build','rotate','agents'])$(name).classList.toggle('on',name===(spin?'rotate':'build'))
  say(spin?'Потяните остров, чтобы осмотреть его со всех сторон.':'Правая кнопка вращает остров. Колесо приближает. Левой кнопкой можно строить и копать.')
@@ -136,7 +136,10 @@ let entries
 function photo(which){
  const p=entries[+$('photos').value]
  w=new Sand(p[which]);dirty=true
- say(p.number+' · '+p.model+' · '+p.idea+' · Изменено ячеек: '+p.changed)
+ const m=p.move
+ say('№ '+p.number+' · '+p.model+' · '+p.idea+(m?' · '+names[m.tool]+' ('+[m.x,m.y,m.z].join(', ')+')':'')+' · Изменено ячеек '+p.changed)
+ marker.visible=!!m
+ if(m){marker.position.set(m.x+.5,m.y+.5,m.z+.5);marker.scale.setScalar(m.r)}
 }
 $('photos').onchange=$('after').onclick=()=>photo('after')
 $('before').onclick=()=>photo('before')

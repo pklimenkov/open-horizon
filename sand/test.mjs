@@ -32,7 +32,7 @@ for(const kind of ['rain','storm']){
 import {school,Sand,index} from '../docs/sand/volume.mjs'
 import {stl} from '../docs/sand/mesh.mjs'
 const island=school(),original=island.save()
-assert(island.top(36,24)>38)
+assert(island.top(36,27)>38)
 assert.equal(island.c[index(36,10,39)],0)
 assert.equal(island.c[index(36,21,39)],2)
 const bytes=stl(island)
@@ -43,6 +43,17 @@ assert.notDeepEqual(island.save(),original)
 const flooded=new Sand(original)
 for(let i=0;i<195;i++)flooded.rain(true,i)
 flooded.settle(90)
-console.log('After 3D storm',flooded.top(36,24))
-assert(flooded.top(36,24)<25)
+console.log('After 3D storm',flooded.top(36,27))
+assert(flooded.top(36,27)<25)
 console.log('Volume physics passed')
+const mesh=new DataView(bytes),edges=new Map()
+for(let k=84;k<bytes.byteLength;k+=50){
+ const p=[12,24,36].map(offset=>[0,4,8].map(i=>mesh.getFloat32(k+offset+i,true)).join(','))
+ for(let i=0;i<3;i++){
+  const a=p[i],b=p[(i+1)%3],edge=[a,b].sort().join('/')
+  const v=edges.get(edge)||[0,0]
+  v[0]++;v[1]+=a>b?1:-1;edges.set(edge,v)
+ }
+}
+for(const v of edges.values())assert.deepEqual(v,[2,0])
+console.log('STL paired edges',edges.size)
