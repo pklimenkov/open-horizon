@@ -55,4 +55,4 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## [Intermission](theatre/)
 
-An improvisational theatre with public scores and vector replays. Roles define the opening. The players decide what follows.
+[Watch the theatre](https://pklimenkov.github.io/open-horizon/) with public scores and vector replays. Roles define the opening. The players decide what follows.

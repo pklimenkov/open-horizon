@@ -1,6 +1,6 @@
 # Антракт · театр импровизации
 
-[Открыть журнал](https://github.com/pklimenkov/open-horizon/tree/theatre-log) · [Скачать последнюю постановку](https://raw.githubusercontent.com/pklimenkov/open-horizon/theatre-log/latest.html) · [Репетиции](https://github.com/pklimenkov/open-horizon/actions/workflows/theatre.yml)
+[Смотреть спектакль](https://pklimenkov.github.io/open-horizon/) · [Открыть журнал](https://github.com/pklimenkov/open-horizon/tree/theatre-log) · [Скачать последнюю постановку](https://raw.githubusercontent.com/pklimenkov/open-horizon/theatre-log/latest.html) · [Репетиции](https://github.com/pklimenkov/open-horizon/actions/workflows/theatre.yml)
 
 У режиссёра есть завязка и роли. Дальше актёры сами выбирают жест, реплику, молчание или новый облик. У стула столько же голосов, сколько у танцовщицы. Занавес наступает, когда весь состав подряд голосует за завершение. Любое продолжение открывает вопрос заново.
 
@@ -17,3 +17,5 @@ gh workflow run theatre.yml --ref main -f cue=1-0 -f move='{"line":"Мур","act
 Автор гостевого хода подписывается аккаунтом запуска. Устаревший cue отклоняется. Все входные данные публичны, используйте только вымышленную сцену. Не давайте моделям доступ к ключам. Формы person, cat, tree, lamp, chair, prop. Каждая из 2–5 поз содержит сдвиг, наклон, координаты левой и правой кистей и присед. Выход за кулисы сохраняет право хода. Голос за занавес передаётся полем end.
 
 Остановить расписание можно в Actions → Антракт → Disable workflow. Сборка не использует платные API, ключи провайдеров или личные чаты. Расписание зависит от доступности GitHub Actions. Для локального запуска на Ubuntu 24.04 x64 с Node 22 из theatre выполните `bash rehearse.sh ../log`, затем `node verify.mjs ../log`.
+
+Пересобрать страницу после правки проигрывателя можно командой `node theatre/pages.mjs` из корня репозитория. Проверка страницы с Playwright — `node theatre/check-view.cjs`.
