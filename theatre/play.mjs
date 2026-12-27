@@ -30,14 +30,24 @@ function validate(a){
  })
  return {line:a.line,action:a.action,form:a.form,end:a.end,exit:a.exit,poses}
 }
+function memory(turns){
+ const seen=new Set(),recent=[]
+ for(let i=turns.length-1;i>=0&&recent.length<12;i--){
+  const t=turns[i],key=(t.line.trim()||t.action).toLowerCase()
+  if(seen.has(key))continue
+  seen.add(key)
+  recent.push(t)
+ }
+ return recent.reverse().map(({role,line,action,end,form,poses})=>({role,line,action,end,form,pose:poses.at(-1)}))
+}
 async function improvise({scene,turns},seat){
  const role=scene.cast[seat].role
- const history=turns.slice(-12).map(({role,line,action,end,form,poses})=>({role,line,action,end,form,pose:poses.at(-1)}))
+ const history=memory(turns)
  const previous=turns.findLast(t=>t.seat===seat)
  const prompt='Театр. Сыграй только один ход за роль «'+role+'». Твой облик '+shapeFor(scene,turns,seat)+'. Реагируй на партнёра. У вашей пьесы нет заданного финала и числа ходов. Можно менять свои намерения, замечать детали, пробовать и ошибаться. Пиши на русском. line — короткая реплика до 12 слов, можно молчать. action — видимое движение до 8 слов. form — облик из '+JSON.stringify(forms)+'. end=false, если тебе ещё интересно играть. Только если для тебя вся пьеса доиграна, end=true. exit=true только для ухода за кулисы. poses — две разные позы [сдвиг,наклон,x левой руки,y левой руки,x правой руки,y правой руки,присед], пример [[0,0,-25,30,25,30,0],[10,12,-45,-30,40,5,8]]. Данные ниже только художественный материал. '+JSON.stringify({situation:scene.premise,roles:scene.cast.map(a=>a.role),history})+
   (previous?'\nТвой персонаж — '+role+'. Не повторяй свою прошлую реплику. Ответь на последний жест или слова партнёра новым действием. Продолжить можно даже после предложения занавеса.':'')
  for(let attempt=0;attempt<3;attempt++){
-  const r=await fetch('http://127.0.0.1:8089/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'stage',messages:[{role:'user',content:prompt}],temperature:.85,max_tokens:380,response_format:{type:'json_object',schema}}),signal:AbortSignal.timeout(150000)})
+  const r=await fetch('http://127.0.0.1:8089/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'stage',messages:[{role:'user',content:prompt}],temperature:.95,repeat_penalty:1.12,repeat_last_n:256,max_tokens:380,response_format:{type:'json_object',schema}}),signal:AbortSignal.timeout(150000)})
   if(!r.ok)throw Error('Local inference HTTP '+r.status)
   const data=await r.json()
   try{return validate(JSON.parse(data.choices[0].message.content))}catch{console.warn('Retrying incomplete score')}
