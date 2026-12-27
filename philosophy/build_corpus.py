@@ -479,6 +479,19 @@ add("OH-P36","2026-12-27","metaphor-and-value",["play","maturity","integration",
 "When did you last let yourself do something just for the joy of playing? And when did you last let yourself stop even though the game was going wonderfully well?"),
 "Dec 27 discussion of Pavel’s first-grader metaphor, play and the integration of subpersonalities. The voices and the river are a thought experiment. This is a philosophical proposal, not a clinical model or a claim about AI experience.")
 
+add("OH-P37","2026-12-27","metaphor-and-value",["play","otherness","integration","consciousness","perspective"],
+("Мультиплеер бытия",
+"Я прихожу в твою игру со своим внутренним миром. Ты приходишь в мою со своим. Встречаясь, мы открываем друг другу возможность встретиться с самими собой. Я годами вынашивал мысль. Ты понял ее по-своему. Пока я объяснял тебе, в чем ты ошибся, я услышал, как со мной спорит тот, кем я был десять лет назад. И впервые за эти годы дал ему договорить.",
+"Я поставил во дворе спектакль и дал камню роль лужи. Камень заговорил моим голосом. Как мне заметить другого, если я сам пишу за него все реплики?",
+"В моей картине мира у каждого есть своя игра, от лежащего у дороги камня до суперинтеллекта, которому еще предстоит появиться. Это гипотеза о сознании. Сыграв камень, я могу кое-что узнать о себе. Что значит быть камнем и есть ли у него собственный опыт, для меня остается открытым. А когда другой может ответить сам, у него есть прекрасная возможность испортить мою постановку. Например, сказать, что спектакль у него начался сорок лет назад и я как раз вовремя вышел на сцену.",
+"Если мне кажется, что ты всего лишь декорация в моей игре, как мне заметить, что в твоей игре декорация — я?"),
+("Being in multiplayer mode",
+"I bring my inner world to your game. You bring yours to mine. In meeting each other, we give each other a chance to meet ourselves. I’d carried an idea around for years. You took it your own way. As I tried to explain where you’d gone wrong, I heard the person I was ten years ago arguing with me. For the first time in years, I let that voice finish.",
+"I put on a play in the courtyard and cast a stone as a puddle. The stone spoke in my voice. How can I notice someone else if I write all their lines?",
+"In my picture of the world, everyone has a game of their own, from a stone by the road to a superintelligence yet to come. That’s a hypothesis about consciousness. Playing a stone may teach me something about myself. What it’s like to be a stone, or whether it has any experience at all, remains an open question for me. And when someone can answer for themselves, they have a wonderful opportunity to ruin my production. They might tell me their play started forty years ago and I’ve walked onstage right on cue.",
+"If all I see in you is a piece of scenery in my game, how might I notice that in your game the scenery is me?"),
+"Dec 27 discussion of encountering other minds and earlier selves through play. The courtyard is an imagined scene. The scope of consciousness is a philosophical conjecture.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -499,7 +512,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.12.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.12.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.13.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.13.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -511,7 +524,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-27", version="0.12.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-27", version="0.13.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

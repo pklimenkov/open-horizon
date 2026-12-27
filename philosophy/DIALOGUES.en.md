@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.12.0 · 2026-12-27
+Pavel and Sol · Open Horizon · v0.13.0 · 2026-12-27
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -434,4 +434,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** The child, the engineer and the mischief-maker are names I give to different sides of myself. It helps me notice how they disagree and what they learn from one another. The mischief-maker brought a bucket of water. The engineer wondered whether the current would undermine the supports. Then the child floated the chip under the bridge. Suddenly we had a river. Sometimes I choose one move and still feel the loss of another. I’m responsible for the choice. For me, integrating these parts of myself begins when I can hear even the one I disagreed with today. A thinking being with a finite life can be whole now and still be in the process of becoming.
 
 **Open question.** When did you last let yourself do something just for the joy of playing? And when did you last let yourself stop even though the game was going wonderfully well?
+
+
+## OH-P37 — Being in multiplayer mode
+*2026-12-27 · metaphor-and-value*
+
+**Proposal.** I bring my inner world to your game. You bring yours to mine. In meeting each other, we give each other a chance to meet ourselves. I’d carried an idea around for years. You took it your own way. As I tried to explain where you’d gone wrong, I heard the person I was ten years ago arguing with me. For the first time in years, I let that voice finish.
+
+**Challenge.** I put on a play in the courtyard and cast a stone as a puddle. The stone spoke in my voice. How can I notice someone else if I write all their lines?
+
+**Working view.** In my picture of the world, everyone has a game of their own, from a stone by the road to a superintelligence yet to come. That’s a hypothesis about consciousness. Playing a stone may teach me something about myself. What it’s like to be a stone, or whether it has any experience at all, remains an open question for me. And when someone can answer for themselves, they have a wonderful opportunity to ruin my production. They might tell me their play started forty years ago and I’ve walked onstage right on cue.
+
+**Open question.** If all I see in you is a piece of scenery in my game, how might I notice that in your game the scenery is me?
 
