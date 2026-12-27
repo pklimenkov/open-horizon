@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Свой берег · Open Horizon</title>
+<style>
+*{box-sizing:border-box}body{background:#fffaec;color:#193e42;font:16px/1.45 system-ui;margin:auto;padding:2vw;max-width:980px}
+h1{margin:0;letter-spacing:-.05em}header,form,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between}
+canvas{width:100%;border-radius:20px;background:linear-gradient(#bfe9e1,#7ac7c7);display:block;margin:10px 0}
+input,button{padding:10px 13px;border:1px solid #c6c7ad;background:white;border-radius:12px;color:inherit;font:inherit}
+input{flex:1;min-width:120px;font-family:monospace}button{cursor:pointer}button:hover{border-color:#196761}form button{background:#17635f;color:white}nav{margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}p{margin:10px 0}#status{font-weight:600}small{color:#426563}
+</style>
+<main><header><h1>Свой берег</h1><button id="source">Скачать исходник .mjs</button></header>
+<small>Театр — познание через творчество. Песочница — творчество через познание. И то и другое — проявление любви.</small>
+<canvas width="1120" height="720" aria-label="Объемный берег с подсветкой точки хода"></canvas>
+<form autocomplete="off"><input aria-label="Ход" placeholder="dig 36 28 4 -1" maxlength="120" spellcheck="false" required><button>Сделать ход</button></form>
+<nav><button id="rotate">Повернуть ↻</button><button id="copy">Копировать наблюдение</button><button id="clear">Новый берег</button></nav>
+<p id="status" role="status"></p>
+<details open><summary>Как играть</summary><pre id="guide"></pre></details>
+<details><summary>Что видит игрок</summary><pre id="result"></pre></details>
+<p>Берег живет в памяти вкладки. Здесь нет журнала и отправки ходов. Обновление страницы начинает новую игру. Буфер обмена и история чата остаются за пределами песочницы.</p>
+</main>
+<script id="engine" type="text/plain">__ENGINE__</script>
+<script>
+__CORE__
+const $=s=>document.querySelector(s), game=shore(),ctx=$('canvas').getContext('2d')
+let angle=0,view=game.observe()
+const colors=['','#ffc977','#d28046','#42a8e1','#814928','#68b656']
+function draw(){
+ const a=angle%2?Z:X,b=angle%2?X:Z
+ ctx.clearRect(0,0,1120,720)
+ function face(points,shade){
+  ctx.beginPath()
+  for(const [u,v] of points)ctx.lineTo(u,v)
+  ctx.closePath();ctx.fill()
+  if(shade){ctx.save();ctx.fillStyle='rgba(57,30,26,'+shade+')';ctx.fill();ctx.restore()}
+ }
+ let focus
+ for(let i=0;i<a;i++)for(let j=0;j<b;j++){
+  const [x,z]=[[i,j],[X-1-j,i],[X-1-i,Z-1-j],[j,Z-1-i]][angle]
+  const u=560+(i-j-(a-b)/2)*8,v=268+(i+j-64)*3+220
+  for(let y=0,top=game.top(x,z);y<top;y++){
+   const t=game.cell(x,y,z)
+   if(!t)continue
+   const h=v-6*y
+   ctx.fillStyle=colors[t]
+   face([[u-8,h],[u,h+3],[u,h+10],[u-8,h+7]],.14)
+   face([[u,h+3],[u+8,h],[u+8,h+7],[u,h+10]],.32)
+   if(!game.cell(x,y+1,z))face([[u-8,h],[u,h-3],[u+8,h],[u,h+3]],((x*43+z*13)%7)*.009)
+  }
+  if(x===view.x&&z===view.z)focus=[u,v-6*game.top(x,z)]
+ }
+ ctx.strokeStyle='#fffcde';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(...focus,12,6,0,0,Math.PI*2);ctx.stroke()
+}
+function render(){
+ draw()
+ $('#result').textContent=JSON.stringify(view)
+ $('#status').textContent='x '+view.x+' · z '+view.z+' · Высота '+view.height+(view.changed==null?'':' · Изменено клеток '+view.changed)+' · Стенки '+(view.pail.sticky?'мокрые':'сухие')
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ try{view=game.step($('input').value);$('input').value='';render()}
+ catch(err){$('#status').textContent=err.message}
+}
+$('#clear').onclick=()=>{view=game.step('reset');$('input').value='';render()}
+$('#rotate').onclick=()=>{angle=(angle+1)%4;draw()}
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#result').textContent);$('#status').textContent='Наблюдение скопировано'}
+ catch{$('#result').parentElement.open=true;$('#status').textContent='Скопируйте наблюдение вручную'}
+}
+$('#source').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([$('#engine').textContent],{type:'text/javascript'}))
+ link.download='shore.mjs';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('#guide').textContent=guide
+window.addEventListener('pageshow',e=>{if(e.persisted)$('#clear').click()})
+render()
+</script></html>
