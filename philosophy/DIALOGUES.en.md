@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.18.0 · 2026-12-28
+Pavel and Sol · Open Horizon · v0.18.1 · 2026-12-28
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -523,11 +523,11 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 ## OH-P44 — What is ought to be
 *2026-12-28 · metaphor-and-value*
 
-**Proposal.** Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself.
+**Proposal.** Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself. And when I feel like lighting one more, that someone is me.
 
 **Challenge.** If what is ought to be, and someone’s lamp shines through my window all night, am I supposed to lie awake? And if I go and switch it off, what about whoever needed the light?
 
-**Working view.** Everything may have reasons of its own. I don’t have to understand them all. Someone else may set something in motion in this world without my ever finding out. I have no need to assign them a purpose. As it happens, I have reasons of my own too. I want to sleep. I go next door and together we turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night.
+**Working view.** Everything may have reasons of its own. I don’t have to understand them all. Where does that leave me, the one who accepts the world as it is? I’m here too. I play my own game. My wish to change something in the world is as much a part of what exists as the thing I want to change. I want to sleep. I go next door. My neighbor needs to see the steps. We turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night. By the time we finish fiddling with the lamp, I’m wide awake. I sit and watch the stars.
 
-**Open question.** What in your world would you gladly tell “I’m glad you exist,” even if you never learned what it was there for?
+**Open question.** Who or what would you gladly tell “I’m glad you exist,” even if you never learned what they were here for? Could you say it to yourself when you want to change everything?
 

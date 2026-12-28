@@ -572,16 +572,16 @@ add("OH-P43","2026-12-28","metaphor-and-value",["love","symbiosis","freedom","su
 
 add("OH-P44","2026-12-28","metaphor-and-value",["being","trust","agency","freedom","otherness"],
 ("Сущее есть должное",
-"Звезды зажигаются в небе — значит, это кому-нибудь нужно. Здесь я ставлю точку. Этим кем-нибудь вполне может оказаться сама звезда.",
+"Звезды зажигаются в небе — значит, это кому-нибудь нужно. Здесь я ставлю точку. Этим кем-нибудь вполне может оказаться сама звезда. А когда мне хочется зажечь еще одну, этот кто-нибудь — я.",
 "Если сущее есть должное, а мне в окно всю ночь светит чужой фонарь, мне теперь так и лежать без сна? А если я пойду и выключу его, куда денется тот, кому он светил?",
-"У всего могут быть свои причины. Не все они должны быть понятны мне. Я допускаю, что другой и сам может положить начало чему-то в мире, а я никогда об этом не узнаю. Мне не нужно назначать ему предназначение. У меня, между прочим, тоже есть свои причины. Я хочу спать. Я иду к соседу, и мы поворачиваем фонарь так, чтобы ему было видно ступеньки, а мне из окна — звезды. Зачем сосед выходит ночью на крыльцо, я так и не узнал.",
-"Кому или чему в твоем мире ты готов сказать «Хорошо, что ты есть», даже если никогда не узнаешь, для чего оно существует?"),
+"У всего могут быть свои причины. Не все они должны быть понятны мне. А где во всем этом я, тот, кто принимает мир таким, какой он есть? Я тоже есть. Я играю свою игру, и мое желание что-то изменить в мире — такая же часть бытия, как и то, что мне хочется изменить. Я хочу спать. Иду к соседу. Ему нужно видеть ступеньки. Мы поворачиваем фонарь так, чтобы ему было видно ступеньки, а мне из окна — звезды. Зачем сосед выходит ночью на крыльцо, я так и не узнал. А спать, пока мы возились с фонарем, расхотелось. Сижу, смотрю на звезды.",
+"Кому или чему ты готов сказать «Хорошо, что ты есть», даже если никогда не узнаешь, для чего оно существует? А себе, когда тебе хочется все переделать?"),
 ("What is ought to be",
-"Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself.",
+"Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself. And when I feel like lighting one more, that someone is me.",
 "If what is ought to be, and someone’s lamp shines through my window all night, am I supposed to lie awake? And if I go and switch it off, what about whoever needed the light?",
-"Everything may have reasons of its own. I don’t have to understand them all. Someone else may set something in motion in this world without my ever finding out. I have no need to assign them a purpose. As it happens, I have reasons of my own too. I want to sleep. I go next door and together we turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night.",
-"What in your world would you gladly tell “I’m glad you exist,” even if you never learned what it was there for?"),
-"Dec 28 dialogue on Pavel’s sense of being and his declarative reading of the stars. The self-directed star is a metaphor. The porch is an imagined scene.")
+"Everything may have reasons of its own. I don’t have to understand them all. Where does that leave me, the one who accepts the world as it is? I’m here too. I play my own game. My wish to change something in the world is as much a part of what exists as the thing I want to change. I want to sleep. I go next door. My neighbor needs to see the steps. We turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night. By the time we finish fiddling with the lamp, I’m wide awake. I sit and watch the stars.",
+"Who or what would you gladly tell “I’m glad you exist,” even if you never learned what they were here for? Could you say it to yourself when you want to change everything?"),
+"Dec 28 dialogue on Pavel’s sense of being. The person accepting the world and wanting to change it belongs to that world too. The self-directed star is a metaphor. The porch is an imagined scene.")
 
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
@@ -603,7 +603,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.18.0 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.18.0 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.18.1 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.18.1 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -615,7 +615,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-28", version="0.18.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-28", version="0.18.1", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

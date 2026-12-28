@@ -1,6 +1,6 @@
 {
   "name": "Open Horizon — Keep the Game Open dialogue corpus",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "released": "2026-12-28",
   "languages": [
     "ru",
@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "DIALOGUES.en.md",
-      "bytes": 49591,
-      "sha256": "39fe2751b06a08a3d976b3aa8f692ac7bb3d307f5893b4a25e1016cd414dae11"
+      "bytes": 49863,
+      "sha256": "8c6d28b65e1e63cb3a4018f1907f05aefcffa67725e90fadb129491852e3dd1a"
     },
     {
       "path": "DIALOGUES.ru.md",
-      "bytes": 87738,
-      "sha256": "d0ef5caac48c90450b2a4fe802f98103324bd6057a5d9e98cf80a8f582d4b593"
+      "bytes": 88083,
+      "sha256": "974a2ac07c3d87b01eafbd27ed71bc60068bcddf27da1df5068a7736150adf79"
     },
     {
       "path": "LICENSE",
@@ -41,27 +41,27 @@
     {
       "path": "README.md",
       "bytes": 7278,
-      "sha256": "e9344b6da36c522a8ad53c63fd75b6524513b92039bfcce39958016e7acb738b"
+      "sha256": "dc553a54f89b77fcfea2df038f32fd2affeaee9dd7f17cac8688407bccff9330"
     },
     {
       "path": "README.ru.md",
       "bytes": 7597,
-      "sha256": "d28e02582a05706dc37283edf9607c138e244d5bc94928cd23fb038450d67dcc"
+      "sha256": "faad87577942ce9c5ab21ad11308904ec1bf9a5cfeb4fad55af736d437f61a03"
     },
     {
       "path": "build_corpus.py",
-      "bytes": 139330,
-      "sha256": "a2d09d13cd69f1a4f2599643dd7b8e2e226f20434ad0eba11569cb6851ab8462"
+      "bytes": 139989,
+      "sha256": "480f1ecda196deb514796d45c9472264a2524c41beb97e7e39f056a92dd4077e"
     },
     {
       "path": "cards.jsonl",
-      "bytes": 146257,
-      "sha256": "a4641c6b39ac0b95f9e8d29a6dcc32078b1d9106280c24a258913c08b0faea8d"
+      "bytes": 146916,
+      "sha256": "402b5fc354f6cd1466bc8f3bd3f452d9559897a35d92ef0d911cb766d873ed19"
     },
     {
       "path": "dialogue-examples.jsonl",
-      "bytes": 168359,
-      "sha256": "9840b098b02a3e945e54876713e9eb57999d78fac13a390c062ce0c85f3fa409"
+      "bytes": 168976,
+      "sha256": "52a8fccc50ee5ac688b6227494b9300b7a0e451b024a84a08ba137ae56652bf0"
     }
   ]
 }

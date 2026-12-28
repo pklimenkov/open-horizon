@@ -1,4 +1,4 @@
-# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.18.0
+# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.18.1
 
 2026-12-28 · Pavel (human participant) and Sol (AI collaborator)
 
