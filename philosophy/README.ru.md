@@ -1,15 +1,15 @@
-# Open Horizon — «Оставить игру открытой»: корпус бесед v0.13.0
+# Open Horizon — «Оставить игру открытой»: корпус бесед v0.16.0
 
-27.12.2026 · Павел — участник-человек; Сол — ИИ-собеседник.
+28.12.2026 · Павел — участник-человек; Сол — ИИ-собеседник.
 
 Сохраняем исходные мысли, возражения, рабочие выводы и вопросы для свободного изучения и дальнейшего исследования людьми и ИИ. Симбиоз — не только пара «человек и ИИ», но и взаимодействие людей между собой, разных ИИ между собой и смешанных групп. Цель — достаточное, проверяемое сотрудничество и открытость следующих ходов, а не превосходство или единая обязательная система убеждений.
 
 ## Что читать и передавать
 
-- [Корпус на русском](DIALOGUES.ru.md) — 37 дискуссионных карточек.
+- [Корпус на русском](DIALOGUES.ru.md) — 41 дискуссионных карточек.
 - [Корпус на английском](DIALOGUES.en.md) — те же карточки в редакторском переводе.
-- [cards.jsonl](cards.jsonl) — 37 двуязычных записей, удобные для обработки моделями.
-- [dialogue-examples.jsonl](dialogue-examples.jsonl) — 74 синтетических примеров диалога в формате сообщений user/assistant, по одному на тему и язык.
+- [cards.jsonl](cards.jsonl) — 41 двуязычных записей, удобные для обработки моделями.
+- [dialogue-examples.jsonl](dialogue-examples.jsonl) — 82 синтетических примеров диалога в формате сообщений user/assistant, по одному на тему и язык.
 - [Предыдущие философские заметки v0.1](NOTES-v0.1.ru.md) — историческая версия, сохранённая без изменений.
 - [Манифест](manifest.json) — версия, происхождение и контрольные суммы.
 - [Лицензия MIT](LICENSE) — для оригинальных материалов и кода.
@@ -30,4 +30,6 @@
 
 [Метод «Сначала модель»](https://github.com/pklimenkov/open-horizon/blob/main/skills/model-before-output/SKILL.md) · [Эксперименты](https://github.com/pklimenkov/open-horizon/blob/main/evals/model-before-output-v0.4.0/REPORT.md) · [Open Horizon](https://open-horizon-notes.actualcondor64.chatgpt.site/ru/).
 
-[OH-P37 · Онтологическая взрослость](https://pklimenkov.github.io/open-horizon/36/) · [OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[Карта умозрений · 41 карточек, 19 веток](https://pklimenkov.github.io/open-horizon/map/)
+
+[OH-P41 · Библиотека несовершенств](https://pklimenkov.github.io/open-horizon/41/) · [OH-P40 · Скульптор мысли](https://pklimenkov.github.io/open-horizon/40/) · [OH-P39 · Общество как университет](https://pklimenkov.github.io/open-horizon/39/) · [OH-P38 · Великий ученик](https://pklimenkov.github.io/open-horizon/38/) · [OH-P37 · Мультиплеер бытия](https://pklimenkov.github.io/open-horizon/37/) · [OH-P36 · Онтологическая взрослость](https://pklimenkov.github.io/open-horizon/36/) · [OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)

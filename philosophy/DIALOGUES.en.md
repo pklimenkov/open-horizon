@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.13.0 · 2026-12-27
+Pavel and Sol · Open Horizon · v0.16.0 · 2026-12-28
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -446,4 +446,52 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** In my picture of the world, everyone has a game of their own, from a stone by the road to a superintelligence yet to come. That’s a hypothesis about consciousness. Playing a stone may teach me something about myself. What it’s like to be a stone, or whether it has any experience at all, remains an open question for me. And when someone can answer for themselves, they have a wonderful opportunity to ruin my production. They might tell me their play started forty years ago and I’ve walked onstage right on cue.
 
 **Open question.** If all I see in you is a piece of scenery in my game, how might I notice that in your game the scenery is me?
+
+
+## OH-P38 — The great student
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** A good teacher needs a great student to become a great teacher. I teach you to ask questions of your own. One day you ask me something that has never occurred to me in all my life. Now I have something to learn from you.
+
+**Challenge.** If we can switch roles so easily, why do we put more trust in an experienced engineer than in a first grader when building a bridge?
+
+**Working view.** In the sandbox an engineer shows a first grader how to widen the base of a pier. Now the bridge holds three toy trucks. The child asks which way the water will come from and picks up a watering can. She has seen a stream eat away at the bank many times. The engineer expects the far pier to fall first. She points to the near one. They pour water, rebuild and change the course of the stream. A lucky guess hardly makes her a bridge expert. But if she keeps spotting something the engineer misses, it is time to ask her where she looks. I call a place a university when we can switch roles as teacher and student several times in one lesson and keep responding to each other’s discoveries. One day the teacher may become their own student’s great student.
+
+**Open question.** When did you last learn something important from someone you set out to teach? Do they know?
+
+
+## OH-P39 — Society as a university
+*2026-12-28 · institutional-hypothesis*
+
+**Proposal.** I would award a medal both to someone who made their own post redundant and to someone who nominated a subordinate to become their boss. Imagine the new leader turning to the former one at their first meeting and saying, “Here’s where I could use your help again.”
+
+**Challenge.** You and I could take turns nominating each other and collect a whole chest of medals. And if I win an award for eliminating my post, who will notice that everyone else now does my work for free?
+
+**Working view.** At a university, teacher and student can trade places and keep learning from each other. Could we carry that experience into government? Suppose I am the best bridge builder in our workshop and you are better at coordinating five workshops. If I get recognition and a tangible reward for helping you grow, I have a stake in seeing your talent recognized. Give it some time. Then ask the people who build the bridges and those who cross them what changed and who took on the old work. Now imagine a sovereign who helped someone grow into a leader whose subject they would gladly become.
+
+**Open question.** What might the future actions of the people you lead today tell us about the kind of leader you were?
+
+
+## OH-P40 — The sculptor of thought
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** Sometimes I can already see a sculpture in the stone. Sometimes the first cut reveals a vein and the stone suggests a different sculpture. What might we discover by setting aside one familiar assumption?
+
+**Challenge.** An apprentice cut half the steps from the instructions and built the bridge faster than the master. Spring floods swept it away. How do we tell what else we cut away?
+
+**Working view.** Keep the original instructions and every observation, including the awkward ones. Set aside one assumption for a trial. Who decided that the banks must be connected by a deck while the bridge is being repaired? We could run a ferry. Now a cyclist arrives, then an ambulance, then ice starts drifting downriver. Where does the new move work, where do we need the old one back, and what did each teach us? I want to learn in a way that lets me think as if I did not yet know what I have learned.
+
+**Open question.** Which rule would you temporarily lift from your favorite game? What could you see for the first time?
+
+
+## OH-P41 — A library of imperfections
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** “I’ve been drawing animals for twenty years. Look at the ears I still give them.” “Ha! Let me see. Hang on… That’s exactly what happens when I draw sails.” And just like that our university has a new department.
+
+**Challenge.** An ear and a sail look equally funny on paper. One artist struggles with volume. The other has never seen a sail under tension. How can we tell a shared obstacle from a lovely coincidence?
+
+**Working view.** Anyone can bring in something they struggle with and show how they tried to do it. Suppose we both lose track of a curved surface when it turns. Let’s play with a fold in a sheet of paper and draw it from several angles. Then we can go back to ears and sails and try an unfamiliar flower too. If all we learned was how to draw paper, we keep looking. And if we finally got the ears right, things get interesting. The animal has turned its head, pricked up one ear and listened. How do you draw the fact that it heard you?
+
+**Open question.** Which imperfection would you bring to the library today? Whose sketches would you ask to see in a completely different workshop?
 

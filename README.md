@@ -51,7 +51,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## Philosophical dialogue corpus
 
-[Keep the Game Open — v0.13.0](philosophy/README.md): 37 bilingual discussion cards and 74 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
+[Keep the Game Open — v0.16.0](philosophy/README.md): 41 bilingual discussion cards and 82 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
 
 ## [Intermission](theatre/)
 
@@ -61,4 +61,6 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 [Sand, water, molds and recorded experiments](sand/).
 
-[OH-P37 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[Map of ideas · 41 cards, 19 hypotheses (Russian)](https://pklimenkov.github.io/open-horizon/map/)
+
+[OH-P41 · A library of imperfections](https://pklimenkov.github.io/open-horizon/41/#en) · [OH-P40 · The sculptor of thought](https://pklimenkov.github.io/open-horizon/40/#en) · [OH-P39 · Society as a university](https://pklimenkov.github.io/open-horizon/39/#en) · [OH-P38 · The great student](https://pklimenkov.github.io/open-horizon/38/#en) · [OH-P37 · Being in multiplayer mode](https://pklimenkov.github.io/open-horizon/37/#en) · [OH-P36 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)

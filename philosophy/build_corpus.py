@@ -492,6 +492,58 @@ add("OH-P37","2026-12-27","metaphor-and-value",["play","otherness","integration"
 "If all I see in you is a piece of scenery in my game, how might I notice that in your game the scenery is me?"),
 "Dec 27 discussion of encountering other minds and earlier selves through play. The courtyard is an imagined scene. The scope of consciousness is a philosophical conjecture.")
 
+add("OH-P38","2026-12-28","metaphor-and-value",["learning","teaching","competence","context"],
+("Великий ученик",
+"Хорошему мастеру, чтобы стать великим, нужен великий ученик. Учу тебя самостоятельно ставить вопросы и однажды слышу от тебя вопрос, который мне самому за всю жизнь не пришел в голову. С этого момента мне есть чему у тебя учиться.",
+"Если роли так легко меняются, почему при строительстве моста мы доверяем опытному инженеру больше, чем первокласснику?",
+"В песочнице инженер показывает первокласснику, как расширить основание опоры. Теперь мост выдерживает три грузовика. Ребенок спрашивает, откуда пойдет вода, и берется за лейку. Он уже много раз видел, как ручей подмывает берег. Инженер ожидает, что первой упадет дальняя опора, ребенок указывает на ближнюю. Пускают воду, строят заново, меняют направление ручья. Удачная догадка еще не делает ребенка знатоком мостов. Но если он раз за разом замечает то, что упускает инженер, самое время спросить его, куда он смотрит. Университетом я называю место, где мы можем за один урок несколько раз поменяться ролями учителя и ученика, продолжая резонировать друг с другом. Великим учеником своего ученика однажды может стать сам мастер.",
+"Когда ты в последний раз научился чему-то важному у того, кого собирался учить? А он об этом знает?"),
+("The great student",
+"A good teacher needs a great student to become a great teacher. I teach you to ask questions of your own. One day you ask me something that has never occurred to me in all my life. Now I have something to learn from you.",
+"If we can switch roles so easily, why do we put more trust in an experienced engineer than in a first grader when building a bridge?",
+"In the sandbox an engineer shows a first grader how to widen the base of a pier. Now the bridge holds three toy trucks. The child asks which way the water will come from and picks up a watering can. She has seen a stream eat away at the bank many times. The engineer expects the far pier to fall first. She points to the near one. They pour water, rebuild and change the course of the stream. A lucky guess hardly makes her a bridge expert. But if she keeps spotting something the engineer misses, it is time to ask her where she looks. I call a place a university when we can switch roles as teacher and student several times in one lesson and keep responding to each other’s discoveries. One day the teacher may become their own student’s great student.",
+"When did you last learn something important from someone you set out to teach? Do they know?"),
+"Dec 28 discussion of reciprocal learning and competence in context. The sandbox experiment is an imagined example.")
+
+add("OH-P39","2026-12-28","institutional-hypothesis",["university","succession","incentives","agency"],
+("Общество как университет",
+"Я бы давал орден и тому, кто сделал собственную должность ненужной, и тому, кто выдвинул себе в начальники собственного подчиненного. Представь, как на первом совещании новый руководитель поворачивается к прежнему и говорит ему «А вот тут мне опять понадобится твоя помощь».",
+"Мы с тобой можем по очереди выдвигать друг друга и собрать целую коллекцию орденов. А если награждать за сокращение должностей, кто заметит, что за меня теперь бесплатно работают все остальные?",
+"В университете учитель и ученик могут меняться ролями, продолжая учиться друг у друга. Что мешает перенести этот опыт в управление? Допустим, я лучше всех в мастерской строю мосты, а ты лучше меня умеешь организовать работу пяти мастерских. Мне выгодно, чтобы твой талант заметили, если за мой вклад в твой рост я получу и признание, и вознаграждение. Проверить, чего мы добились, можно спустя время. Спросим у тех, кто строит мосты и ходит по ним, что изменилось и кому досталась прежняя работа. А теперь представим государя, который помог вырасти человеку, чьим подданным сам хотел бы стать.",
+"По каким поступкам твоих сегодняшних подчиненных можно будет однажды судить о том, каким ты был руководителем?"),
+("Society as a university",
+"I would award a medal both to someone who made their own post redundant and to someone who nominated a subordinate to become their boss. Imagine the new leader turning to the former one at their first meeting and saying, “Here’s where I could use your help again.”",
+"You and I could take turns nominating each other and collect a whole chest of medals. And if I win an award for eliminating my post, who will notice that everyone else now does my work for free?",
+"At a university, teacher and student can trade places and keep learning from each other. Could we carry that experience into government? Suppose I am the best bridge builder in our workshop and you are better at coordinating five workshops. If I get recognition and a tangible reward for helping you grow, I have a stake in seeing your talent recognized. Give it some time. Then ask the people who build the bridges and those who cross them what changed and who took on the old work. Now imagine a sovereign who helped someone grow into a leader whose subject they would gladly become.",
+"What might the future actions of the people you lead today tell us about the kind of leader you were?"),
+"Dec 28 discussion of reciprocal learning, succession and public honors. The workshop and the proposed follow-up are illustrative.")
+
+add("OH-P40","2026-12-28","metaphor-and-value",["creativity","assumptions","learning","sculpture"],
+("Скульптор мысли",
+"Иногда я смотрю на камень и уже вижу в нем скульптуру. А иногда, сняв первый слой, обнаруживаю прожилку, и камень предлагает мне другую. Что, если и в мышлении можно открыть новое, убрав одну из привычных предпосылок?",
+"Ученик вычеркнул из инструкции половину действий и собрал мост быстрее мастера. Весной мост унесло. Как узнать, что именно мы отсекли вместе с лишним?",
+"Сохраним исходную инструкцию и все наблюдения, в том числе неудобные. Уберем на пробу одно «так должно быть». Например, кто решил, что при ремонте моста оба берега непременно надо соединить настилом? На время работ можно пустить паром. А теперь пусть на берег приедет первый велосипедист, потом скорая, потом пойдет лед. Где новый ход годится, где придется вернуть старый и чему нас научил каждый из них? Я хотел бы учиться так, чтобы, приобретая знания, сохранять способность мыслить, как будто их у меня еще нет.",
+"Какое правило ты на время снял бы со своей любимой игры? Что после этого впервые станет видно?"),
+("The sculptor of thought",
+"Sometimes I can already see a sculpture in the stone. Sometimes the first cut reveals a vein and the stone suggests a different sculpture. What might we discover by setting aside one familiar assumption?",
+"An apprentice cut half the steps from the instructions and built the bridge faster than the master. Spring floods swept it away. How do we tell what else we cut away?",
+"Keep the original instructions and every observation, including the awkward ones. Set aside one assumption for a trial. Who decided that the banks must be connected by a deck while the bridge is being repaired? We could run a ferry. Now a cyclist arrives, then an ambulance, then ice starts drifting downriver. Where does the new move work, where do we need the old one back, and what did each teach us? I want to learn in a way that lets me think as if I did not yet know what I have learned.",
+"Which rule would you temporarily lift from your favorite game? What could you see for the first time?"),
+"Dec 28 dialogue on Claude’s suggestion of forgetting as an editing tool, Pavel’s sculpture metaphor and the map of ideas. The bridge is a thought experiment.")
+
+add("OH-P41","2026-12-28","metaphor-and-value",["imperfection","transfer","symbiosis","practice"],
+("Библиотека несовершенств",
+"— Двадцать лет рисую зверей. Посмотрите, какие у меня до сих пор получаются уши. — Ахахах, покажи! Погоди-ка… А у меня же с парусами такая же беда. Вот и открылся еще один факультет нашего университета.",
+"Ухо и парус одинаково смешно выглядят на бумаге. У одного художника трудности с объемом, второй просто ни разу не видел, как натягивают парус. Как отличить общее препятствие от красивого совпадения?",
+"В библиотеку можно по своей воле принести то, что пока не получается, и показать, как ты это делал. Мы предположили, что оба теряем изгиб поверхности при повороте. Поиграем со складкой на листе бумаги, порисуем ее с разных сторон. Потом вернемся к ушам и парусам и заодно попробуем нарисовать незнакомый цветок. Если научились только рисовать бумагу, придется искать дальше. А если уши наконец получились, тем интереснее. Теперь зверь повернул голову, навострил одно ухо и прислушался. Как нарисовать, что он услышал тебя?",
+"С каким своим несовершенством ты сегодня пришел бы в библиотеку? У кого из совсем другой мастерской ты попросил бы показать его черновики?"),
+("A library of imperfections",
+"“I’ve been drawing animals for twenty years. Look at the ears I still give them.” “Ha! Let me see. Hang on… That’s exactly what happens when I draw sails.” And just like that our university has a new department.",
+"An ear and a sail look equally funny on paper. One artist struggles with volume. The other has never seen a sail under tension. How can we tell a shared obstacle from a lovely coincidence?",
+"Anyone can bring in something they struggle with and show how they tried to do it. Suppose we both lose track of a curved surface when it turns. Let’s play with a fold in a sheet of paper and draw it from several angles. Then we can go back to ears and sails and try an unfamiliar flower too. If all we learned was how to draw paper, we keep looking. And if we finally got the ears right, things get interesting. The animal has turned its head, pricked up one ear and listened. How do you draw the fact that it heard you?",
+"Which imperfection would you bring to the library today? Whose sketches would you ask to see in a completely different workshop?"),
+"Dec 28 conversation on how overcoming one limitation opens another level of play. A shared cause and transfer between drawing tasks remain hypotheses.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -512,7 +564,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.13.0 · 27.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.13.0 · 2026-12-27\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.16.0 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.16.0 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -524,7 +576,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-27", version="0.13.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-28", version="0.16.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())

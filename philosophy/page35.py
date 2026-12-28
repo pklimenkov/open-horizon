@@ -21,15 +21,24 @@ svg{float:right;width:17%;margin:16px 0 0 10px;transform:rotate(15deg)}
         art = f'<svg viewBox="0 0 120 90" aria-hidden="true"><defs><g id="wing{lang}"><path fill="#ed934b" stroke="#293e43" stroke-width="3" d="M60 46Q27 -4 5 7Q2 44 31 49Q8 71 30 81Q49 86 60 46Z"/><path fill="#973f2b" d="M57 47Q19 37 15 18Q38 22 57 47M54 52Q34 75 29 66Q32 54 54 52"/></g></defs><use href="#wing{lang}"/><use href="#wing{lang}" transform="translate(120 0) scale(-1 1)"/><path d="M48 20Q62 23 60 62M60 39Q60 22 72 20" fill="none" stroke="#293e43" stroke-width="3"/></svg>' if number==35 else '<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#ed934b" stroke="#293e43" stroke-width="3" d="M5 64V38Q60 -12 115 38V64H96Q60 2 24 64Z"/><path d="M4 71Q18 62 32 71T60 71T88 71T116 71M20 82Q34 73 48 82T76 82T104 82" stroke="#358b90" fill="none" stroke-width="3"/><path d="M43 58L77 50L70 61L53 64Z" fill="#964222"/></svg>'
         if number==37:
             art='<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="63" rx="57" ry="18" fill="#97d6d2"/><path d="M17 56Q23 15 55 15T103 54Q82 76 17 56Z" fill="#b37350" stroke="#293e43" stroke-width="3"/><ellipse cx="58" cy="29" rx="28" ry="9" fill="#97d6d2" stroke="#293e43" stroke-width="2"/><path d="M43 29l13 -3M24 70q32 10 69 1" stroke="white" fill="none" stroke-width="3"/></svg>'
+        if number==38:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="23" cy="21" r="13" fill="#ed934b"/><circle cx="97" cy="21" r="13" fill="#299c98"/><path d="M4 57 Q23 19 42 57 M78 57 Q97 19 116 57" fill="#293e43"/><path d="M60 56 Q40 41 16 48 V72 Q40 66 60 81 Q80 66 104 72 V48 Q80 41 60 56 V81" fill="#fff3cd" stroke="#293e43" stroke-width="3"/></svg>'
+        if number==39:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#299c98" d="M25 3h23l24 40H49z"/><path fill="#293e43" d="M72 3h23L71 43H48z"/><circle cx="60" cy="58" r="28" fill="#ed934b" stroke="#293e43" stroke-width="3"/><path d="M43 66v-9q17-23 34 0v9m-34-9h34" fill="none" stroke="#fff3cd" stroke-width="4"/></svg>'
+        if number==40:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#299c98" d="M12 80 17 42 39 15 68 18 58 34 85 48 92 80Z"/><path fill="#155455" d="M12 80 42 54 58 34 85 48 92 80Z"/><path fill="#ed934b" d="M63 35 87 4 100 15Z M86 39 106 29 107 47Z"/><path stroke="#fff3cd" fill="none" stroke-width="3" d="M27 80Q64 68 49 17"/></svg>'
+        if number==41:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#ed934b" d="M9 73Q6 39 18 4Q51 22 53 73Z"/><path fill="#ffe5ae" d="M17 63Q14 39 21 17Q39 34 43 63Z"/><path fill="#299c98" d="M65 64Q88 37 81 5Q111 31 112 64Z"/><path stroke="#293e43" stroke-width="4" fill="none" d="M81 5V71 M58 71H116L104 81H70Z"/></svg>'
+        map_link = f'<a href="../map/index.html#branch-{number-23}">{"Опыт на карте" if ru else "Map experiment (RU)"}</a>' if number>=40 else ''
         html+=f'''<article lang="{lang}" id="{lang}"><nav><a href="https://github.com/pklimenkov/open-horizon/blob/main/philosophy/DIALOGUES.{lang}.md">Open Horizon · {c["id"]}</a><a href="{'#en' if ru else '#ru'}">{'English' if ru else 'Русский'}</a></nav>
 {art}
 <h1>{escape(d['title'])}</h1>'''
         for k,l in zip(['proposal','challenge','working_view','question'],labels):
             html+=f'<h2>{l}</h2><p>{escape(d[k])}</p>'
-        html+=f'''<footer><a href="../sand/">{'Песочница' if ru else 'Sandbox'}</a><a href="../sand/volume.html">{'Остров 3D' if ru else '3D island'}</a><a href="../">{'Театр' if ru else 'Theatre'}</a><span>{'Павел и Сол' if ru else 'Pavel & Sol'} · 27.12.2026</span></footer></article>'''
+        html+=f'''<footer>{map_link}<a href="../sand/">{'Песочница' if ru else 'Sandbox'}</a><a href="../sand/volume.html">{'Остров 3D' if ru else '3D island'}</a><a href="../">{'Театр' if ru else 'Theatre'}</a><span>{'Павел и Сол' if ru else 'Pavel & Sol'} · {".".join(c["dates"].split("-")[::-1])}</span></footer></article>'''
     out=root.parent/'docs'/str(number)
     out.mkdir(exist_ok=True)
     (out/'index.html').write_text(html.replace('TITLE',escape(c['ru']['title'])+' · '+c['id'])+'</html>\n')
 
-for number in (35,36,37):
+for number in (35,36,37,38,39,40,41):
     render(number)

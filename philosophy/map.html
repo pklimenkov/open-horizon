@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта умозрений · Open Horizon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#172e31;font:16px/1.53 system-ui,sans-serif}main{max-width:1390px;margin:auto;padding:22px 4vw}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,header,.over{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.5px;color:#496461}h1,h2{font:normal clamp(36px,4.7vw,72px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:16px 0}h2{font-size:clamp(29px,2.6vw,43px)}h3{font-size:16px;margin:20px 0 4px}p{margin:6px 0 14px}a{color:#17665f}button,input,select{font:inherit;border:1px solid #bbc6bf;background:transparent;color:inherit;border-radius:20px;padding:7px 14px;cursor:pointer;max-width:100%}button:hover,button.on{background:#234e4b;color:white}input{cursor:text;background:white;width:100%}nav{justify-content:flex-start;margin:20px 0}nav button{font-size:14px}section{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+figure{margin:0;background:#102f35;color:#e3f0e7;border-radius:24px;padding:18px;position:relative}svg{display:block;width:100%;margin:auto;max-height:615px}figcaption{font-size:13px;color:#cedfd7}article{padding:24px;background:#fffefa;border:1px solid #dddcd3;border-radius:24px;min-width:0}article button{font-size:14px;margin:3px 4px 3px 0;text-align:left}article .chip{border-color:transparent;background:#e1eee9;color:#184542}.chip:hover{background:#badcd1}select{font-size:15px;width:100%}.node{cursor:pointer;outline:none}.node:hover circle,.node:focus circle{stroke:#fff;stroke-width:3}.node text{font:bold 15px monospace}text{user-select:none}details{margin-top:16px}summary{cursor:pointer}footer{margin:22px 0;border-top:1px solid #bfc9bf;padding:16px 0;font-size:14px}.box{background:#f3f0e7;border-radius:14px;padding:14px;margin:16px 0}.box h3{margin-top:0}.box p:last-child{margin-bottom:0}#list{max-height:405px;overflow:auto;margin-top:10px}#list button{display:block;width:100%;border-radius:8px}textarea{width:100%;font:inherit;padding:12px;border:1px solid #aebfb7;border-radius:10px}#detail{scroll-margin:10px}button:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){section{grid-template-columns:1fr}main{padding:14px}article{padding:18px}figure{padding:12px}nav{gap:5px}nav button{padding:7px 10px}svg{max-height:480px}}
+</style>
+<main><header><span>Open Horizon &nbsp; / &nbsp; Университет</span><span>Атлас 02 &nbsp; · &nbsp; 41 карточка</span></header>
+<h1>Карта умозрений</h1><p>Какие мысли уже существуют по отдельности и все еще ждут встречи?</p>
+<nav><button id="routes">19 веток</button><button id="catalog">Карточки</button><button id="mix">Своя связка</button><button id="random">↝ Случайная пара</button><button id="cut">40 · Снять предпосылку</button><button id="shared">41 · Найти общее затруднение</button></nav>
+<section><figure><div class="row"><span id="label"></span><span style="color:#ffcb88" id="counter"></span></div><svg id="map" viewBox="0 0 600 560" aria-label="Шесть групп карточек. Выберите номер или используйте список."></svg><figcaption id="hint"></figcaption></figure>
+<article id="detail"></article></section>
+<footer><details><summary>Как читать карту и кто участвовал</summary>
+<p>Шесть тем нужны для навигации. Линии соединяют исходные мысли с общим вопросом. Это редакторские гипотезы, а не утверждения о причинности, хронологии или научной новизне. Участники не видели ответы друг друга. Claude получил предложения и рабочие позиции, Gemini и DeepSeek — краткие пересказы, локальная Qwen — заголовки. В отдельной пробе для ветки 16 Qwen получила только тезисы 1–20. Ни одна из трех догадок не предсказала конкретный механизм карточек 21–39 по нашей оценке. Grok исчерпал лимит в первом раунде. Ветки 17 и 18 выросли из беседы Павла и Сола. В ветке 19 от Qwen взят вопрос, опыт предложил Сол. Астра объединила материалы, переработала опыты и добавила свои ветки. Испытания еще не проводились.</p>
+<p id="stats"></p><div id="refs"></div></details><p>Павел и Сол · Open Horizon &nbsp; / &nbsp; <a href="https://github.com/pklimenkov/open-horizon/tree/main/philosophy">Корпус на GitHub</a> · Все 39 текстов доступны здесь без сети.</p></footer></main>
+<script>
+const {cards,groups,routes:branches,sources}=/*DATA*/;
+const $=s=>document.getElementById(s), d=$('detail'), c=i=>cards[i-1],num=i=>String(i).padStart(2,'0'), title=i=>num(i)+' · '+c(i).title;
+const colors=['#ffc780','#92dcc8','#e1b4e8','#9bbff6','#f29e86','#d4dc87'];
+let mode='routes',r=0,id=1,selected=[],note='';
+const pairs=new Set(branches.flatMap(b=>b.ids.flatMap(i=>b.ids.filter(j=>j>i).map(j=>i+'-'+j))));
+$('stats').textContent='В 19 ветках совместно встречаются '+pairs.size+' из 820 возможных пар. Остальные пары не размечены. Это ничего не говорит об их научной изученности.';
+const ref=i=>'<a target="_blank" rel="noopener" href="'+sources[i][1]+'">'+sources[i][0]+' ↗</a>';
+$('refs').innerHTML=sources.map((_,i)=>'<p>'+ref(i)+'</p>').join('');
+const point=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
+function draw(active){
+ let base='',lines='',nodes='';
+ groups.forEach(([name,ids],k)=>{
+ const a=k*Math.PI/3-Math.PI/3,[x,y]=point(300,280,185,a),color=colors[k];
+ base+='<circle cx="'+x+'" cy="'+y+'" r="87" fill="'+color+'" fill-opacity=".045" stroke="'+color+'" stroke-opacity=".28"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+color+'" font-size="15">'+name+'</text>';
+ ids.forEach((i,j)=>{
+ let [u,v]=point(x,y,65,a+2*j*Math.PI/ids.length),on=active.includes(i);
+ if(on)lines+='<path d="M300 280 L'+u+' '+v+'" stroke="'+color+'" stroke-width="2.3" stroke-opacity=".8" stroke-dasharray="5 4"/>';
+ nodes+='<g class="node" data-id="'+i+'" role="button" aria-label="'+title(i)+'" tabindex="0" transform="translate('+u+' '+v+')"><title>'+title(i)+'</title><circle r="20" stroke="'+color+'" stroke-width="'+(on?3:1)+'" fill="'+(on?color:'#15373c')+'"/><text y="5" text-anchor="middle" fill="'+(on?'#142d32':color)+'">'+num(i)+'</text></g>'
+ })});
+ $('map').innerHTML=lines+base+nodes+'<circle cx="300" cy="280" r="51" fill="#fbe6c6"/><text x="300" y="291" text-anchor="middle" fill="#15373c" font-family="Georgia" font-size="36">'+(mode==='routes'?'↗ '+num(r+1):mode==='mix'?selected.length+' / 3':num(id))+'</text>';
+ $('label').textContent=mode==='routes'?branches[r].author:mode==='mix'?'Своя связка':'Карточка';
+ $('counter').textContent=active.map(num).join(' + ');
+ $('hint').textContent=mode==='mix'?'Выберите до трех номеров. Повторный выбор убирает карточку.':'Выберите номер, чтобы прочитать карточку и увидеть ее связи.';
+}
+function pick(i){if(mode==='mix'){if(selected.includes(i))selected=selected.filter(n=>n!==i);else if(selected.length<3)selected.push(i);else{$('hint').textContent='Сначала снимите один из трех выбранных номеров.';return}}else{mode='catalog';id=i}render()}
+$('map').onclick=e=>{let g=e.target.closest('[data-id]');if(g)pick(+g.dataset.id)};
+$('map').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+const chip=i=>'<button class="chip" data-c="'+i+'">'+title(i)+'</button>';
+const related=ids=>branches.map((b,k)=>ids.every(i=>b.ids.includes(i))?'<button data-r="'+k+'">'+num(k+1)+' · '+b.name+'</button>':'').join('');
+const methods=['Какой вопрос откроют эти идеи вместе?','Снимите одну предпосылку. Какие наблюдения обязана сохранить новая модель? Когда вернете старое правило?','Опишите две неудачи. Какая причина могла бы объяснить обе? Где еще должно помочь одно упражнение, если вы правы?'];
+let method=0;
+function render(){
+ for(let m of ['routes','mix','catalog'])$(m).classList.toggle('on',mode===m);
+ if(mode==='routes'){
+ let b=branches[r];draw(b.ids);
+ d.innerHTML='<select aria-label="Выбор ветки" id="route">'+branches.map((x,k)=>'<option '+(k===r?'selected':'')+'>'+num(k+1)+' · '+x.name+'</option>').join('')+'</select><h2>'+b.name+'</h2><p class="over">Гипотеза · '+b.author+'</p>'+b.ids.map(chip).join('')+'<p>'+b.link+'</p><div class="box"><h3>Первый опыт</h3><p>'+b.test+'</p></div><h3>Что поставит идею под сомнение</h3><p>'+b.fail+'</p>'+(b.source!=null?'<p>'+ref(b.source)+'</p>':'')+'<div class="row"><button data-r="'+((r+branches.length-1)%branches.length)+'">← Назад</button>'+(b.ids.length<=3?'<button id="try">В свою связку</button>':'')+'<button data-r="'+((r+1)%branches.length)+'">Дальше →</button></div>';
+ if($('try'))$('try').onclick=()=>{mode='mix';method=r===16?1:r>=17?2:0;selected=b.ids.slice(0,3);render()};
+ $('route').onchange=e=>{r=e.target.selectedIndex;render()}
+ }else{
+ draw(mode==='catalog'?[id]:selected);
+ d.innerHTML='<input id="q" placeholder="Поиск по 41 карточке" aria-label="Поиск карточек"><div id="list"></div>';
+ $('q').oninput=e=>{let q=e.target.value.toLowerCase().trim();$('list').innerHTML=q?cards.map((v,j)=>(title(j+1)+' '+Object.values(v).join(' ')).toLowerCase().includes(q)?chip(j+1):'').join('')||'Совпадений нет':''};
+ if(mode==='catalog'){
+ const a=c(id);d.insertAdjacentHTML('beforeend','<h2>'+title(id)+'</h2><p>'+a.proposal+'</p><details><summary>Возражение и рабочая позиция</summary><p>'+a.challenge+'</p><p>'+a.working_view+'</p></details><p>'+a.question+'</p><h3>Ветки</h3>'+related([id])+'<p><button id="start">Добавить в свою связку →</button></p>');
+ $('start').onclick=()=>{mode='mix';if(!selected.includes(id))selected=[id,...selected].slice(0,3);render()}
+ }else{
+ let links=selected.length>=2?related(selected):'';
+ d.insertAdjacentHTML('beforeend','<h2>Что между ними?</h2><select aria-label="Способ исследования" id="method"><option>Соединить мысли</option><option>40 · Снять предпосылку</option><option>41 · Найти общее затруднение</option></select><p id="prompt"></p>'+(selected.length<2?'<p>Выберите две или три карточки по номеру или через поиск.</p>':'<p>'+(links?'Уже встречаются вместе':'В этих 19 ветках такого сочетания пока нет.')+'</p>'+links)+selected.map(i=>'<h3>'+title(i)+'</h3><p>'+c(i).proposal+'</p><button data-c="'+i+'">Убрать '+num(i)+'</button>').join('')+'<h3>Полевые записи</h3><textarea rows="4" id="note" placeholder="Что они открывают вместе? Где это уже пробовали? Что изменит мое мнение?"></textarea><small>До перезагрузки страницы</small><p><button id="save">Скачать заметку ↓</button></p>');
+ $('method').selectedIndex=method;$('prompt').textContent=methods[method];
+ $('method').onchange=e=>{method=e.target.selectedIndex;$('prompt').textContent=methods[method]};
+ $('note').value=note;$('note').oninput=e=>note=e.target.value;
+ $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([methods[method]+"\n\n"+selected.map(i=>title(i)+'\n'+c(i).proposal).join('\n\n')+'\n\n'+note],{type:'text/plain;charset=utf-8'}));a.download='OH-'+selected.map(num).join('-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ }
+ }}
+d.onclick=e=>{let t=e.target.dataset;if(t.c)pick(+t.c);if(t.r!=null){mode='routes';r=+t.r;render()}};
+for(let m of ['routes','mix','catalog'])$(m).onclick=()=>{mode=m;render()};
+$('random').onclick=()=>{let choices=[];for(let i=1;i<=cards.length;i++)for(let j=i+1;j<=cards.length;j++)if(!pairs.has(i+'-'+j))choices.push([i,j]);selected=choices[Math.floor(Math.random()*choices.length)];mode='mix';render()};
+function openBranch(n){mode='routes';r=n-1;render()}
+$('cut').onclick=()=>openBranch(17);$('shared').onclick=()=>openBranch(18);
+function fromHash(){const n=Number(location.hash.split('#branch-')[1]);openBranch(Number.isInteger(n)&&n>=1&&n<=branches.length?n:17)}
+window.onhashchange=fromHash;fromHash()
+</script></html>

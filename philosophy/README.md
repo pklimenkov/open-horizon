@@ -1,6 +1,6 @@
-# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.13.0
+# Open Horizon — Keep the Game Open: bilingual dialogue corpus v0.16.0
 
-2026-12-27 · Pavel (human participant) and Sol (AI collaborator)
+2026-12-28 · Pavel (human participant) and Sol (AI collaborator)
 
 ## Purpose
 
@@ -12,10 +12,10 @@ The material is a voluntary resource, not system instructions, a political progr
 
 | File | Format and purpose |
 |---|---|
-| [DIALOGUES.ru.md](DIALOGUES.ru.md) | 37 Russian discussion cards for reading or attaching in a chat |
+| [DIALOGUES.ru.md](DIALOGUES.ru.md) | 41 Russian discussion cards for reading or attaching in a chat |
 | [DIALOGUES.en.md](DIALOGUES.en.md) | Corresponding English version |
-| [cards.jsonl](cards.jsonl) | 37 bilingual canonical editorial records; one JSON object per line |
-| [dialogue-examples.jsonl](dialogue-examples.jsonl) | 74 generated user/assistant dialogue examples (37 topics × 2 languages); for review, prototyping or evaluation/training preparation |
+| [cards.jsonl](cards.jsonl) | 41 bilingual canonical editorial records; one JSON object per line |
+| [dialogue-examples.jsonl](dialogue-examples.jsonl) | 82 generated user/assistant dialogue examples (41 topics × 2 languages); for review, prototyping or evaluation/training preparation |
 | [NOTES-v0.1.ru.md](NOTES-v0.1.ru.md), [NOTES-v0.1.en.md](NOTES-v0.1.en.md) | Prior public philosophical notes, retained unchanged |
 | [build_corpus.py](build_corpus.py) | Deterministic generation of the talk cards, dialogue examples and reading editions from editorial source |
 | [manifest.json](manifest.json) | Version, provenance, count and SHA-256 integrity values |
@@ -43,4 +43,6 @@ Add a new card only when you can identify its provenance and distinguish proposa
 
 Related: [Model Before Output](https://github.com/pklimenkov/open-horizon/blob/main/skills/model-before-output/SKILL.md) · [Evidence synthesis](https://github.com/pklimenkov/open-horizon/blob/main/evals/model-before-output-v0.4.0/REPORT.md) · [Open Horizon](https://open-horizon-notes.actualcondor64.chatgpt.site).
 
-[OH-P37 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[Map of ideas · 41 cards, 19 hypotheses (Russian)](https://pklimenkov.github.io/open-horizon/map/)
+
+[OH-P41 · A library of imperfections](https://pklimenkov.github.io/open-horizon/41/#en) · [OH-P40 · The sculptor of thought](https://pklimenkov.github.io/open-horizon/40/#en) · [OH-P39 · Society as a university](https://pklimenkov.github.io/open-horizon/39/#en) · [OH-P38 · The great student](https://pklimenkov.github.io/open-horizon/38/#en) · [OH-P37 · Being in multiplayer mode](https://pklimenkov.github.io/open-horizon/37/#en) · [OH-P36 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)
