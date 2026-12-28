@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.16.0 · 2026-12-28
+Pavel and Sol · Open Horizon · v0.18.0 · 2026-12-28
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -494,4 +494,40 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Anyone can bring in something they struggle with and show how they tried to do it. Suppose we both lose track of a curved surface when it turns. Let’s play with a fold in a sheet of paper and draw it from several angles. Then we can go back to ears and sails and try an unfamiliar flower too. If all we learned was how to draw paper, we keep looking. And if we finally got the ears right, things get interesting. The animal has turned its head, pricked up one ear and listened. How do you draw the fact that it heard you?
 
 **Open question.** Which imperfection would you bring to the library today? Whose sketches would you ask to see in a completely different workshop?
+
+
+## OH-P42 — The fourth column
+*2026-12-28 · epistemic-and-ethical-hypothesis*
+
+**Proposal.** I proposed sorting what we know into three columns. “I saw.” “I think.” “People say.” My partner took the liberty of drawing a fourth. “I don’t know.” A tip of the hat for that one.
+
+**Challenge.** Two ferry tickets sit in an archive. I can see the tickets. I think both passengers preferred the ferry to the bridge. Locals say people were already using the bridge by then. What else does a historian need?
+
+**Working view.** Did the second passenger know about the bridge? Now we have a question and a reason to look for a letter home. The columns help us trace where a claim came from. How much weight I give it depends on the task. I trust my eyes to read the date on the ticket. To find out what was visible from the landing that day, I would ask the ferryman. If I have to choose a crossing now, I can act and write down what news would change my decision. Tomorrow I might discover that someone bought the ticket as a gift.
+
+**Open question.** Which part of your story today belongs in two columns at once? Which gap would you most like to explore?
+
+
+## OH-P43 — The third sand tower
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** I’m curious about you. As I try to get to know you, an idea comes to me and I toss it your way. You toss back a thought I’ve never had in my life. Now I’m a little different too. Try untangling the love that draws me to know you, my part in who you’re becoming and your part in who I’m becoming. A whole spaghetti monster.
+
+**Challenge.** I’m digging a channel. You’re making the same little sand tower for the third time. We know what’s about to happen. If neither of us surprises the other all day, what have we lost?
+
+**Working view.** I play my game and you play yours. We might spend half the day each busy with our own patch of sand. Then I might ask to borrow your bucket, you might ask where the water will go, and we might spend another hour digging together. Maybe the water will flow exactly where we both thought it would. I’d enjoy that too. Or one of us might glimpse something in the other or in ourselves that we could never have imagined. Today I’m standing at my computer, smiling. For me, that alone made the whole venture worthwhile.
+
+**Open question.** What would you delight in doing together again, even if you knew exactly how it would turn out?
+
+
+## OH-P44 — What is ought to be
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself.
+
+**Challenge.** If what is ought to be, and someone’s lamp shines through my window all night, am I supposed to lie awake? And if I go and switch it off, what about whoever needed the light?
+
+**Working view.** Everything may have reasons of its own. I don’t have to understand them all. Someone else may set something in motion in this world without my ever finding out. I have no need to assign them a purpose. As it happens, I have reasons of my own too. I want to sleep. I go next door and together we turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night.
+
+**Open question.** What in your world would you gladly tell “I’m glad you exist,” even if you never learned what it was there for?
 

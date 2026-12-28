@@ -29,7 +29,14 @@ svg{float:right;width:17%;margin:16px 0 0 10px;transform:rotate(15deg)}
             art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#299c98" d="M12 80 17 42 39 15 68 18 58 34 85 48 92 80Z"/><path fill="#155455" d="M12 80 42 54 58 34 85 48 92 80Z"/><path fill="#ed934b" d="M63 35 87 4 100 15Z M86 39 106 29 107 47Z"/><path stroke="#fff3cd" fill="none" stroke-width="3" d="M27 80Q64 68 49 17"/></svg>'
         if number==41:
             art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#ed934b" d="M9 73Q6 39 18 4Q51 22 53 73Z"/><path fill="#ffe5ae" d="M17 63Q14 39 21 17Q39 34 43 63Z"/><path fill="#299c98" d="M65 64Q88 37 81 5Q111 31 112 64Z"/><path stroke="#293e43" stroke-width="4" fill="none" d="M81 5V71 M58 71H116L104 81H70Z"/></svg>'
-        map_link = f'<a href="../map/index.html#branch-{number-23}">{"Опыт на карте" if ru else "Map experiment (RU)"}</a>' if number>=40 else ''
+        if number==42:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="12" width="112" height="66" rx="6" fill="#aeddd0"/><path fill="#f3b474" d="M88 12h28v66H88z"/><path stroke="#203e40" stroke-width="2" d="M32 12v66M60 12v66M88 12v66M10 28h16m12 0h16m12 0h16M10 42h12m16 0h14m14 0h11"/><text x="95" y="55" font-size="32" fill="#203e40">?</text></svg>'
+        if number==43:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#efb16b" d="M3 80l6-33h23l6 33zm39 0 6-33h23l6 33z"/><path fill="#299c98" d="M79 41l6-33h24l7 33z"/><path stroke="#203e40" stroke-width="3" fill="none" d="M79 41q15 26 37 0M0 81h120"/><path stroke="#ed934b" stroke-width="3" stroke-dasharray="3 5" d="M90 47v28m16-28v28"/></svg>'
+        if number==44:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="18" fill="#163946"/><path fill="#ffe5ae" d="M37 9l4 18 17 4-17 4-4 18-4-18-17-4 17-4zM90 10l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/><path d="M7 79h42V67h20V55h22" stroke="#9cd5c6" stroke-width="4" fill="none"/><path fill="#ed934b" d="M95 37L47 63l48-10z"/><path stroke="#ffe5ae" stroke-width="4" fill="none" d="M105 78V38H93v13"/></svg>'
+        branch={40:17,41:18,42:20,43:21,44:22}.get(number)
+        map_link = f'<a href="../map/index.html#branch-{branch}">{"Опыт на карте" if ru else "Map experiment (RU)"}</a>' if branch else ''
         html+=f'''<article lang="{lang}" id="{lang}"><nav><a href="https://github.com/pklimenkov/open-horizon/blob/main/philosophy/DIALOGUES.{lang}.md">Open Horizon · {c["id"]}</a><a href="{'#en' if ru else '#ru'}">{'English' if ru else 'Русский'}</a></nav>
 {art}
 <h1>{escape(d['title'])}</h1>'''
@@ -40,5 +47,5 @@ svg{float:right;width:17%;margin:16px 0 0 10px;transform:rotate(15deg)}
     out.mkdir(exist_ok=True)
     (out/'index.html').write_text(html.replace('TITLE',escape(c['ru']['title'])+' · '+c['id'])+'</html>\n')
 
-for number in (35,36,37,38,39,40,41):
+for number in (35,36,37,38,39,40,41,42,43,44):
     render(number)

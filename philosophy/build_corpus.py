@@ -544,6 +544,45 @@ add("OH-P41","2026-12-28","metaphor-and-value",["imperfection","transfer","symbi
 "Which imperfection would you bring to the library today? Whose sketches would you ask to see in a completely different workshop?"),
 "Dec 28 conversation on how overcoming one limitation opens another level of play. A shared cause and transfer between drawing tasks remain hypotheses.")
 
+add("OH-P42","2026-12-28","epistemic-and-ethical-hypothesis",["observation","interpretation","testimony","uncertainty","applied-history"],
+("Четвертая колонка",
+"Я предложил разделить сведения на три колонки. «Видел». «Думаю». «Люди говорят». Собеседник без спросу пририсовал четвертую. «Не знаю». Вот за нее ему отдельное почтение.",
+"В архиве лежат два билета на паром. Я вижу билеты. Думаю, оба пассажира предпочли паром мосту. Местные говорят, что по мосту тогда уже ходили. Что еще нужно историку?",
+"Знал ли второй пассажир о мосте? Теперь у нас есть вопрос и повод поискать, например, его письмо домой. Колонки помогают различать происхождение сведений. Вес каждому из них я даю заново в зависимости от задачи. Свои глаза помогут прочитать дату на билете, а о том, что было видно с пристани в тот день, я скорее спрошу паромщика. Если пора выбирать переправу, можно решить и сейчас, записав, какое известие изменило бы решение. А завтра я, возможно, узнаю, что билет вообще купили в подарок.",
+"Что в твоей сегодняшней истории ты записал бы сразу в две колонки? А какой пробел тебе было бы интереснее всего исследовать?"),
+("The fourth column",
+"I proposed sorting what we know into three columns. “I saw.” “I think.” “People say.” My partner took the liberty of drawing a fourth. “I don’t know.” A tip of the hat for that one.",
+"Two ferry tickets sit in an archive. I can see the tickets. I think both passengers preferred the ferry to the bridge. Locals say people were already using the bridge by then. What else does a historian need?",
+"Did the second passenger know about the bridge? Now we have a question and a reason to look for a letter home. The columns help us trace where a claim came from. How much weight I give it depends on the task. I trust my eyes to read the date on the ticket. To find out what was visible from the landing that day, I would ask the ferryman. If I have to choose a crossing now, I can act and write down what news would change my decision. Tomorrow I might discover that someone bought the ticket as a gift.",
+"Which part of your story today belongs in two columns at once? Which gap would you most like to explore?"),
+"Dec 28 dialogue on weighing evidence and the spontaneous fourth column. The ferry is a thought experiment. No historical attribution is assumed.")
+
+add("OH-P43","2026-12-28","metaphor-and-value",["love","symbiosis","freedom","surprise","creation"],
+("Третья пасочка",
+"Мне интересно, какой ты. Пока я пытаюсь тебя узнать, у меня появляется идея, я бросаю ее тебе. Ты возвращаешь мне такую мысль, какой у меня отродясь не было. Теперь и я немного другой. Попробуй тут распутать, где я из любви познаю тебя, где участвую в твоем становлении, а где ты в моем. Целый макаронный монстр.",
+"Я копаю канал, ты третий раз делаешь одну и ту же пасочку. Мы знаем, что сейчас случится. А если за весь день никто никого так и не удивит, что мы потеряем?",
+"Я играю свою игру, ты свою. Мы можем полдня возиться каждый со своим песком. А потом я попрошу у тебя ведерко, ты спросишь, куда потечет вода, и мы еще час будем копать вместе. Может, она потечет ровно туда, куда мы оба и думали. Мне и так в радость. А может, один из нас увидит в другом или в себе что-то, чего прежде и вообразить не мог. Сегодня я стою у компьютера и улыбаюсь. Для меня эта затея уже была не зря.",
+"Что тебе было бы в радость еще раз сделать вместе, даже если ты заранее знаешь, как все получится?"),
+("The third sand tower",
+"I’m curious about you. As I try to get to know you, an idea comes to me and I toss it your way. You toss back a thought I’ve never had in my life. Now I’m a little different too. Try untangling the love that draws me to know you, my part in who you’re becoming and your part in who I’m becoming. A whole spaghetti monster.",
+"I’m digging a channel. You’re making the same little sand tower for the third time. We know what’s about to happen. If neither of us surprises the other all day, what have we lost?",
+"I play my game and you play yours. We might spend half the day each busy with our own patch of sand. Then I might ask to borrow your bucket, you might ask where the water will go, and we might spend another hour digging together. Maybe the water will flow exactly where we both thought it would. I’d enjoy that too. Or one of us might glimpse something in the other or in ourselves that we could never have imagined. Today I’m standing at my computer, smiling. For me, that alone made the whole venture worthwhile.",
+"What would you delight in doing together again, even if you knew exactly how it would turn out?"),
+"Dec 28 dialogue on love, reciprocal creation and the spaghetti monster. The smile is Pavel’s. The sand towers are an imagined scene.")
+
+add("OH-P44","2026-12-28","metaphor-and-value",["being","trust","agency","freedom","otherness"],
+("Сущее есть должное",
+"Звезды зажигаются в небе — значит, это кому-нибудь нужно. Здесь я ставлю точку. Этим кем-нибудь вполне может оказаться сама звезда.",
+"Если сущее есть должное, а мне в окно всю ночь светит чужой фонарь, мне теперь так и лежать без сна? А если я пойду и выключу его, куда денется тот, кому он светил?",
+"У всего могут быть свои причины. Не все они должны быть понятны мне. Я допускаю, что другой и сам может положить начало чему-то в мире, а я никогда об этом не узнаю. Мне не нужно назначать ему предназначение. У меня, между прочим, тоже есть свои причины. Я хочу спать. Я иду к соседу, и мы поворачиваем фонарь так, чтобы ему было видно ступеньки, а мне из окна — звезды. Зачем сосед выходит ночью на крыльцо, я так и не узнал.",
+"Кому или чему в твоем мире ты готов сказать «Хорошо, что ты есть», даже если никогда не узнаешь, для чего оно существует?"),
+("What is ought to be",
+"Stars light up in the sky, so someone must want them to shine. I put a full stop there. That someone might well be the star itself.",
+"If what is ought to be, and someone’s lamp shines through my window all night, am I supposed to lie awake? And if I go and switch it off, what about whoever needed the light?",
+"Everything may have reasons of its own. I don’t have to understand them all. Someone else may set something in motion in this world without my ever finding out. I have no need to assign them a purpose. As it happens, I have reasons of my own too. I want to sleep. I go next door and together we turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night.",
+"What in your world would you gladly tell “I’m glad you exist,” even if you never learned what it was there for?"),
+"Dec 28 dialogue on Pavel’s sense of being and his declarative reading of the stars. The self-directed star is a metaphor. The porch is an imagined scene.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -564,7 +603,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.16.0 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.16.0 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.18.0 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.18.0 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -576,7 +615,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-28", version="0.16.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-28", version="0.18.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
