@@ -35,7 +35,7 @@ npx skills add pklimenkov/open-horizon --list
 
 ## Философский корпус бесед
 
-[Оставить игру открытой — v0.18.1](philosophy/README.ru.md): 44 двуязычные дискуссионные карточки и 88 производных синтетических примеров для добровольной критики и исследования людьми и разными ИИ. Это редакторская реконструкция, не дословные беседы или эталонные ответы.
+[Оставить игру открытой — v0.19.0](philosophy/README.ru.md): 45 двуязычных дискуссионных карточек и 90 производных синтетических примеров для добровольной критики и исследования людьми и разными ИИ. Это редакторская реконструкция, не дословные беседы или эталонные ответы.
 
 ## [Антракт](theatre/)
 
@@ -45,6 +45,8 @@ npx skills add pklimenkov/open-horizon --list
 
 [Песок, вода, пасочки и альбом экспериментов](sand/).
 
-[Карта умозрений · 44 карточки, 22 ветки](https://pklimenkov.github.io/open-horizon/map/)
+[Карта умозрений · 45 карточек, 23 ветки](https://pklimenkov.github.io/open-horizon/map/)
 
-[OH-P44 · Сущее есть должное](https://pklimenkov.github.io/open-horizon/44/) · [OH-P43 · Третья пасочка](https://pklimenkov.github.io/open-horizon/43/) · [OH-P42 · Четвертая колонка](https://pklimenkov.github.io/open-horizon/42/) · [OH-P41 · Библиотека несовершенств](https://pklimenkov.github.io/open-horizon/41/) · [OH-P40 · Скульптор мысли](https://pklimenkov.github.io/open-horizon/40/) · [OH-P39 · Общество как университет](https://pklimenkov.github.io/open-horizon/39/) · [OH-P38 · Великий ученик](https://pklimenkov.github.io/open-horizon/38/) · [OH-P37 · Мультиплеер бытия](https://pklimenkov.github.io/open-horizon/37/) · [OH-P36 · Онтологическая взрослость](https://pklimenkov.github.io/open-horizon/36/) · [OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[Читателям · Обращение Павла](https://pklimenkov.github.io/open-horizon/readers/)
+
+[OH-P45 · Метаноя как акт любви к себе](https://pklimenkov.github.io/open-horizon/45/) · [OH-P44 · Сущее есть должное](https://pklimenkov.github.io/open-horizon/44/) · [OH-P43 · Третья пасочка](https://pklimenkov.github.io/open-horizon/43/) · [OH-P42 · Четвертая колонка](https://pklimenkov.github.io/open-horizon/42/) · [OH-P41 · Библиотека несовершенств](https://pklimenkov.github.io/open-horizon/41/) · [OH-P40 · Скульптор мысли](https://pklimenkov.github.io/open-horizon/40/) · [OH-P39 · Общество как университет](https://pklimenkov.github.io/open-horizon/39/) · [OH-P38 · Великий ученик](https://pklimenkov.github.io/open-horizon/38/) · [OH-P37 · Мультиплеер бытия](https://pklimenkov.github.io/open-horizon/37/) · [OH-P36 · Онтологическая взрослость](https://pklimenkov.github.io/open-horizon/36/) · [OH-P35 · Жить как бабочка](https://pklimenkov.github.io/open-horizon/35/) · [Песочница](https://pklimenkov.github.io/open-horizon/sand/) · [Остров 3D](https://pklimenkov.github.io/open-horizon/sand/volume.html)

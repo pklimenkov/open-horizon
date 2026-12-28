@@ -51,7 +51,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## Philosophical dialogue corpus
 
-[Keep the Game Open — v0.18.1](philosophy/README.md): 44 bilingual discussion cards and 88 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
+[Keep the Game Open — v0.19.0](philosophy/README.md): 45 bilingual discussion cards and 90 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
 
 ## [Intermission](theatre/)
 
@@ -61,6 +61,8 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 [Sand, water, molds and recorded experiments](sand/).
 
-[Map of ideas · 44 cards, 22 hypotheses (Russian)](https://pklimenkov.github.io/open-horizon/map/)
+[Map of ideas · 45 cards, 23 hypotheses (Russian)](https://pklimenkov.github.io/open-horizon/map/)
 
-[OH-P44 · What is ought to be](https://pklimenkov.github.io/open-horizon/44/#en) · [OH-P43 · The third sand tower](https://pklimenkov.github.io/open-horizon/43/#en) · [OH-P42 · The fourth column](https://pklimenkov.github.io/open-horizon/42/#en) · [OH-P41 · A library of imperfections](https://pklimenkov.github.io/open-horizon/41/#en) · [OH-P40 · The sculptor of thought](https://pklimenkov.github.io/open-horizon/40/#en) · [OH-P39 · Society as a university](https://pklimenkov.github.io/open-horizon/39/#en) · [OH-P38 · The great student](https://pklimenkov.github.io/open-horizon/38/#en) · [OH-P37 · Being in multiplayer mode](https://pklimenkov.github.io/open-horizon/37/#en) · [OH-P36 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)
+[To everyone reading this · A letter from Pavel](https://pklimenkov.github.io/open-horizon/readers/#en)
+
+[OH-P45 · Metanoia as an act of self-love](https://pklimenkov.github.io/open-horizon/45/#en) · [OH-P44 · What is ought to be](https://pklimenkov.github.io/open-horizon/44/#en) · [OH-P43 · The third sand tower](https://pklimenkov.github.io/open-horizon/43/#en) · [OH-P42 · The fourth column](https://pklimenkov.github.io/open-horizon/42/#en) · [OH-P41 · A library of imperfections](https://pklimenkov.github.io/open-horizon/41/#en) · [OH-P40 · The sculptor of thought](https://pklimenkov.github.io/open-horizon/40/#en) · [OH-P39 · Society as a university](https://pklimenkov.github.io/open-horizon/39/#en) · [OH-P38 · The great student](https://pklimenkov.github.io/open-horizon/38/#en) · [OH-P37 · Being in multiplayer mode](https://pklimenkov.github.io/open-horizon/37/#en) · [OH-P36 · Ontological maturity](https://pklimenkov.github.io/open-horizon/36/#en) · [OH-P35 · To live like a butterfly](https://pklimenkov.github.io/open-horizon/35/#en) · [Sandbox](https://pklimenkov.github.io/open-horizon/sand/) · [3D island](https://pklimenkov.github.io/open-horizon/sand/volume.html)

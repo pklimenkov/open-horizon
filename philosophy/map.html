@@ -6,9 +6,9 @@ small,header,.over{font:600 12px/1.5 ui-monospace,monospace;text-transform:upper
 figure{margin:0;background:#102f35;color:#e3f0e7;border-radius:24px;padding:18px;position:relative}svg{display:block;width:100%;margin:auto;max-height:615px}figcaption{font-size:13px;color:#cedfd7}article{padding:24px;background:#fffefa;border:1px solid #dddcd3;border-radius:24px;min-width:0}article button{font-size:14px;margin:3px 4px 3px 0;text-align:left}article .chip{border-color:transparent;background:#e1eee9;color:#184542}.chip:hover{background:#badcd1}select{font-size:15px;width:100%}.node{cursor:pointer;outline:none}.node:hover circle,.node:focus circle{stroke:#fff;stroke-width:3}.node text{font:bold 15px monospace}text{user-select:none}details{margin-top:16px}summary{cursor:pointer}footer{margin:22px 0;border-top:1px solid #bfc9bf;padding:16px 0;font-size:14px}.box{background:#f3f0e7;border-radius:14px;padding:14px;margin:16px 0}.box h3{margin-top:0}.box p:last-child{margin-bottom:0}#list{max-height:405px;overflow:auto;margin-top:10px}#list button{display:block;width:100%;border-radius:8px}textarea{width:100%;font:inherit;padding:12px;border:1px solid #aebfb7;border-radius:10px}#detail{scroll-margin:10px}button:disabled{opacity:.5;cursor:default}
 @media(max-width:850px){section{grid-template-columns:1fr}main{padding:14px}article{padding:18px}figure{padding:12px}nav{gap:5px}nav button{padding:7px 10px}svg{max-height:480px}}
 </style>
-<main><header><span>Open Horizon &nbsp; / &nbsp; Университет</span><span>Атлас 04 &nbsp; · &nbsp; 44 карточки</span></header>
+<main><header><span>Open Horizon &nbsp; / &nbsp; Университет</span><span>Атлас 05 &nbsp; · &nbsp; 45 карточек</span></header>
 <h1>Карта умозрений</h1><p>Какие мысли уже существуют по отдельности и все еще ждут встречи?</p>
-<nav><button id="routes">22 ветки</button><button id="catalog">Карточки</button><button id="mix">Своя связка</button><button id="random">↝ Случайная пара</button><button id="cut">40 · Снять предпосылку</button><button id="shared">41 · Найти общее затруднение</button></nav>
+<nav><button id="routes">23 ветки</button><button id="catalog">Карточки</button><button id="mix">Своя связка</button><button id="random">↝ Случайная пара</button><button id="cut">40 · Снять предпосылку</button><button id="shared">41 · Найти общее затруднение</button></nav>
 <section><figure><div class="row"><span id="label"></span><span style="color:#ffcb88" id="counter"></span></div><svg id="map" viewBox="0 0 600 560" aria-label="Шесть групп карточек. Выберите номер или используйте список."></svg><figcaption id="hint"></figcaption></figure>
 <article id="detail"></article></section>
 <footer><details><summary>Как читать карту и кто участвовал</summary>
@@ -20,7 +20,7 @@ const $=s=>document.getElementById(s), d=$('detail'), c=i=>cards[i-1],num=i=>Str
 const colors=['#ffc780','#92dcc8','#e1b4e8','#9bbff6','#f29e86','#d4dc87'];
 let mode='routes',r=0,id=1,selected=[],note='';
 const pairs=new Set(branches.flatMap(b=>b.ids.flatMap(i=>b.ids.filter(j=>j>i).map(j=>i+'-'+j))));
-$('stats').textContent='В 22 ветках совместно встречаются '+pairs.size+' из 946 возможных пар. Остальные пары не размечены. Это ничего не говорит об их научной изученности.';
+$('stats').textContent='В 23 ветках совместно встречаются '+pairs.size+' из 990 возможных пар. Остальные пары не размечены. Это ничего не говорит об их научной изученности.';
 const ref=i=>'<a target="_blank" rel="noopener" href="'+sources[i][1]+'">'+sources[i][0]+' ↗</a>';
 $('refs').innerHTML=sources.map((_,i)=>'<p>'+ref(i)+'</p>').join('');
 const point=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
@@ -55,7 +55,7 @@ function render(){
  $('route').onchange=e=>{r=e.target.selectedIndex;render()}
  }else{
  draw(mode==='catalog'?[id]:selected);
- d.innerHTML='<input id="q" placeholder="Поиск по 44 карточкам" aria-label="Поиск карточек"><div id="list"></div>';
+ d.innerHTML='<input id="q" placeholder="Поиск по 45 карточкам" aria-label="Поиск карточек"><div id="list"></div>';
  $('q').oninput=e=>{let q=e.target.value.toLowerCase().trim();$('list').innerHTML=q?cards.map((v,j)=>(title(j+1)+' '+Object.values(v).join(' ')).toLowerCase().includes(q)?chip(j+1):'').join('')||'Совпадений нет':''};
  if(mode==='catalog'){
  const a=c(id);d.insertAdjacentHTML('beforeend','<h2>'+title(id)+'</h2><p>'+a.proposal+'</p><details><summary>Возражение и рабочая позиция</summary><p>'+a.challenge+'</p><p>'+a.working_view+'</p></details><p>'+a.question+'</p><h3>Ветки</h3>'+related([id])+'<p><button id="start">Добавить в свою связку →</button></p>');

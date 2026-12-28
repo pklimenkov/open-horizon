@@ -1,6 +1,6 @@
 # Keep the Game Open — a dialogue corpus
 
-Pavel and Sol · Open Horizon · v0.18.1 · 2026-12-28
+Pavel and Sol · Open Horizon · v0.19.0 · 2026-12-28
 
 An editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.
 
@@ -530,4 +530,16 @@ An editorial reconstruction of conversations, not verbatim quotations. Each sect
 **Working view.** Everything may have reasons of its own. I don’t have to understand them all. Where does that leave me, the one who accepts the world as it is? I’m here too. I play my own game. My wish to change something in the world is as much a part of what exists as the thing I want to change. I want to sleep. I go next door. My neighbor needs to see the steps. We turn the lamp so my neighbor can see the steps and I can see the stars from my window. I never did find out why my neighbor goes out on the porch at night. By the time we finish fiddling with the lamp, I’m wide awake. I sit and watch the stars.
 
 **Open question.** Who or what would you gladly tell “I’m glad you exist,” even if you never learned what they were here for? Could you say it to yourself when you want to change everything?
+
+
+## OH-P45 — Metanoia as an act of self-love
+*2026-12-28 · metaphor-and-value*
+
+**Proposal.** In my head I fought society for competence and freedom. I fought out there and found them in myself. One day I recognized the answer to the question that had tormented me. It was the very person who had spent so long looking for it. It was me.
+
+**Challenge.** If I give my former self a warm embrace, where does that leave the person I hurt yesterday? What good does my moment of recognition do them?
+
+**Working view.** I want to sit down beside the person I was when I was fighting. “I see you. Now I understand what you were trying to do.” Even as I demanded freedom from the world, I was exercising it by imagining how to remake that world. Now I can more easily see where I denied someone else a turn. I can say “I was wrong,” give back the choice I took from them, and listen to their answer even if I don’t like it. This encounter with myself is what I call metanoia. I recognize myself and take part in who I’m becoming.
+
+**Open question.** Now you know you hurt someone. What will you do with that knowledge?
 

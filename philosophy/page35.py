@@ -35,8 +35,12 @@ svg{float:right;width:17%;margin:16px 0 0 10px;transform:rotate(15deg)}
             art='<svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#efb16b" d="M3 80l6-33h23l6 33zm39 0 6-33h23l6 33z"/><path fill="#299c98" d="M79 41l6-33h24l7 33z"/><path stroke="#203e40" stroke-width="3" fill="none" d="M79 41q15 26 37 0M0 81h120"/><path stroke="#ed934b" stroke-width="3" stroke-dasharray="3 5" d="M90 47v28m16-28v28"/></svg>'
         if number==44:
             art='<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="18" fill="#163946"/><path fill="#ffe5ae" d="M37 9l4 18 17 4-17 4-4 18-4-18-17-4 17-4zM90 10l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/><path d="M7 79h42V67h20V55h22" stroke="#9cd5c6" stroke-width="4" fill="none"/><path fill="#ed934b" d="M95 37L47 63l48-10z"/><path stroke="#ffe5ae" stroke-width="4" fill="none" d="M105 78V38H93v13"/></svg>'
-        branch={40:17,41:18,42:20,43:21,44:22}.get(number)
+        if number==45:
+            art='<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="41" fill="#fbe6c6"/><path d="M56 12Q18 19 34 48Q40 59 59 73Q80 57 86 43Q97 17 64 12" fill="none" stroke="#1b5756" stroke-width="4"/><circle cx="47" cy="30" r="9" fill="#ed934b"/><circle cx="71" cy="42" r="7" fill="#1b5756"/><path d="M41 54q2-22 18-7t21 6" fill="none" stroke="#ed934b" stroke-linecap="round" stroke-width="6"/></svg>'
+        branch={40:17,41:18,42:20,43:21,44:22,45:23}.get(number)
         map_link = f'<a href="../map/index.html#branch-{branch}">{"Опыт на карте" if ru else "Map experiment (RU)"}</a>' if branch else ''
+        if number==45:
+            map_link+=f'<a href="../readers/index.html#{lang}">{"Читателям" if ru else "To everyone reading this"}</a>'
         html+=f'''<article lang="{lang}" id="{lang}"><nav><a href="https://github.com/pklimenkov/open-horizon/blob/main/philosophy/DIALOGUES.{lang}.md">Open Horizon · {c["id"]}</a><a href="{'#en' if ru else '#ru'}">{'English' if ru else 'Русский'}</a></nav>
 {art}
 <h1>{escape(d['title'])}</h1>'''
@@ -47,5 +51,5 @@ svg{float:right;width:17%;margin:16px 0 0 10px;transform:rotate(15deg)}
     out.mkdir(exist_ok=True)
     (out/'index.html').write_text(html.replace('TITLE',escape(c['ru']['title'])+' · '+c['id'])+'</html>\n')
 
-for number in (35,36,37,38,39,40,41,42,43,44):
+for number in (35,36,37,38,39,40,41,42,43,44,45):
     render(number)

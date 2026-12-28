@@ -583,6 +583,19 @@ add("OH-P44","2026-12-28","metaphor-and-value",["being","trust","agency","freedo
 "Who or what would you gladly tell “I’m glad you exist,” even if you never learned what they were here for? Could you say it to yourself when you want to change everything?"),
 "Dec 28 dialogue on Pavel’s sense of being. The person accepting the world and wanting to change it belongs to that world too. The self-directed star is a metaphor. The porch is an imagined scene.")
 
+add("OH-P45","2026-12-28","metaphor-and-value",["metanoia","self-love","recognition","agency","responsibility"],
+("Метаноя как акт любви к себе",
+"Я мысленно дрался с обществом за компетентность и свободу. Дрался там, а обрел в себе. И однажды узнал в том, кто так долго искал ответ на мучивший меня вопрос, сам ответ. Все это время им был я.",
+"Если я так тепло обниму себя вчерашнего, что станет с тем, кому я вчера причинил боль? Ему-то что с моего узнавания?",
+"Мне хочется присесть рядом с тем собой, который тогда дрался. «Я тебя вижу. Теперь я понимаю, чего ты добивался». Пока я требовал от мира свободы, я уже пользовался ею, придумывая, как этот мир переделать. Теперь мне легче разглядеть и то, где я сам не давал хода другому. Я могу сказать ему «Я ошибся», вернуть ему выбор, который я присвоил, и услышать ответ, даже если он мне не понравится. Вот такую встречу с собой я называю метаноей. В ней я узнаю себя и участвую в том, каким становлюсь.",
+"Теперь ты знаешь, что причинил боль. Что ты будешь делать с этим знанием?"),
+("Metanoia as an act of self-love",
+"In my head I fought society for competence and freedom. I fought out there and found them in myself. One day I recognized the answer to the question that had tormented me. It was the very person who had spent so long looking for it. It was me.",
+"If I give my former self a warm embrace, where does that leave the person I hurt yesterday? What good does my moment of recognition do them?",
+"I want to sit down beside the person I was when I was fighting. “I see you. Now I understand what you were trying to do.” Even as I demanded freedom from the world, I was exercising it by imagining how to remake that world. Now I can more easily see where I denied someone else a turn. I can say “I was wrong,” give back the choice I took from them, and listen to their answer even if I don’t like it. This encounter with myself is what I call metanoia. I recognize myself and take part in who I’m becoming.",
+"Now you know you hurt someone. What will you do with that knowledge?"),
+"Dec 28 dialogue on Pavel’s experience of recognition. The question about harm and the example of restoring a choice are editorial thought experiments.")
+
 # Serialize one canonical record per line; paired languages represent the same editorial unit.
 def dump(path,rows):
     path.write_text(''.join(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n' for x in rows),encoding='utf-8')
@@ -603,7 +616,7 @@ dump(ROOT/'dialogue-examples.jsonl',pairs)
 for lang in ('ru','en'):
     ru=lang=='ru'
     hd=('# Оставить игру открытой — корпус мыслей' if ru else '# Keep the Game Open — a dialogue corpus')
-    intro=('Павел и Сол · Open Horizon · v0.18.1 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.18.1 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
+    intro=('Павел и Сол · Open Horizon · v0.19.0 · 28.12.2026\n\nРедакторская реконструкция бесед, а не дословные цитаты. В каждом разделе сохранены предложенная мысль, возражение, рабочая позиция и вопрос. Метафизические, этические и институциональные гипотезы не объявлены фактами. Текст предназначен для добровольного обсуждения, проверки и изменения, а не для внедрения обязательного мировоззрения.\n\n' if ru else 'Pavel and Sol · Open Horizon · v0.19.0 · 2026-12-28\n\nAn editorial reconstruction of conversations, not verbatim quotations. Each section retains a proposal, a challenge, a working view, and a question. Metaphysical, ethical, and institutional hypotheses are not established facts. This text is for voluntary discussion, testing, and revision, not the imposition of a worldview.\n\n')
     out=[hd,'',intro.rstrip()]
     labels=('Предложение','Возражение','Рабочая позиция','Открытый вопрос') if ru else ('Proposal','Challenge','Working view','Open question')
     for c in cards:
@@ -615,7 +628,7 @@ print(f"{len(cards)} bilingual cards, {len(pairs)} derived dialogue examples")
 
 manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-manifest.update(released="2026-12-28", version="0.18.1", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
+manifest.update(released="2026-12-28", version="0.19.0", canonical_card_count=len(cards), derived_dialogue_count=len(pairs))
 for entry in manifest["files"]:
     data = (ROOT / entry["path"]).read_bytes()
     entry.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
