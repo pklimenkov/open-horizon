@@ -11,3 +11,4 @@
 !gate.py
 !gateway.py
 !Dockerfile.mcp
+!kimi_oauth.py

@@ -9,3 +9,4 @@ chmod 500 secrets
 chmod 400 secrets/room.key
 mkdir bus clock providers door
 chown 65532:65532 bus clock providers door
+install -d -m 700 -o 65532 -g 65532 oauth

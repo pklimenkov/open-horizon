@@ -84,6 +84,7 @@ services:
       core: 0
     volumes:
       - ./door:/door:ro
+      - ./oauth:/oauth
     healthcheck:
       test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8080),3).close()"]
       interval: 30s
