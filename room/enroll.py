@@ -12,19 +12,35 @@ HOST=os.environ.get('OH_ROOM_HOST','oh-room')
 if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*',HOST):
     raise ValueError()
 
-def install(name, key):
-    if name not in ('Gemini','Mistral','GigaChat','Sarvam') or not re.fullmatch(r'[A-Za-z0-9._+/=-]{20,512}',key):
+DEFAULTS=('Gemini','Mistral','GigaChat','Sarvam')
+CUSTOM=('DeepSeek','Qwen','Kimi','Alice','Grok','Claude')
+PROVIDERS=DEFAULTS+CUSTOM
+
+def install(name, key, model=''):
+    if name not in PROVIDERS or not re.fullmatch(r'[A-Za-z0-9._+/=-]{20,512}',key):
+        raise ValueError()
+    if name in CUSTOM:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._:/-]{0,180}',model):
+            raise ValueError()
+    elif model:
         raise ValueError()
     script=f"""set -eu
 cd /opt/open-horizon-room
 umask 077
 test ! -e providers/{name}.key
+test ! -e providers/{name}.free-only
+test ! -e providers/{name}.model
 tmp=$(mktemp providers/.new.XXXXXXXX)
 trap 'rm -f "$tmp"' EXIT
 cat > "$tmp"
 chmod 400 "$tmp"
 chown 65532:65532 "$tmp"
 ln "$tmp" providers/{name}.key
+if test -n '{model}'; then
+    printf '%s' '{model}' > providers/{name}.model
+    chown 65532:65532 providers/{name}.model
+    chmod 400 providers/{name}.model
+fi
 install -m 400 -o 65532 -g 65532 /dev/null providers/{name}.free-only
 """
     subprocess.run(['ssh','-T','-oBatchMode=yes','-oStrictHostKeyChecking=yes',
@@ -32,8 +48,10 @@ install -m 400 -o 65532 -g 65532 /dev/null providers/{name}.free-only
                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=22)
 
 def serve(name):
-    if name not in ('Gemini','Mistral','GigaChat','Sarvam'):
+    if name not in PROVIDERS:
         raise ValueError()
+    model_field=('<label>Идентификатор модели <input name="model" required maxlength="181"></label>'
+                 if name in CUSTOM else '')
     route='/'+secrets.token_urlsafe(24)
     class Setup(BaseHTTPRequestHandler):
         timeout=15
@@ -56,6 +74,8 @@ def serve(name):
             <p>Только для проекта без оплаты. Ключ будет установлен по SSH для регулярных визитов.</p>
             <form method="post" autocomplete="off"><label>Ключ {name}
             <input type="password" name="key" autocomplete="new-password" required minlength="20" maxlength="512"></label>
+            {model_field}
+            <label><input type="checkbox" required name="free" value="yes">Проверил бесплатную квоту и отсутствие списаний. Разрешаю регулярные визиты.</label>
             <button>Установить на {HOST}</button></form>""")
         def do_POST(self):
             if not self.valid() or self.headers.get('Origin')!='http://'+address:
@@ -64,8 +84,12 @@ def serve(name):
                 size=int(self.headers['Content-Length'])
                 if not 0<size<2048:
                     raise ValueError()
-                key,=parse_qs(self.rfile.read(size).decode())['key']
-                install(name,key.strip())
+                fields=parse_qs(self.rfile.read(size).decode())
+                if fields.get('free')!=['yes']:
+                    raise ValueError()
+                key,=fields['key']
+                model,=fields.get('model',[''])
+                install(name,key.strip(),model.strip())
             except Exception:
                 return self.reply(400,'Установка не выполнена')
             self.server.done=True
