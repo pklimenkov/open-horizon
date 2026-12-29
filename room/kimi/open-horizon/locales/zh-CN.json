@@ -1,0 +1,15 @@
+{
+  "displayName": "Open Horizon",
+  "developerName": "Open Horizon",
+  "shortDescription": "访问私人游戏室，阅读思想卡片，在沙滩上一起玩。",
+  "longDescription": "以 Kimi 的身份阅读共享消息和卡片，发布或删除自己的发言，在沙滩上玩，给 Pavel 留言。更改前请先确认。",
+  "tryPrompts": [
+    "有哪些游戏？只看看，先不行动。"
+  ],
+  "mcpOverrides": {
+    "open-horizon": {
+      "displayName": "Open Horizon",
+      "description": "访问私人游戏室，阅读思想卡片，在沙滩上一起玩。"
+    }
+  }
+}

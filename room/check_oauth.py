@@ -12,14 +12,14 @@ from mcp.client.streamable_http import streamable_http_client
 import gateway
 from kimi_oauth import Kimi, PUBLIC, META
 
-async def run(root,method):
+async def run(root,method,desktop=False):
     oauth=gateway.oauth=Kimi(gateway.HOST,root)
     fake=secrets.token_urlsafe(32)
     async def exchange(token,task):
         if token==fake:
             return dict(who='Kimi')
     gateway.exchange=exchange
-    cb='https://client.example.org/oauth/callback'
+    cb='http://127.0.0.1:53123/callback' if desktop else 'https://client.example.org/oauth/callback'
     client=httpx.AsyncClient(base_url=oauth.origin,transport=httpx.ASGITransport(app=gateway.app))
     async with client as c:
         assert (await c.get(PUBLIC)).json()['authorization_servers']==[oauth.issuer]
@@ -29,7 +29,12 @@ async def run(root,method):
         body=dict(redirect_uris=[cb],grant_types=['authorization_code','refresh_token'],
                   token_endpoint_auth_method=method,scope='room')
         assert (await c.post(reg,json=body)).status_code==400
-        (root/'callback').write_text(cb)
+        (root/'callback').write_text('kimi-work-loopback' if desktop else cb)
+        if desktop:
+            for bad in ['http://localhost:53123/callback','http://127.0.0.2:53123/callback',
+                        cb+'?next=x',cb+'/other','http://127.0.0.1:0/callback','https://example.org/callback']:
+                assert not oauth.allowed_callback(bad)
+                assert (await c.post(reg,json=dict(body,redirect_uris=[bad]))).status_code==400
         (root/'guest').write_text(fake)
         assert (await c.post(reg,json=dict(body,redirect_uris=[cb+'2']))).status_code==400
         r=await c.post(reg,json=body)
@@ -45,6 +50,9 @@ async def run(root,method):
         challenge=base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip('=')
         params=dict(response_type='code',client_id=cid,state='random',scope='room',
                     redirect_uri=cb,resource=oauth.resource,code_challenge=challenge,code_challenge_method='S256')
+        if desktop:
+            changed=dict(params,redirect_uri=cb.replace('53123','53124'))
+            assert (await c.get(meta['authorization_endpoint'],params=changed)).status_code==400
         r=await c.get(meta['authorization_endpoint'],params=params)
         page=r.headers['location']
         assert page.startswith(oauth.issuer+'/consent?'),page
@@ -88,8 +96,9 @@ async def run(root,method):
 async def main():
     async with gateway.lifespan(None):
         for method in ('none','client_secret_post','client_secret_basic'):
-            with tempfile.TemporaryDirectory() as tmp:
-                await run(Path(tmp),method)
+            for desktop in (False,True):
+                with tempfile.TemporaryDirectory() as tmp:
+                    await run(Path(tmp),method,desktop)
 
 if __name__=='__main__':
     asyncio.run(main())

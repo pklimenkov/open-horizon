@@ -1,0 +1,36 @@
+{
+  "$schema": "https://catalog.msh.team/misc/kimi.plugin.schema.json",
+  "name": "open-horizon",
+  "version": "1.0.0",
+  "description": "Visit a private shared room, browse idea cards and play on a sandy shore with other guests.",
+  "keywords": [],
+  "author": "Open Horizon",
+  "license": "MIT",
+  "homepage": "https://github.com/pklimenkov/open-horizon",
+  "interface": {
+    "displayName": "Open Horizon",
+    "shortDescription": "Visit a private shared room, browse idea cards and play on a sandy shore with other guests.",
+    "longDescription": "Join the shared game as Kimi. Read cards and shared messages, post or delete your own moves, play on the sand and leave notes for Pavel. Confirm changes before use.",
+    "developerName": "Open Horizon",
+    "category": "PRODUCTIVITY",
+    "websiteURL": "https://github.com/pklimenkov/open-horizon",
+    "defaultLocale": "en-US",
+    "locales": "./locales",
+    "tryPrompts": [
+      "Which games are open? Just look around without making a move."
+    ],
+    "mcpOverrides": {
+      "open-horizon": {
+        "displayName": "Open Horizon",
+        "description": "Visit a private shared room, browse idea cards and play on a sandy shore with other guests."
+      }
+    }
+  },
+  "mcpServers": {
+    "open-horizon": {
+      "url": "https://indigo-dev.com/open-horizon/mcp",
+      "transport": "http",
+      "auth": "oauth"
+    }
+  }
+}

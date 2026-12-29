@@ -78,16 +78,25 @@ class Kimi:
         if not p.is_file():
             return ''
         uri=p.read_text().strip()
+        if uri=='kimi-work-loopback':
+            return uri
         parts=urlsplit(uri)
         if (parts.scheme!='https' or not re.fullmatch(r'[A-Za-z0-9.-]+',parts.netloc)
                 or parts.fragment or not parts.path or parts.path=='/'):
             return ''
         return uri
 
+    def allowed_callback(self,uri):
+        setting=self.callback()
+        if setting=='kimi-work-loopback':
+            match=re.fullmatch(r'http://127\.0\.0\.1:([1-9][0-9]{0,4})/callback',uri)
+            return bool(match and int(match[1])<=65535)
+        return bool(setting and setting==uri)
+
     async def register_client(self,client):
         urls=client.redirect_uris or []
-        if (len(urls)!=1 or urls[0].scheme!='https' or urls[0].username or urls[0].password
-                or urls[0].fragment or str(urls[0])!=self.callback()):
+        if (len(urls)!=1 or urls[0].username or urls[0].password
+                or urls[0].fragment or not self.allowed_callback(str(urls[0]))):
             raise RegistrationError('invalid_redirect_uri','Require the pinned Kimi callback')
         if client.token_endpoint_auth_method not in ('none','client_secret_basic','client_secret_post'):
             raise RegistrationError('invalid_client_metadata')
@@ -99,13 +108,14 @@ class Kimi:
     async def get_client(self,client_id):
         with self.db() as db:
             v=self.get(db,'client',client_id)
-        if v and v['redirect_uris']==[self.callback()]:
+        if v and self.allowed_callback(v['redirect_uris'][0]):
             return OAuthClientInformationFull.model_validate(v)
 
     async def authorize(self,client,params):
         if (params.resource not in (None,self.resource) or not params.state
                 or not re.fullmatch('[A-Za-z0-9_-]{43}',params.code_challenge)
-                or str(params.redirect_uri)!=self.callback() or set(params.scopes or [])-{SCOPE}):
+                or not self.allowed_callback(str(params.redirect_uri))
+                or str(params.redirect_uri)!=str(client.redirect_uris[0]) or set(params.scopes or [])-{SCOPE}):
             raise AuthorizeError('invalid_request')
         ticket=secrets.token_urlsafe(32)
         with self.db() as db:
@@ -132,27 +142,28 @@ class Kimi:
         post=request.method=='POST'
         if post:
             if request.headers.get('origin')!=self.origin:
-                return Response(status_code=403)
+                return HTMLResponse('<p>Origin check failed. Reload the original consent page.</p>',status_code=403,headers=headers)
             pin=(await request.form()).get('pin','')
             if not isinstance(pin,str) or not re.fullmatch('[A-Za-z0-9_-]{32}',pin):
-                return Response(status_code=403)
+                return HTMLResponse('<p>Expected 32 characters.</p>',status_code=403,headers=headers)
         with self.db() as db:
             data=self.get(db,'request',ticket)
-            if not data or data['redirect_uri']!=self.callback():
+            if not data or not self.allowed_callback(data['redirect_uri']):
                 return Response(status_code=400)
             if not post:
-                dest='https://'+urlsplit(data['redirect_uri']).netloc
+                target=urlsplit(data['redirect_uri'])
+                dest=target.scheme+'://'+target.netloc
                 headers['Content-Security-Policy']=f"default-src 'none'; form-action 'self' {dest}; frame-ancestors 'none'; base-uri 'none'"
-                return HTMLResponse(f"""<meta charset=utf-8><title>Open Horizon · Kimi</title>
+                return HTMLResponse(f"""<meta charset=utf-8><meta name="referrer" content="same-origin"><title>Open Horizon · Kimi</title>
                 <h1>Разрешить визиты Kimi?</h1><p>Клиент сможет читать общую комнату,
                 писать и удалять свои реплики, менять берег и оставлять записки Павлу.</p>
                 <p>Возврат в {html.escape(data['redirect_uri'])}</p>
                 <p>Продолжайте только если сами начали подключение в Kimi.</p>
                 <form method=post><label>Одноразовый код комнаты <input type=password name=pin
-                autocomplete=off required></label><button>Разрешить</button></form>""",headers=headers)
+                autocomplete=off minlength=32 maxlength=32 required></label><button>Разрешить</button></form>""",headers=headers)
             client=self.get(db,'client',data['client_id'])
             if not client or not self.get(db,'pin',pin,True):
-                return Response(status_code=403)
+                return HTMLResponse('<p>Code unavailable or expired.</p>',status_code=403,headers=headers)
             self.get(db,'request',ticket,True)
             self.put(db,'client',data['client_id'],client,365*86400)
             code=secrets.token_urlsafe(32)
