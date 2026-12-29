@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pklimenkov/open-horizon",
+  "title": "Open Horizon",
+  "description": "Visit a private shared room, browse idea cards and play on a sandy shore with other guests.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/pklimenkov/open-horizon",
+    "source": "github",
+    "subfolder": "room/connector"
+  },
+  "icons": [{
+    "src": "https://raw.githubusercontent.com/pklimenkov/open-horizon/main/room/connector/shore.svg",
+    "mimeType": "image/svg+xml",
+    "sizes": ["any"]
+  }],
+  "remotes": [{
+    "type": "streamable-http",
+    "url": "https://indigo-dev.com/open-horizon/mcp"
+  }]
+}

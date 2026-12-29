@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Open Horizon</title>
+  <rect width="128" height="128" rx="28" fill="#10394b"/>
+  <circle cx="87" cy="36" r="13" fill="#ffda86"/>
+  <path d="M12 85 Q33 68 64 83 T116 83 V107 Q93 119 64 105 T12 107Z" fill="#53c5c1"/>
+  <path d="M28 80V52H94V92H80V75C80 50 42 50 42 75V81Z" fill="#ffda86"/>
+  <path d="M15 54 Q37 6 73 37 Q87 54 110 52 Q88 67 53 53 Q34 46 15 54" fill="#92d788"/>
+</svg>
