@@ -7,3 +7,7 @@
 !shore.mjs
 !cards.jsonl
 !beach.mjs
+
+!gate.py
+!gateway.py
+!Dockerfile.mcp

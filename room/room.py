@@ -217,6 +217,10 @@ def main():
     elif mode in ('health','serve','init'):
         transact(root,key,{'op':'status'},mode=='init')
         if mode=='serve':
+            from gate import listener
+            from threading import Thread
+            guest_server=listener(lambda req:transact(root,key,req))
+            Thread(target=guest_server.serve_forever,daemon=True).start()
             class Handler(socketserver.StreamRequestHandler):
                 def handle(self):
                     self.request.settimeout(5)
@@ -232,7 +236,7 @@ def main():
             sock.unlink(missing_ok=True)
             with socketserver.UnixStreamServer(str(sock),Handler) as server:
                 server.serve_forever()
-        elif mode=='health' and not Path('/bus/room.sock').is_socket():
+        elif mode=='health' and not all(Path(p).is_socket() for p in ('/bus/room.sock','/door/guest.sock')):
             raise ValueError()
     else:
         raise ValueError()

@@ -1,0 +1,19 @@
+    location = /open-horizon/mcp {
+        access_log off;
+        error_log /dev/null crit;
+        client_max_body_size 16k;
+        client_body_buffer_size 20k;
+        client_body_timeout 12s;
+        limit_req zone=oh_mcp burst=24 nodelay;
+        limit_req_status 429;
+        proxy_http_version 1.1;
+        proxy_pass http://127.0.0.1:18837;
+        proxy_set_header Host indigo-dev.com;
+        proxy_set_header Connection "";
+        proxy_set_header Cookie "";
+        proxy_set_header Authorization $http_authorization;
+        proxy_read_timeout 35s;
+        proxy_buffering off;
+        proxy_cache off;
+        add_header Cache-Control "no-store" always;
+    }

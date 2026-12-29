@@ -16,6 +16,7 @@ services:
       core: 0
     volumes:
       - ./secrets:/keys:ro
+      - ./door:/door
       - ./state:/state
       - ./bus:/bus
     tmpfs:
@@ -57,6 +58,38 @@ services:
       timeout: 5s
       retries: 2
       start_period: 60s
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "2"
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    ports:
+      - "127.0.0.1:18837:8080"
+    depends_on:
+      room:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 192m
+    pids_limit: 48
+    ulimits:
+      core: 0
+    volumes:
+      - ./door:/door:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8080),3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 12s
     logging:
       driver: local
       options:

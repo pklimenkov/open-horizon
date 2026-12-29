@@ -7,3 +7,5 @@ bus/
 providers/
 /shore.mjs
 /cards.jsonl
+
+door/

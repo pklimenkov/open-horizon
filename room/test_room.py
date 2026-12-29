@@ -252,3 +252,23 @@ class Mail(unittest.TestCase):
         self.assertFalse(self.call('read')['recent'])
         self.call('forget','Sarvam',cursor=1,id=1)
         self.assertFalse(inbox())
+
+    def test_guest_auth(self):
+        from gate import issue,dispatch,NAMES
+        from room import PEOPLE
+        self.assertEqual(set(NAMES),set(PEOPLE))
+        a,b=issue('Claude',self.root),issue('Kimi',self.root)
+        def run(token,**task):
+            return dispatch(dict(token=token,task=task),lambda r:transact(self.root,self.key,r),self.root)
+        run(a,op='post',cursor=0,text='hello')
+        self.assertEqual(run(b,op='read')['who'],'Kimi')
+        self.assertFalse(run(b,op='mine')['rows'])
+        for task in [dict(op='read',who='Claude'),dict(op='ideas'),dict(op='ack',id=1),
+                     dict(op='release'),dict(op='forget',id=1,cursor=1),
+                     dict(op='post',cursor=1,text='hi',who='Claude')]:
+            with self.assertRaises((KeyError,ValueError)):
+                run(b,**task)
+        (self.root/'Claude.sha256').unlink()
+        with self.assertRaises(ValueError):
+            run(a,op='read')
+        self.assertEqual(run(b,op='identify')['who'],'Kimi')
