@@ -1,0 +1,20 @@
+name: open-horizon-web
+services:
+  visit:
+    build:
+      context: ..
+      dockerfile: browser/Dockerfile
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.5
+    mem_limit: 1400m
+    pids_limit: 220
+    shm_size: 256m
+    tmpfs:
+      - /tmp:size=300m,nosuid,nodev
+    volumes:
+      - ./private/${PLAYER:?select player}/profile:/profile
+    logging:
+      driver: none
