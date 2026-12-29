@@ -5,3 +5,4 @@ __pycache__/
 clock/
 bus/
 providers/
+/shore.mjs

@@ -8,9 +8,9 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    cpus: 0.25
-    mem_limit: 128m
-    memswap_limit: 128m
+    cpus: 0.75
+    mem_limit: 256m
+    memswap_limit: 256m
     pids_limit: 96
     ulimits:
       core: 0

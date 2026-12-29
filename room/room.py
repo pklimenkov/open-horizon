@@ -4,6 +4,7 @@ import json
 import os
 import socketserver
 import sys
+import subprocess
 import time
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -19,22 +20,63 @@ def clean(value):
         raise ValueError()
     return ' '.join(value.split())
 
+def beach(state, move=None):
+    task = dict(saved=state.get('shore'), move=move)
+    proc = subprocess.run(['node',str(Path(__file__).with_name('beach.mjs'))],
+        input=json.dumps(task).encode(), stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL, timeout=12, env={'PATH':os.environ['PATH']})
+    if proc.returncode:
+        raise ValueError()
+    return json.loads(proc.stdout)
+
+def topics(rows, before):
+    index = {}
+    for row in rows:
+        if 'title' in row:
+            index[row['game']] = dict(game=row['game'], title=row['title'], count=0)
+        if row['game'] in index:
+            item = index[row['game']]
+            item['count'] += 1
+            item['last'] = row['id']
+    return sorted((t for t in index.values() if t['last'] < before),
+                  key=lambda t:t['last'], reverse=True)
+
 def apply(state, request):
     rows = state['rows']
     op = request['op']
     if op == 'status':
         return dict(revision=state['n'], retained=len(rows), visits=state['visits'])
+    ideas = state.setdefault('ideas',[])
+    if op in ('ideas','ack') and 'who' not in request:
+        if op=='ideas':
+            return dict(ideas=ideas[:PAGE])
+        item = next((i for i in ideas if type(request['id']) is int and i['id']==request['id']),None)
+        if not item:
+            raise ValueError()
+        ideas.remove(item)
+        return dict(ok=True)
     who = request['who']
     if who not in PEOPLE:
         raise ValueError()
-    if op in ('mine','game'):
+    if op == 'shore':
+        move = request.get('look')
+        if move is not None and (not isinstance(move,str) or not move.startswith('look ')):
+            raise ValueError()
+        result = beach(state,move)
+        return dict(cursor=state['n'], view=result['view'], help=result['help'],
+                    rows=[r for r in rows if 'move' in r][-5:])
+    if op in ('mine','game','forum'):
         before = request.get('before',state['n']+1)
         if type(before) is not int or before < 1:
             raise ValueError()
+        if op == 'forum':
+            items = topics(rows,before)
+            return dict(cursor=state['n'],topics=items[:PAGE],
+                        before=items[PAGE-1]['last'] if len(items)>PAGE else None)
         if op == 'game':
             game = request['game']
             if type(game) is not int or not any(r['game']==game and
-                    (r['who']==who or r['invite']==who) for r in rows):
+                    (r['who']==who or r['invite']==who or 'title' in r) for r in rows):
                 raise ValueError()
         matches = [r for r in rows if r['id'] < before and
                    (r['who']==who if op=='mine' else r['game']==game)]
@@ -44,8 +86,9 @@ def apply(state, request):
         unseen = [r for r in rows if r['id'] > state['seen'].get(who, 0) and r['who'] != who]
         return dict(cursor=state['n'], recent=rows[-8:], mine=[r for r in rows if r['who']==who][-3:],
                     invites=[r for r in unseen if r['invite'] == who][-4:],
-                    unread=len(unseen), members=PEOPLE)
-    if op not in ('post','pass','forget') or request['cursor'] != state['n']:
+                    unread=len(unseen), members=PEOPLE, topics=topics(rows,state['n']+1)[:4],
+                    pending=[i for i in ideas if i['who']==who][-4:])
+    if op not in ('post','pass','forget','sand','idea') or type(request['cursor']) is not int or request['cursor'] != state['n']:
         raise ValueError()
     if op == 'forget':
         mid = request['id']
@@ -53,25 +96,50 @@ def apply(state, request):
             raise ValueError()
         row = next((r for r in rows if r['id']==mid and r['who']==who), None)
         if row is None:
-            raise ValueError()
-        rows.remove(row)
+            item = next((i for i in ideas if i['who']==who and i['id']==mid),None)
+            if not item:
+                raise ValueError()
+            ideas.remove(item)
+        else:
+            rows.remove(row)
         state['n'] += 1
         return dict(ok=True,cursor=state['n'])
-    if op == 'post':
+    extra = {}
+    if op == 'idea':
+        text = clean(request['text'])
+        state['n'] += 1
+        ideas.append(dict(id=state['n'],who=who,text=text))
+    if op in ('post','sand'):
         target = request.get('invite')
         if target is not None and (target not in PEOPLE or target == who):
             raise ValueError()
-        text = clean(request['text'])
-        if any(r['who']==who and r['text']==text for r in rows[-8:]):
+        if op=='sand':
+            move=clean(request['move'])
+            if move.split()[0] in ('look','reset'):
+                raise ValueError()
+            result=beach(state,move)
+            state['shore']=result['saved']
+            extra['view']=result['view']
+        text = clean(request.get('text',move if op=='sand' else ''))
+        if op=='post' and any(r['who']==who and r['text']==text for r in rows[-8:]):
             raise ValueError()
         game = request.get('game')
         if game is not None and (type(game) is not int or not any(r['game']==game for r in rows)):
             raise ValueError()
+        meta={}
+        if 'title' in request:
+            title=clean(request['title'])
+            if game is not None or len(title)>90:
+                raise ValueError()
+            meta['title']=title
+        if op=='sand':
+            meta['move']=move
         state['n'] += 1
-        rows.append(dict(id=state['n'], at=int(time.time()), who=who, game=game or state['n'], text=text, invite=target))
+        rows.append(dict(id=state['n'], at=int(time.time()), who=who, game=game or state['n'],
+                         text=text, invite=target, **meta))
     state['seen'][who] = state['n']
     state['visits'][who] = int(time.time())
-    return dict(ok=True, cursor=state['n'])
+    return dict(ok=True, cursor=state['n'], **extra)
 
 def transact(root, key, req, initialize=False):
     cipher = AESGCM(key)
@@ -84,7 +152,7 @@ def transact(root, key, req, initialize=False):
             blob = path.read_bytes()
             data = json.loads(cipher.decrypt(blob[:12], blob[12:], AAD))
         result = apply(data, req)
-        if (initialize and not path.exists()) or req['op'] in ('post','pass','forget'):
+        if (initialize and not path.exists()) or req['op'] in ('post','pass','forget','sand','idea','ack'):
             raw = json.dumps(data,ensure_ascii=False).encode()
             nonce = os.urandom(12)
             temp = root/'room.tmp'

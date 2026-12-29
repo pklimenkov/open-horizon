@@ -34,3 +34,13 @@ for(const create of [shore,packed]){
  for(const line of ['sift 1 2 1 1','sift 1 2','bury 2 1 44 1','tip 9 2 1'])assert.throws(()=>game.step(line))
 }
 console.log('Sieve OK')
+
+const shared=shore()
+for(const move of ['bury 24 24 2 3','arch 20 20 4','sift 20 20 3'])
+ shared.step(move)
+const restored=packed(JSON.parse(JSON.stringify(shared.save())))
+for(const move of ['tip 12 12','sift 24 24 2','rain']){
+ assert.deepEqual(restored.step(move),shared.step(move))
+ assert.deepEqual(restored.save(),shared.save())
+}
+console.log('Shared shore OK')

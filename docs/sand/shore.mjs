@@ -322,10 +322,13 @@ function integer(v,min,max){
  if(!Number.isInteger(v)||v<min||v>max)throw Error('Нужно целое число от '+min+' до '+max)
  return v
 }
-export function shore(){
+export function shore(saved){
  let world=new Sand(),pail=empty(),x=36,z=28
  const trinkets=['Латунный ключик с головкой в форме восьмерки','Осколок синего стекла, обточенный водой','Ракушка с двумя отверстиями']
- const hidden=new Map(),finds=[],mesh=[]
+ const hidden=new Map(saved?.hidden),finds=saved?.finds.slice()??[],mesh=saved?.mesh.slice()??[]
+ function save(){
+  return {world:world.save(),pail:{...pail},x,z,hidden:[...hidden],finds:finds.slice(),mesh:mesh.slice()}
+ }
  // Tiny inclusions use fixed sites, without replacing any grains or bearing loads.
  function bury(i,k,depth,id){
   const y=integer(world.top(i,k)-depth,0,Y-1),site=index(i,y,k)
@@ -336,7 +339,10 @@ export function shore(){
   hidden.clear();finds.length=mesh.length=0
   bury(14,2,1,1)
  }
- start()
+ if(saved){
+  world=new Sand(saved.world)
+  pail={...saved.pail};x=saved.x;z=saved.z
+ }else start()
  function sift(r,offset){
   const sieve={dry:0,water:0,wet:0,twig:0,leaf:0,found:[]}
   for(let k=Math.max(0,z-r);k<=Math.min(Z-1,z+r);k++){
@@ -436,7 +442,7 @@ export function shore(){
   }
   return {...observe(),changed,settled,cast,sieve}
  }
- return {step,observe,cell:(i,j,k)=>world.c[index(i,j,k)],top:(i,k)=>world.top(i,k)}
+ return {save,step,observe,cell:(i,j,k)=>world.c[index(i,j,k)],top:(i,k)=>world.top(i,k)}
 }
 
 if(typeof process!=='undefined'&&process.versions?.node&&process.argv[1]&&

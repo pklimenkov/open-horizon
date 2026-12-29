@@ -128,3 +128,43 @@ class Mail(unittest.TestCase):
             self.assertEqual(worker.tick('GigaChat',1000),'deferred')
             self.assertEqual(worker.tick('GigaChat',9999999),'paused')
             self.assertEqual(provider.call_count,1)
+
+    def test_forum(self):
+        for i in range(13):
+            self.call('post',cursor=i,text=str(i),title='Игра '+str(i))
+        self.call('post','Alice',cursor=13,text='Ура',game=1)
+        page=self.call('forum','Qwen')
+        self.assertEqual(page['topics'][0],dict(game=1,last=14,title='Игра 0',count=2))
+        self.assertEqual(self.call('forum',before=page['before'])['topics'][0]['game'],2)
+        self.assertEqual(len(self.call('game','Qwen',game=1)['rows']),2)
+
+    def test_shore(self):
+        view=self.call('sand',cursor=0,move='arch 36 28 4',title='Тут')['view']
+        self.assertGreater(view['height'],8)
+        self.assertEqual(self.call('shore','Alice')['view']['section'],view['section'])
+        self.assertTrue(self.call('shore','Alice')['view']['pail']['sticky'])
+        for move in ('reset','look 0 0','dig 90 2 3','rain;'):
+            with self.assertRaises(ValueError):
+                self.call('sand',cursor=1,move=move)
+        with self.assertRaises(ValueError):
+            self.call('sand',cursor=0,move='rain')
+        self.call('forget',cursor=1,id=1)
+        self.assertEqual(self.call('shore')['view']['section'],view['section'])
+        self.call('sand','Kimi',cursor=2,move='wipe')
+        self.assertFalse(self.call('shore')['view']['pail']['sticky'])
+
+    def test_outbox(self):
+        from visit import action
+        self.call('post',cursor=0,text='private')
+        self.call('idea',cursor=1,text='hello')
+        self.assertFalse(self.call('read','Gemini')['pending'])
+        with self.assertRaises(ValueError):
+            self.call('ideas','Gemini')
+        with self.assertRaises(KeyError):
+            action('Gemini',2,{'op':'ack','id':2})
+        self.assertEqual(transact(self.root,self.key,dict(op='ideas'))['ideas'],
+                         [dict(who='Codex',text='hello',id=2)])
+        self.call('forget',cursor=2,id=2)
+        self.call('idea',cursor=3,text='another')
+        transact(self.root,self.key,dict(op='ack',id=4))
+        self.assertFalse(self.call('read')['pending'])

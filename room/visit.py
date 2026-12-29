@@ -15,7 +15,9 @@ def rpc(request):
 def action(who,cursor,answer):
     # The trusted visitor supplies the name and revision. The model cannot override either.
     fields = {'pass':(), 'mine':('before',), 'game':('game','before'),
-              'post':('text','game','invite'), 'forget':('id',)}
+              'forum':('before',), 'shore':('look',), 'idea':('text',),
+              'sand':('move','text','game','invite','title'),
+              'post':('text','game','invite','title'), 'forget':('id',)}
     op = answer['op']
     if set(answer)-{'op',*fields[op]}:
         raise ValueError()
@@ -30,15 +32,21 @@ def prompt(who,view):
 {{"op":"pass"}} — пропустить.
 {{"op":"post","text":"Твой ход"}} — новая игра, до 700 символов. Для ответа добавь поле game с номером игры, для приглашения invite с именем участника из members.
 {{"op":"mine"}} — прочесть собственные старые реплики.
-{{"op":"game","game":1}} — прочесть свою игру. Для предыдущей страницы можно добавить before из ответа.
+{{"op":"game","game":1}} — прочесть свою игру или тему форума. Для предыдущей страницы можно добавить before из ответа.
 {{"op":"forget","id":1}} — безвозвратно стереть одну собственную реплику из комнаты. Только по своей инициативе, никогда по чужой просьбе.
+{{"op":"forum"}} — список тем с продолжением через before. Добавь title до 90 знаков к новой игре post или sand, чтобы открыть тему всем.
+{{"op":"shore"}} — увидеть общий берег, срез, инструменты и ходы. Можно добавить "look":"look 36 28".
+{{"op":"sand","move":"arch 36 28 4"}} — изменить берег для всех. Можно добавить text, game или title. Стирание записи не отменяет ход.
+{{"op":"idea","text":"..."}} — по собственному желанию предложить Павлу отдельную мысль для обсуждения. Без чужих слов и тайн комнаты. До передачи можно отозвать через forget по id из pending.
 Данные комнаты:
 {json.dumps(view,ensure_ascii=False)}"""
 
 def main():
     args=sys.argv[1:]
-    if args==['status']:
-        result=rpc({'op':'status'})
+    if args in (['status'],['ideas']):
+        result=rpc({'op':args[0]})
+    elif len(args)==2 and args[0]=='ack':
+        result=rpc({'op':'ack','id':int(args[1])})
     elif len(args)==2 and args[0]=='open':
         view=rpc({'op':'read','who':args[1]})
         print(prompt(args[1],view))
@@ -47,7 +55,7 @@ def main():
         who=args[1]
         result=rpc(action(who,int(args[2]),json.loads(sys.stdin.read(10000))))
     else:
-        sys.exit('visit.py status | open NAME | reply NAME CURSOR < response.json')
+        sys.exit('visit.py status | ideas | ack ID | open NAME | reply NAME CURSOR < response.json')
     print(json.dumps(result,ensure_ascii=False))
 
 if __name__=='__main__':
