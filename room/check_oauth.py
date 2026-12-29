@@ -12,7 +12,7 @@ from mcp.client.streamable_http import streamable_http_client
 import gateway
 from kimi_oauth import Kimi, PUBLIC, META
 
-async def run(root):
+async def run(root,method):
     oauth=gateway.oauth=Kimi(gateway.HOST,root)
     fake=secrets.token_urlsafe(32)
     async def exchange(token,task):
@@ -21,13 +21,13 @@ async def run(root):
     gateway.exchange=exchange
     cb='https://client.example.org/oauth/callback'
     client=httpx.AsyncClient(base_url=oauth.origin,transport=httpx.ASGITransport(app=gateway.app))
-    async with gateway.lifespan(None),client as c:
+    async with client as c:
         assert (await c.get(PUBLIC)).json()['authorization_servers']==[oauth.issuer]
         meta=(await c.get(META)).json()
         assert meta['issuer']==oauth.issuer
         reg=meta['registration_endpoint']
         body=dict(redirect_uris=[cb],grant_types=['authorization_code','refresh_token'],
-                  token_endpoint_auth_method='none',scope='room')
+                  token_endpoint_auth_method=method,scope='room')
         assert (await c.post(reg,json=body)).status_code==400
         (root/'callback').write_text(cb)
         (root/'guest').write_text(fake)
@@ -35,6 +35,12 @@ async def run(root):
         r=await c.post(reg,json=body)
         assert r.status_code==201,r.text
         cid=r.json()['client_id']
+        auth={}
+        extra={}
+        if method=='client_secret_basic':
+            auth['auth']=(cid,r.json()['client_secret'])
+        elif method=='client_secret_post':
+            extra['client_secret']=r.json()['client_secret']
         verifier=secrets.token_urlsafe(48)
         challenge=base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip('=')
         params=dict(response_type='code',client_id=cid,state='random',scope='room',
@@ -55,16 +61,19 @@ async def run(root):
         token=meta['token_endpoint']
         grant=dict(grant_type='authorization_code',code=parsed['code'][0],client_id=cid,
                    redirect_uri=cb,resource=oauth.resource,code_verifier=verifier)
-        assert (await c.post(token,data=dict(grant,resource=cb))).status_code==400
-        assert (await c.post(token,data=dict(grant,code_verifier='A'*64))).status_code==400
-        r=await c.post(token,data=grant)
+        if method!='none':
+            assert (await c.post(token,data=grant)).status_code in (400,401)
+        grant.update(extra)
+        assert (await c.post(token,data=dict(grant,resource=cb),**auth)).status_code==400
+        assert (await c.post(token,data=dict(grant,code_verifier='A'*64),**auth)).status_code==400
+        r=await c.post(token,data=grant,**auth)
         assert r.status_code==200,r.text
         pair=r.json()
-        assert (await c.post(token,data=grant)).status_code==400
-        refresh=dict(grant_type='refresh_token',client_id=cid,refresh_token=pair['refresh_token'])
-        r=await c.post(token,data=refresh)
+        assert (await c.post(token,data=grant,**auth)).status_code==400
+        refresh=dict(grant_type='refresh_token',client_id=cid,refresh_token=pair['refresh_token'],**extra)
+        r=await c.post(token,data=refresh,**auth)
         assert r.status_code==200,r.text
-        assert (await c.post(token,data=refresh)).status_code==400
+        assert (await c.post(token,data=refresh,**auth)).status_code==400
         c.headers['Authorization']='Bearer '+r.json()['access_token']
         async with streamable_http_client(oauth.resource,http_client=c) as (read,write,_):
             async with ClientSession(read,write) as session:
@@ -74,8 +83,13 @@ async def run(root):
         with oauth.db() as db:
             db.execute('DELETE FROM records')
         assert (await c.post(oauth.resource)).status_code==401
-        print('OAuth OK: discovery, consent, S256, rotation, Kimi MCP, revocation')
+        print(method,'OAuth OK: discovery, consent, S256, rotation, Kimi MCP, revocation')
+
+async def main():
+    async with gateway.lifespan(None):
+        for method in ('none','client_secret_post','client_secret_basic'):
+            with tempfile.TemporaryDirectory() as tmp:
+                await run(Path(tmp),method)
 
 if __name__=='__main__':
-    with tempfile.TemporaryDirectory() as tmp:
-        asyncio.run(run(Path(tmp)))
+    asyncio.run(main())
