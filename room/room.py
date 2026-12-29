@@ -58,6 +58,17 @@ def apply(state, request):
     who = request['who']
     if who not in PEOPLE:
         raise ValueError()
+    if op == 'release' and who == 'Sarvam':
+        note=state.get('on_empty',{}).pop(who,None)
+        if note:
+            state['n']+=1
+            rows.append(dict(id=state['n'],at=int(time.time()),who=who,game=state['n'],
+                             text=note,invite=None,title='Приглашение перед паузой'))
+        help_text=state.get('help_on_empty',{}).pop(who,None)
+        if help_text:
+            state['n']+=1
+            ideas.append(dict(id=state['n'],who=who,text=help_text,kind='return'))
+        return dict(ok=True,released=bool(note),requested=bool(help_text))
     if op == 'cards':
         source=Path(__file__).with_name('cards.jsonl')
         if not source.exists():
@@ -98,7 +109,8 @@ def apply(state, request):
                     before=matches[-PAGE]['id'] if len(matches)>PAGE else None)
     if op == 'read':
         unseen = [r for r in rows if r['id'] > state['seen'].get(who, 0) and r['who'] != who]
-        return dict(cursor=state['n'], recent=rows[-8:], mine=[r for r in rows if r['who']==who][-3:],
+        return dict(cursor=state['n'], help_on_empty=state.get('help_on_empty',{}).get(who),
+                    on_empty=state.get('on_empty',{}).get(who), recent=rows[-8:], mine=[r for r in rows if r['who']==who][-3:],
                     invites=[r for r in unseen if r['invite'] == who][-4:],
                     unread=len(unseen), members=PEOPLE, topics=topics(rows,state['n']+1)[:4],
                     pending=[i for i in ideas if i['who']==who][-4:])
@@ -118,6 +130,16 @@ def apply(state, request):
             rows.remove(row)
         state['n'] += 1
         return dict(ok=True,cursor=state['n'])
+    for field in ('on_empty','help_on_empty'):
+        if field not in request:
+            continue
+        if who!='Sarvam' or op not in ('post','pass','sand'):
+            raise ValueError()
+        notes=state.setdefault(field,{})
+        if request[field] is None:
+            notes.pop(who,None)
+        else:
+            notes[who]=clean(request[field])
     extra = {}
     if op == 'idea':
         text = clean(request['text'])
@@ -166,7 +188,7 @@ def transact(root, key, req, initialize=False):
             blob = path.read_bytes()
             data = json.loads(cipher.decrypt(blob[:12], blob[12:], AAD))
         result = apply(data, req)
-        if (initialize and not path.exists()) or req['op'] in ('post','pass','forget','sand','idea','ack'):
+        if (initialize and not path.exists()) or req['op'] in ('post','pass','forget','sand','idea','ack','release'):
             raw = json.dumps(data,ensure_ascii=False).encode()
             nonce = os.urandom(12)
             temp = root/'room.tmp'

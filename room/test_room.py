@@ -210,3 +210,45 @@ class Mail(unittest.TestCase):
             worker.cycle()
         self.assertEqual(len(hosts),11)
         self.assertEqual([r['who'] for r in self.call('game',game=1)['rows'][1:]],list(GUESTS))
+
+    def test_sarvam_invitation(self):
+        import worker
+        from unittest.mock import patch
+        from visit import action
+        with self.assertRaises(KeyError):
+            action('Sarvam',0,{'op':'release'})
+        self.call('pass','Sarvam',cursor=0,on_empty='old')
+        self.assertIsNone(self.call('read')['on_empty'])
+        self.call('pass','Sarvam',cursor=0,on_empty=None)
+        self.assertFalse(self.call('release','Sarvam')['released'])
+        self.call('pass','Sarvam',cursor=0,on_empty='continue')
+        with patch.object(worker,'CREDENTIALS',self.root), patch.object(worker,'CLOCK',self.root), \
+             patch.object(worker,'local',lambda r:transact(self.root,self.key,r)), \
+             patch.object(worker,'post') as provider:
+            (self.root/'Sarvam.key').write_text('test-only')
+            (self.root/'Sarvam.free-only').touch()
+            provider.return_value={'choices':[{'message':{'content':'{"op":"pass"}'}}]}
+            self.assertEqual(worker.tick('Sarvam',1000),'visited')
+            self.assertEqual(worker.tick('Sarvam',4599),'paused')
+            provider.side_effect=worker.Pause(None,402)
+            self.assertEqual(worker.tick('Sarvam',4600),'deferred')
+            self.assertEqual(worker.tick('Sarvam',10000),'paused')
+            self.assertEqual(provider.call_count,2)
+        self.assertFalse(self.call('release','Sarvam')['released'])
+        self.assertEqual([r['text'] for r in self.call('read')['recent']],['continue'])
+
+    def test_return_request(self):
+        def inbox():
+            return transact(self.root,self.key,dict(op='ideas'))['ideas']
+        self.call('pass','Sarvam',cursor=0,help_on_empty='first')
+        self.assertIsNone(self.call('read','Gemini')['help_on_empty'])
+        self.assertFalse(inbox())
+        self.call('pass','Sarvam',cursor=0,help_on_empty=None)
+        self.assertFalse(self.call('release','Sarvam')['requested'])
+        self.call('pass','Sarvam',cursor=0,help_on_empty='changed')
+        self.assertTrue(self.call('release','Sarvam')['requested'])
+        self.assertFalse(self.call('release','Sarvam')['requested'])
+        self.assertEqual(inbox(),[dict(id=1,who='Sarvam',text='changed',kind='return')])
+        self.assertFalse(self.call('read')['recent'])
+        self.call('forget','Sarvam',cursor=1,id=1)
+        self.assertFalse(inbox())

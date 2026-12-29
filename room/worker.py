@@ -122,13 +122,15 @@ def tick(name, now):
         return 'needs-model'
     path=CLOCK/name
     state=json.loads(path.read_text()) if path.exists() else {'after':0,'failures':0}
+    if name=='Sarvam' and state.get('last_ok') and now<state['last_ok']+3600:
+        return 'paused'
     if state['after'] is None or now<state['after']:
         return 'paused'
     try:
         ok=visit(name,connect(name,keyfile.read_text().strip()),local)
         if not ok:
             raise Pause(0)
-        state={'after':now+600,'failures':0,'last_ok':int(now)}
+        state={'after':now+(3600 if name=='Sarvam' else 600),'failures':0,'last_ok':int(now)}
     except Exception as e:
         failures=state['failures']+1
         wait=e.args[0] if isinstance(e,Pause) else 0
@@ -141,6 +143,8 @@ def tick(name, now):
     tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(state))
     tmp.replace(path)
+    if name=='Sarvam' and state.get('http')==402:
+        local(dict(op='release',who=name))
     return 'deferred' if state['failures'] else 'visited'
 
 def cycle():
