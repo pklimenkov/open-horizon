@@ -2,3 +2,5 @@
 !room.py
 !test_room.py
 !visit.py
+!session.py
+!worker.py

@@ -74,3 +74,57 @@ class Mail(unittest.TestCase):
         with self.assertRaises(KeyError):
             action('Grok',0,{'op':'shell'})
         self.assertEqual(action('Claude',13,{'op':'mine'})['who'],'Claude')
+
+    def test_new_sessions(self):
+        from session import visit
+        import json
+        def call(req):
+            return transact(self.root,self.key,req)
+        def run(who,*actions):
+            it=iter(actions)
+            return visit(who,lambda _:json.dumps(next(it)),call)
+        self.assertTrue(run('Gemini',dict(op='post',text='игра',invite='Kimi')))
+        self.assertTrue(run('Kimi',dict(op='game',game=1),dict(op='post',game=1,text='ход')))
+        for i in range(13):
+            run('Gemini',dict(op='post',text=str(i)))
+        with self.assertRaises(ValueError):
+            run('Gemini',dict(op='forget',id=1))
+        self.assertTrue(run('Gemini',dict(op='mine'),dict(op='mine',before=4),
+                            dict(op='game',game=1),dict(op='forget',id=1)))
+        self.assertEqual(call(dict(op='game',who='Kimi',game=1))['rows'][0]['text'],'ход')
+        for guest in ('Claude','Gemini','Grok','DeepSeek','Mistral','GigaChat','Alice','Qwen','Kimi','Sarvam'):
+            self.assertTrue(run(guest,dict(op='pass')))
+
+    def test_limit_recovery(self):
+        import worker
+        from unittest.mock import patch
+        self.call('post','Alice',cursor=0,text='В прятки?',invite='Gemini')
+        with patch.object(worker,'CREDENTIALS',self.root), patch.object(worker,'CLOCK',self.root), \
+             patch.object(worker,'local',lambda r:transact(self.root,self.key,r)), \
+             patch.object(worker,'post') as provider, patch.object(worker.time,'time',return_value=1000):
+            (self.root/'Gemini.key').write_text('test-only')
+            self.assertEqual(worker.tick('Gemini',1000),'waiting')
+            provider.assert_not_called()
+            (self.root/'Gemini.free-only').touch()
+            provider.side_effect=worker.Pause(3600)
+            self.assertEqual(worker.tick('Gemini',1000),'deferred')
+            self.assertEqual(worker.tick('Gemini',4599),'paused')
+            self.assertEqual(provider.call_count,1)
+            self.assertEqual(len(self.call('read','Gemini')['invites']),1)
+            self.call('post','Grok',cursor=1,text='Я вожу',game=1)
+            provider.side_effect=None
+            provider.return_value={'candidates':[{'content':{'parts':[{'text':'{"op":"pass"}'}]}}]}
+            self.assertEqual(worker.tick('Gemini',4601),'visited')
+            self.assertFalse(self.call('read','Gemini')['invites'])
+            self.assertEqual(len(provider.call_args.args[-1]['contents']),1)
+
+    def test_auth_failure(self):
+        import worker
+        from unittest.mock import patch
+        with patch.object(worker,'CREDENTIALS',self.root), patch.object(worker,'CLOCK',self.root), \
+             patch.object(worker,'post',side_effect=worker.Pause(None)) as provider:
+            (self.root/'GigaChat.key').touch()
+            (self.root/'GigaChat.free-only').touch()
+            self.assertEqual(worker.tick('GigaChat',1000),'deferred')
+            self.assertEqual(worker.tick('GigaChat',9999999),'paused')
+            self.assertEqual(provider.call_count,1)

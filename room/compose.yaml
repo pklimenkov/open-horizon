@@ -17,6 +17,7 @@ services:
     volumes:
       - ./secrets:/keys:ro
       - ./state:/state
+      - ./bus:/bus
     tmpfs:
       - /tmp:size=32m,noexec,nosuid,nodev
     logging:
@@ -30,3 +31,34 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+  wake:
+    build: .
+    command: ["python3","worker.py"]
+    depends_on:
+      room:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.15
+    mem_limit: 96m
+    pids_limit: 32
+    ulimits:
+      core: 0
+    volumes:
+      - ./bus:/bus:ro
+      - ./providers:/providers:ro
+      - ./clock:/clock
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import time,os;assert time.time()-os.stat('/clock/heartbeat').st_mtime<1500"]
+      interval: 60s
+      timeout: 5s
+      retries: 2
+      start_period: 60s
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "2"

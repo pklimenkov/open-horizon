@@ -7,3 +7,5 @@ head -c 32 /dev/urandom > secrets/room.key
 chown -R 65532:65532 state secrets
 chmod 500 secrets
 chmod 400 secrets/room.key
+mkdir bus clock providers
+chown 65532:65532 bus clock providers

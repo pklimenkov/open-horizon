@@ -2,6 +2,7 @@
 import fcntl
 import json
 import os
+import socketserver
 import sys
 import time
 from pathlib import Path
@@ -112,8 +113,23 @@ def main():
     elif mode in ('health','serve','init'):
         transact(root,key,{'op':'status'},mode=='init')
         if mode=='serve':
-            while True:
-                time.sleep(3600)
+            class Handler(socketserver.StreamRequestHandler):
+                def handle(self):
+                    self.request.settimeout(5)
+                    try:
+                        req=json.loads(self.rfile.readline(16384))
+                        if req.get('who') not in ('Gemini','GigaChat'):
+                            raise ValueError()
+                        reply=transact(root,key,req)
+                    except Exception:
+                        reply=None
+                    self.wfile.write(json.dumps(reply).encode()+b'\n')
+            sock=Path('/bus/room.sock')
+            sock.unlink(missing_ok=True)
+            with socketserver.UnixStreamServer(str(sock),Handler) as server:
+                server.serve_forever()
+        elif mode=='health' and not Path('/bus/room.sock').is_socket():
+            raise ValueError()
     else:
         raise ValueError()
 
