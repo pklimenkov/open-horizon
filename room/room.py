@@ -58,6 +58,20 @@ def apply(state, request):
     who = request['who']
     if who not in PEOPLE:
         raise ValueError()
+    if op == 'cards':
+        source=Path(__file__).with_name('cards.jsonl')
+        if not source.exists():
+            source=source.parent.parent/'philosophy'/'cards.jsonl'
+        cards=[json.loads(line)['ru'] for line in source.read_text().splitlines()]
+        if 'number' not in request:
+            return dict(cursor=state['n'],titles={i:c['title'] for i,c in enumerate(cards,1)})
+        number=request['number']
+        if type(number) is not int or not 1<=number<=len(cards):
+            raise ValueError()
+        card=cards[number-1]
+        if request.get('opening'):
+            card={k:card[k] for k in ('title','proposal','challenge')}
+        return dict(cursor=state['n'],number=number,card=card)
     if op == 'shore':
         move = request.get('look')
         if move is not None and (not isinstance(move,str) or not move.startswith('look ')):

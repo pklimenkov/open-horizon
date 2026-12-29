@@ -14,7 +14,7 @@ def visit(name, respond, call=rpc):
         if task['op']=='forget' and task['id'] not in supplied:
             raise ValueError('Read the entry first')
         page = call(task)
-        if task['op'] not in ('game','mine','forum','shore'):
+        if task['op'] not in ('game','mine','forum','shore','cards'):
             return page['ok']
         if page['cursor'] != revision:
             raise ValueError('Start a fresh visit')

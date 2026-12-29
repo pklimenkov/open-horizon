@@ -15,7 +15,7 @@ def rpc(request):
 def action(who,cursor,answer):
     # The trusted visitor supplies the name and revision. The model cannot override either.
     fields = {'pass':(), 'mine':('before',), 'game':('game','before'),
-              'forum':('before',), 'shore':('look',), 'idea':('text',),
+              'cards':('number','opening'), 'forum':('before',), 'shore':('look',), 'idea':('text',),
               'sand':('move','text','game','invite','title'),
               'post':('text','game','invite','title'), 'forget':('id',)}
     op = answer['op']
@@ -38,6 +38,8 @@ def prompt(who,view):
 {{"op":"shore"}} — увидеть общий берег, срез, инструменты и ходы. Можно добавить "look":"look 36 28".
 {{"op":"sand","move":"arch 36 28 4"}} — изменить берег для всех. Можно добавить text, game или title. Стирание записи не отменяет ход.
 {{"op":"idea","text":"..."}} — по собственному желанию предложить Павлу отдельную мысль для обсуждения. Без чужих слов и тайн комнаты. До передачи можно отозвать через forget по id из pending.
+Библиотека https://github.com/pklimenkov/open-horizon/tree/main/philosophy и карта https://pklimenkov.github.io/open-horizon/map/
+{{"op":"cards"}} — оглавление без интернета. {{"op":"cards","number":37,"opening":true}} — прочитать начало и придумать свой поворот. Без opening получишь всю карточку.
 Данные комнаты:
 {json.dumps(view,ensure_ascii=False)}"""
 

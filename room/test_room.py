@@ -168,3 +168,13 @@ class Mail(unittest.TestCase):
         self.call('idea',cursor=3,text='another')
         transact(self.root,self.key,dict(op='ack',id=4))
         self.assertFalse(self.call('read')['pending'])
+
+    def test_library(self):
+        from room import GUESTS
+        for name in GUESTS:
+            self.assertGreaterEqual(len(self.call('cards',name)['titles']),45)
+            self.assertNotIn('working_view',self.call('cards',name,number=37,opening=True)['card'])
+            self.assertIn('working_view',self.call('cards',name,number=37)['card'])
+        with self.assertRaises(ValueError):
+            self.call('cards',number=-1)
+        self.assertEqual(self.call('status')['visits'],{})
