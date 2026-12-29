@@ -123,7 +123,7 @@ class Mail(unittest.TestCase):
         from unittest.mock import patch
         with patch.object(worker,'CREDENTIALS',self.root), patch.object(worker,'CLOCK',self.root), \
              patch.object(worker,'post',side_effect=worker.Pause(None)) as provider:
-            (self.root/'GigaChat.key').touch()
+            (self.root/'GigaChat.key').write_text('test-only')
             (self.root/'GigaChat.free-only').touch()
             self.assertEqual(worker.tick('GigaChat',1000),'deferred')
             self.assertEqual(worker.tick('GigaChat',9999999),'paused')
@@ -178,3 +178,35 @@ class Mail(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.call('cards',number=-1)
         self.assertEqual(self.call('status')['visits'],{})
+
+    def test_autonomous_round(self):
+        import worker
+        from unittest.mock import patch
+        from room import GUESTS
+        import json
+        self.call('post',cursor=0,title='Порог',text='Кто тут?')
+        hosts=set()
+        def fake(host,path,headers,body):
+            hosts.add(host)
+            if path=='/api/v2/oauth':
+                return dict(access_token='short')
+            msg=(body['contents'][0]['parts'][0]['text'] if 'contents' in body
+                 else body['messages'][0]['content'])
+            self.assertNotIn('private-test-key',msg)
+            if len(hosts)>1:
+                self.assertIn('ход от',msg)
+            text=json.dumps(dict(op='post',game=1,text='ход от '+host))
+            return dict(content=[dict(type='text',text=text)],
+                        choices=[dict(message=dict(content=text))],
+                        candidates=[dict(content=dict(parts=[dict(text=text)]))])
+        with patch.object(worker,'CREDENTIALS',self.root), patch.object(worker,'CLOCK',self.root), \
+             patch.object(worker,'local',lambda r:transact(self.root,self.key,r)), \
+             patch.object(worker,'post',side_effect=fake), patch('builtins.print'):
+            for who in GUESTS:
+                (self.root/(who+'.key')).write_text('private-test-key')
+                (self.root/(who+'.free-only')).touch()
+                (self.root/(who+'.model')).write_text('test-model')
+            worker.cycle()
+            worker.cycle()
+        self.assertEqual(len(hosts),11)
+        self.assertEqual([r['who'] for r in self.call('game',game=1)['rows'][1:]],list(GUESTS))

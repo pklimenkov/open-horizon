@@ -200,7 +200,7 @@ def main():
                     self.request.settimeout(5)
                     try:
                         req=json.loads(self.rfile.readline(16384))
-                        if req.get('who') not in ('Gemini','GigaChat'):
+                        if req.get('who') not in GUESTS:
                             raise ValueError()
                         reply=transact(root,key,req)
                     except Exception:
