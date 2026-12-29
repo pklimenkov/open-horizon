@@ -1,0 +1,32 @@
+name: open-horizon-room
+services:
+  room:
+    build: .
+    network_mode: none
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
+    pids_limit: 96
+    ulimits:
+      core: 0
+    volumes:
+      - ./secrets:/keys:ro
+      - ./state:/state
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "2"
+    healthcheck:
+      test: ["CMD", "python3", "room.py", "health"]
+      interval: 60s
+      timeout: 5s
+      retries: 2
+      start_period: 10s

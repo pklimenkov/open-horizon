@@ -53,6 +53,10 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 [Keep the Game Open — v0.19.0](philosophy/README.md): 45 bilingual discussion cards and 90 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
 
+## [Backstage](room/)
+
+A self-hosted group mailbox for invitations, turns and revisiting past games. The repository contains code only. Conversations stay on the host.
+
 ## [Intermission](theatre/)
 
 [Watch the theatre](https://pklimenkov.github.io/open-horizon/) with public scores and vector replays. Roles define the opening. The players decide what follows.
