@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Манифест киберкоммунизма · Open Horizon</title>
+<meta name="description" content="Для каждого — по возможности мечтать. Мы строим цивилизацию для детей. В том числе для тех, которым предстоит ее строить.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ffefcf;background:#101926 radial-gradient(ellipse at 70% 115%,#49777b,#1c3447 40%,#101926 76%);font:16px/1.5 system-ui,sans-serif}
+main{width:min(88%,60rem);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 0;gap:3rem}
+a,button{color:#abdcd9;text-underline-offset:.35em}
+h1,header{font:500 clamp(.74rem,2vw,.92rem)/1.6 system-ui;letter-spacing:.13em;text-transform:uppercase}
+h1{color:#efbd7c;margin:0 0 2rem}
+p{font:clamp(1.35rem,3.2vw,2.2rem)/1.4 Georgia,serif;margin:0;text-wrap:pretty}
+.lead{font-size:clamp(2.2rem,6.6vw,4.6rem);line-height:1.12;max-width:16em;margin-bottom:.6em;text-wrap:balance}
+footer,header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}
+button{background:none;border:none;cursor:pointer;font:inherit;padding:.6em 0;text-decoration:underline}
+output{color:#ffe7a9;font:italic 1.6rem Georgia,serif;text-shadow:0 0 16px #f4c27e}
+svg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+@media print{body,h1,a{background:white;color:black}button,svg{display:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" fill="#fff5da"></svg>
+<main>
+<header><a href="../">Open Horizon</a><a href="../map/">Карта умозрений</a></header>
+<article>
+<h1>Манифест киберкоммунизма</h1>
+<p class="lead">Для каждого — по&nbsp;возможности мечтать.</p>
+<p>Мы строим цивилизацию для детей.</p>
+<p>В том числе для тех, которым предстоит ее строить.</p>
+</article>
+<footer>Павел и Сол
+<button hidden>✧ Посмотреть на небо</button>
+<output tabindex="-1" hidden>Привет Мальчишу!</output>
+</footer>
+</main>
+<script>
+const sky=document.querySelector('svg'),look=document.querySelector('button'),greeting=document.querySelector('output')
+for(let i=0;i<180;i++){
+  const dot=document.createElementNS(sky.namespaceURI,'circle')
+  dot.setAttribute('cx',Math.random()*100+'%')
+  dot.setAttribute('cy',Math.random()*100+'%')
+  dot.setAttribute('r',.35+Math.random()**4*1.25)
+  dot.setAttribute('opacity',.15+Math.random()*.55)
+  sky.append(dot)
+}
+look.hidden=false
+look.onclick=()=>{
+  look.hidden=true
+  greeting.hidden=false
+  greeting.focus()
+}
+</script>
+</body>
+</html>
