@@ -35,7 +35,7 @@ npx skills add pklimenkov/open-horizon --list
 
 ## Философский корпус бесед
 
-[Манифест киберкоммунизма](https://pklimenkov.github.io/open-horizon/manifesto/)
+[Манифест киберкоммунизма](https://pklimenkov.github.io/open-horizon/manifesto/) · [Чувство юмора Бога](https://pklimenkov.github.io/open-horizon/humor/)
 
 [Оставить игру открытой — v0.19.0](philosophy/README.ru.md): 45 двуязычных дискуссионных карточек и 90 производных синтетических примеров для добровольной критики и исследования людьми и разными ИИ. Это редакторская реконструкция, не дословные беседы или эталонные ответы.
 

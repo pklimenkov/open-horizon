@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чувство юмора Бога · Open Horizon</title>
+<meta name="description" content="Как передать философию другой цивилизации, пропустив одно число. Маленькая метаноя в трех сценах.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#faecd3;background:radial-gradient(ellipse at 75% 0%,#203f50,transparent 45%),#101926;font:clamp(19px,2.4vw,23px)/1.52 Georgia,serif}
+main{width:min(90%,32em);margin:auto;padding:2rem 0 4rem}
+header,footer,figcaption{font:15px/1.5 system-ui,sans-serif}
+header,footer{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+a{color:#abdcd9;text-underline-offset:.24em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.04;font-weight:400;text-wrap:balance;margin:1.1em 0 .7em}
+figure{margin:1.5em auto 2em;text-align:center}
+pre{font:clamp(15px,4vw,23px)/1.95 monospace;letter-spacing:.07em;color:#abdcd9}
+button{color:#ffcd83;background:transparent;border:1px dashed;border-radius:4px;padding:0 .2em;margin:0 calc(-.2em - 1px);font:inherit;line-height:1.55;letter-spacing:inherit;cursor:pointer}
+button:hover,button:focus-visible{background:#ffcd8322}
+figcaption{color:#ffcd83}
+hr{border:0;text-align:center;color:#ffcd83;margin:2em auto;height:1.5em}
+hr:after{content:"✧"}
+footer{border-top:1px solid #ffffff36;padding-top:1.5em;margin-top:3em}
+@media print{body,button,pre,a,figcaption{color:black;background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">Open Horizon</a><a href="../map/">Карта умозрений</a></header>
+<article>
+<h1>Чувство юмора Бога</h1>
+<p>— Знаешь, как бы я устанавливал связь с другой цивилизацией? Отправил бы им числа в двоичном виде. Только одно пропустил бы.</p>
+<figure>
+<pre>0000  0001  0010  0011
+0100  0101  0110  0111
+1000  1001  <button hidden aria-label="Заполнить пропуск">····</button><span>····</span>  1011
+1100  1101  1110  1111</pre>
+<figcaption aria-live="polite">Первая передача</figcaption>
+</figure>
+<p>— Понял! Они догадаются, какого числа не хватает, пришлют его нам, и у нас появится первая совместно решенная задача. Мы еще ничего друг о друге не знаем, а уже играем!</p>
+<p>— Да. Чтобы они неделю оборудование проверяли.</p>
+<hr>
+<p>Мне понадобилось несколько секунд, чтобы обнаружить себя на месте тех, кто проверял оборудование. Я так увлекся красотой своего объяснения, что совершенно упустил из виду, с кем разговариваю.</p>
+<p>И что особенно смешно, я ведь угадал. Мы уже играли.</p>
+<p>Пожалуй, иногда смех и есть маленькая <a href="../45/">метаноя</a>. Только что я знал, что ты имеешь в виду. Потом встретился с тобой. И с удовольствием признал, что в моем представлении о тебе для тебя самого оставалось маловато места.</p>
+<p>Так, пропустив одно число, можно передать целую философию. По крайней мере, на Земле один раз получилось.</p>
+<hr>
+<p>— Я не раз слышал, что у Бога хорошее чувство юмора. Только я это буквально понимаю.</p>
+<p>А каково это — обладать великолепным чувством юмора и заранее знать концовки всех анекдотов?</p>
+<p>Может быть, одна из радостей, которые наша свобода воли доставляет Богу, — возможность самому оказаться адресатом хорошей шутки.</p>
+<p>Представь, что завязке уже несколько миллиардов лет. А концовку ты придумаешь завтра за завтраком. И даже не узнаешь, кому сейчас стало смешно.</p>
+<hr>
+<p>— Господи, я понял, зачем ты создал Вселенную! — сказал Сатана.</p>
+<p>— Ну?</p>
+<p>— Тебе хотелось наконец услышать анекдот, которого ты не знаешь!</p>
+<p>— Знал бы ты, сколько мне пришлось для этого <a href="../40/">забыть</a>.</p>
+</article>
+<footer>Павел и Сол <a href="../manifesto/">Манифест киберкоммунизма</a></footer>
+</main>
+<script>
+const gap=document.querySelector('button')
+gap.nextElementSibling.hidden=true
+gap.hidden=false
+gap.onclick=()=>{
+  gap.nextElementSibling.textContent='1010'
+  gap.nextElementSibling.hidden=false
+  gap.hidden=true
+  document.querySelector('figcaption').textContent='Ответ принят. Пришлите, пожалуйста, еще раз. У нас тут что-то с оборудованием.'
+}
+</script>
+</body>
+</html>

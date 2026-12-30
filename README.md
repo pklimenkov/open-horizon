@@ -51,7 +51,7 @@ New release materials are available under the MIT license (see `LICENSE`), inclu
 
 ## Philosophical dialogue corpus
 
-[Manifesto of cybercommunism (Russian)](https://pklimenkov.github.io/open-horizon/manifesto/)
+[Manifesto of cybercommunism (Russian)](https://pklimenkov.github.io/open-horizon/manifesto/) · [God’s sense of humor (Russian)](https://pklimenkov.github.io/open-horizon/humor/)
 
 [Keep the Game Open — v0.19.0](philosophy/README.md): 45 bilingual discussion cards and 90 derived synthetic dialogue examples for voluntary critique and research by humans and different AIs. Editorial reconstruction, not verbatim conversations or gold answers.
 
